@@ -54,15 +54,24 @@ def main():
     me = call("GET", IG_USER, fields="username")
     print(f"account: @{me['username']} | slides: {len(slides)} | caption: {len(caption)} chars")
     urls = [f"{BASE}/{folder.as_posix()}/{s.name}" for s in slides]
-    for u in urls:
-        print("  ", u)
+    tags_file = folder / "tags.json"
+    for s, u in zip(slides, urls):
+        t = json.loads(tags_file.read_text()).get(s.name, []) if tags_file.exists() else []
+        print("  ", u, ("tags: @" + " @".join(t)) if t else "")
     if not really:
         print("DRY RUN: nothing published. Add --publish to post.")
         return
 
+    tags_file = folder / "tags.json"
+    tags = json.loads(tags_file.read_text()) if tags_file.exists() else {}
     children = []
-    for u in urls:
-        c = call("POST", f"{IG_USER}/media", image_url=u, is_carousel_item="true")["id"]
+    for s, u in zip(slides, urls):
+        extra = {}
+        handles = tags.get(s.name, [])
+        if handles:  # spread tags across the slide; they only show when tapped
+            extra["user_tags"] = json.dumps([{"username": h, "x": round(0.2 + 0.6 * k / max(len(handles) - 1, 1), 2), "y": 0.9}
+                                             for k, h in enumerate(handles)])
+        c = call("POST", f"{IG_USER}/media", image_url=u, is_carousel_item="true", **extra)["id"]
         wait_ready(c)
         children.append(c)
     parent = call("POST", f"{IG_USER}/media", media_type="CAROUSEL",
