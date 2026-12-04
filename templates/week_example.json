@@ -1,0 +1,233 @@
+{
+ "week_label": "1 — 6 December",
+ "handle": "@exchangestudentlife_bcn",
+ "cover_photo": "photos/cover.jpg",
+ "end_photo": "photos/end.jpg",
+ "sections": [
+  {
+   "club": "social",
+   "kicker": "meet new people",
+   "color": "#FFD84D",
+   "photo": "photos/social.jpg",
+   "items": [
+    {
+     "day": "TUE 1",
+     "time": "20:00",
+     "title": "Language exchange + salsa",
+     "where": "Sabor Cubano, Gràcia",
+     "price": "free",
+     "what": "languages → salsa class → disco",
+     "book": "meetup",
+     "ig": "barcelonainternationalsocial"
+    },
+    {
+     "day": "WED 2",
+     "time": "19:00",
+     "title": "Social bar quiz night",
+     "where": "Ogham, Gran Via 604",
+     "price": "free",
+     "what": "teams of strangers → trivia → drinks",
+     "book": "meetup",
+     "ig": "bcndigitalnomads"
+    },
+    {
+     "day": "WED 2",
+     "time": "21:05",
+     "title": "Salsa & bachata night",
+     "where": "La Previa, Aribau 132",
+     "mine": true,
+     "what": "beginner-friendly → dance → meet students",
+     "book": "LINK IN BIO"
+    },
+    {
+     "day": "THU 3",
+     "time": "20:00",
+     "title": "Black & White Afterwork",
+     "where": "Chica Club",
+     "price": "€12",
+     "what": "dress code b&w → DJ → mingle",
+     "book": "luma",
+     "ig": "bcndigitalnomads"
+    },
+    {
+     "day": "SUN 6",
+     "time": "12:00",
+     "title": "Social picnic",
+     "where": "Parc de la Ciutadella",
+     "price": "free",
+     "what": "bring snacks → sun → new friends",
+     "book": "meetup",
+     "ig": "barcelonasocialhikers"
+    }
+   ]
+  },
+  {
+   "club": "sport",
+   "kicker": "move with others",
+   "color": "#B8F25A",
+   "photo": "photos/sport.jpg",
+   "items": [
+    {
+     "day": "TUE 1",
+     "time": "18:00",
+     "title": "F3DEZ Running Club",
+     "where": "Makamaka, Barceloneta",
+     "price": "free",
+     "mine": true,
+     "what": "group run → all levels → seafront",
+     "book": "LINK IN BIO",
+     "ig": "f3dezbarcelona"
+    },
+    {
+     "day": "FRI 4",
+     "time": "19:00",
+     "title": "Caffeine Runs · 4 km + coffee",
+     "where": "Carrer de Sants 29",
+     "what": "easy 4 km → coffee → chat",
+     "book": "meetup"
+    },
+    {
+     "day": "SAT 5",
+     "time": "09:00",
+     "title": "Stamina Run · 5K / 10K",
+     "where": "Stamina Running BCN",
+     "price": "free",
+     "what": "pick 5K or 10K → all paces",
+     "book": "luma",
+     "ig": "staminarunningbarcelona"
+    },
+    {
+     "day": "SAT 5",
+     "time": "11:00",
+     "title": "Besòs river walk + picnic",
+     "where": "Metro Can Zam",
+     "price": "free",
+     "what": "river walk → picnic in the park",
+     "book": "meetup",
+     "ig": "barcelonasocialhikers"
+    },
+    {
+     "day": "SUN 6",
+     "time": "13:00",
+     "title": "Yoga + social hangout",
+     "where": "Nomad House, Gòtic",
+     "price": "free",
+     "what": "yoga flow → hangout after",
+     "book": "meetup"
+    }
+   ]
+  },
+  {
+   "club": "creative",
+   "kicker": "make something",
+   "color": "#FF9AAE",
+   "photo": "photos/creative.jpg",
+   "items": [
+    {
+     "day": "TUE 1",
+     "time": "19:00",
+     "title": "Messy Club · Christmas crafts",
+     "where": "Carbon Craft Studio",
+     "price": "€15",
+     "what": "christmas crafts → cosy night in",
+     "book": "luma",
+     "ig": "yourmessyspace"
+    },
+    {
+     "day": "THU 3",
+     "time": "18:30",
+     "title": "CIRCLES Film Festival",
+     "where": "La Dolors Bar",
+     "price": "free",
+     "what": "short films → exhibition → bar",
+     "book": "luma",
+     "ig": "circleslesbianfilmfestival"
+    },
+    {
+     "day": "FRI 4",
+     "time": "19:00",
+     "title": "Coffee & Cameras photo walk",
+     "where": "Casa Gràcia, Pg. de Gràcia",
+     "what": "coffee → photo walk → share shots",
+     "book": "meetup",
+     "ig": "takeaphotowalkcommunity"
+    },
+    {
+     "day": "SAT 5",
+     "time": "11:00",
+     "title": "Paint your own ceramic",
+     "where": "Cero Coma Cerámica",
+     "price": "€15",
+     "what": "paint a piece → take it home",
+     "book": "fever"
+    },
+    {
+     "day": "SUN 6",
+     "time": "all day",
+     "title": "Free Museum Sunday",
+     "where": "MNAC · Picasso · CCCB",
+     "price": "free",
+     "what": "first Sunday → free entry",
+     "book": "walk in"
+    }
+   ]
+  },
+  {
+   "club": "nightclubs",
+   "kicker": "dance till late",
+   "color": "#B9A2FF",
+   "photo": "photos/night.jpg",
+   "items": [
+    {
+     "day": "DAILY",
+     "time": "23:00",
+     "title": "F3DEZ guestlist",
+     "where": "top Barcelona clubs",
+     "price": "free",
+     "mine": true,
+     "what": "best clubs → free before 1:00",
+     "book": "LINK IN BIO",
+     "ig": "barcelonanightlife_f3dez"
+    },
+    {
+     "day": "THU 3",
+     "time": "22:00",
+     "title": "Beer pong tournament",
+     "where": "La Taberna del Espit, Aribau 81",
+     "price": "€5",
+     "mine": true,
+     "what": "teams of 2 → tournament → party",
+     "book": "LINK IN BIO",
+     "ig": "barcelonanightlife_f3dez"
+    },
+    {
+     "day": "FRI 4",
+     "time": "23:59",
+     "title": "Partiboi69 b2b Juicy Romance",
+     "where": "Sala Apolo",
+     "price": "from €24",
+     "what": "ghetto house → all night",
+     "book": "apolo"
+    },
+    {
+     "day": "SAT 5",
+     "time": "18:00",
+     "title": "Folamour · 4-hour set",
+     "where": "Sala Apolo",
+     "price": "from €32",
+     "what": "disco-house → sunset to night",
+     "book": "apolo"
+    },
+    {
+     "day": "SAT 5",
+     "time": "23:59",
+     "title": "Martinou + DJohnston · techno",
+     "where": "LAUT, Poble-sec",
+     "price": "€13",
+     "what": "techno → late night",
+     "book": "RA"
+    }
+   ]
+  }
+ ]
+}

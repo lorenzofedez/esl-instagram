@@ -1,6 +1,11 @@
 name: Publish weekly carousel
 
 on:
+  # Automatic: pushing a NEW posts/<date>/caption.txt to main publishes that folder.
+  push:
+    branches: [main]
+    paths: ["posts/**/caption.txt"]
+  # Manual: run from the Actions tab (dry run by default).
   workflow_dispatch:
     inputs:
       folder:
@@ -11,11 +16,17 @@ on:
         type: boolean
         default: false
 
+concurrency:
+  group: instagram-publish
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -24,8 +35,22 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
         run: |
-          if [ "${{ inputs.publish }}" = "true" ]; then
-            python publish.py "${{ inputs.folder }}" --publish
-          else
-            python publish.py "${{ inputs.folder }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ inputs.publish }}" = "true" ]; then
+              python publish.py "${{ inputs.folder }}" --publish
+            else
+              python publish.py "${{ inputs.folder }}"
+            fi
+            exit 0
           fi
+          # push: only folders whose caption.txt was ADDED in this push (never republish old posts)
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            BEFORE="$(git rev-list --max-parents=0 HEAD | tail -1)"
+          fi
+          FOLDERS=$(git diff --name-only --diff-filter=A "$BEFORE" "${{ github.sha }}" -- 'posts/*/caption.txt' | xargs -r -n1 dirname | sort -u)
+          if [ -z "$FOLDERS" ]; then echo "No new post folders in this push."; exit 0; fi
+          for f in $FOLDERS; do
+            echo "Publishing $f"
+            python publish.py "$f" --publish
+          done
