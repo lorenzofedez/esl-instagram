@@ -17,7 +17,18 @@ IG_USER = os.environ.get("IG_USER_ID", "17841473849273606")
 BASE = os.environ["IMAGE_BASE_URL"].rstrip("/")
 
 
+class GraphError(Exception):
+    pass
+
+
 def call(method, path, **params):
+    try:
+        return _call(method, path, **params)
+    except GraphError as e:
+        sys.exit(str(e))
+
+
+def _call(method, path, **params):
     params["access_token"] = TOKEN
     data = urllib.parse.urlencode(params).encode()
     url = f"{GRAPH}/{path}"
@@ -29,7 +40,7 @@ def call(method, path, **params):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
-        sys.exit(f"Graph API error on {path}: {e.read().decode()}")
+        raise GraphError(f"Graph API error on {path}: {e.read().decode()}")
 
 
 def wait_ready(container_id):
@@ -71,7 +82,23 @@ def main():
         if handles:  # spread tags across the slide; they only show when tapped
             extra["user_tags"] = json.dumps([{"username": h, "x": round(0.2 + 0.6 * k / max(len(handles) - 1, 1), 2), "y": 0.9}
                                              for k, h in enumerate(handles)])
-        c = call("POST", f"{IG_USER}/media", image_url=u, is_carousel_item="true", **extra)["id"]
+        try:
+            c = _call("POST", f"{IG_USER}/media", image_url=u, is_carousel_item="true", **extra)["id"]
+        except GraphError as err:
+            if not extra:
+                sys.exit(str(err))
+            print(f"WARNING: tags rejected on {s.name} ({err}); retrying one by one")
+            ok = []
+            for h in handles:  # keep only handles Instagram accepts
+                try:
+                    _call("POST", f"{IG_USER}/media", image_url=u, is_carousel_item="true",
+                          user_tags=json.dumps([{"username": h, "x": 0.5, "y": 0.9}]))
+                    ok.append(h)
+                except GraphError:
+                    print(f"WARNING: dropping invalid tag @{h}")
+            extra = {"user_tags": json.dumps([{"username": h, "x": round(0.2 + 0.6 * k / max(len(ok) - 1, 1), 2), "y": 0.9}
+                                              for k, h in enumerate(ok)])} if ok else {}
+            c = call("POST", f"{IG_USER}/media", image_url=u, is_carousel_item="true", **extra)["id"]
         wait_ready(c)
         children.append(c)
     parent = call("POST", f"{IG_USER}/media", media_type="CAROUSEL",

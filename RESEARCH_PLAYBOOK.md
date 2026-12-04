@@ -29,9 +29,11 @@ Founder direction (approved design v8): **simple and readable above all.** 4 cat
 - **Resident Advisor:** ra.co/events/es/barcelona?startDate=YYYY-MM-DD.
 - **Ajuntament:** barcelona.cat (agenda, Nadal), guia.barcelona.cat, agenda500.barcelona.cat; museum free days (first Sunday of the month).
 
-## 4. Organiser handles — collect, but DO NOT tag
-- No in-post tags and no @handles of other organisers in the caption (founder decision 30 Nov 2026). Still fill the `ig` field when the handle is on the organiser's own page (never guess). No `tags.json`.
-- Our handles: run club / F3DEZ community = @f3dezbarcelona; nightlife / guestlist = @barcelonanightlife_f3dez.
+## 4. Organiser tags — ON (founder decision 4 Dec 2026)
+- Each slide tags the Instagram accounts of the organisers on it (in-photo tags, visible when tapped). No @handles in the caption.
+- Fill the `ig` field (handle without @) for every item where the organiser's Instagram is shown **on their own event/organiser page or official site**. Never guess a handle; if you can't find it, leave `ig` empty.
+- Our own events: @f3dezbarcelona for run club / sport / F3DEZ community, @barcelonanightlife_f3dez for nightlife and guestlist.
+- `build.py` writes `tags.json` automatically from the `ig` fields. If Instagram rejects a handle, `publish.py` drops it and still publishes.
 
 ## 5. Verification rules
 1. Exact date, venue, organiser and a source URL for every item; drop anything you cannot verify for the target week.

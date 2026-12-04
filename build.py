@@ -6,7 +6,7 @@ Reads week.json (same format as templates/week_example.json) and caption.txt fro
 same folder, renders the slides with render.py and writes slide_01.jpg ... into that folder.
 Pushing the folder to main publishes it to Instagram (see .github/workflows/publish.yml).
 """
-import sys, pathlib, tempfile, subprocess
+import sys, json, pathlib, tempfile, subprocess
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).parent.resolve()
@@ -26,6 +26,19 @@ def main(week_json):
             old.unlink()
         for p in pngs:
             Image.open(p).convert("RGB").save(folder / (p.stem + ".jpg"), quality=92)
+    # organiser tags: slide_02.. = one slide per section, handles from the "ig" field (max 20 per slide)
+    week = json.loads(src.read_text())
+    tags = {}
+    for k, s in enumerate(week["sections"], 2):
+        hs = []
+        for i in s["items"]:
+            h = (i.get("ig") or "").strip().lstrip("@").lower()
+            if h and h not in hs:
+                hs.append(h)
+        if hs:
+            tags[f"slide_{k:02d}.jpg"] = hs[:20]
+    (folder / "tags.json").write_text(json.dumps(tags, indent=1))
+    print("tags:", {k: len(v) for k, v in tags.items()})
     print(f"built {len(pngs)} slides in {folder}")
 
 
