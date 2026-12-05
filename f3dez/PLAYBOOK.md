@@ -10,8 +10,9 @@ Fully automatic (founder decision, 5 Dec 2026): every Monday research the sport 
 
 ## Our sessions (slide 2) — source of truth
 - friendsinbarcelona.com/sport → "Next sessions" (exact dates for this week) + "Weekly Sports Schedule".
-- erasmusbarcelona.es event pages (hyroxclass, erasmus-workout-outside-girly, erasmus-beach-volleyball-tournament-01, erasmus-sunrise-paddle-surf…; data in `__NEXT_DATA__` → props.pageProps.seo.event).
+- erasmusbarcelona.es event pages (hyroxclass, erasmus-workout-outside-girly, erasmus-beach-volleyball-tournament-01…; data in `__NEXT_DATA__` → props.pageProps.seo.event).
 - meetup.com/makefriendsinbarcelona (F3DEZ Running Club etc.).
+- **Paddle surf: always use the friendsinbarcelona.com page** (friendsinbarcelona.com/event-details/sunrise-paddle-surf-1): every day 06:00, meet at Carrer Almirall Aixada 32 (Barceloneta), €15 incl. board & instructor. Bookings only on friendsinbarcelona.com (link in bio). Never use the SeaYou / erasmusbarcelona.es version of it.
 - Only sport (run, HIIT, HYROX, workout, pilates/yoga, beach volley, padel, paddle surf…). No parties, no beer pong, no trips.
 - Include a session only if it is scheduled for this week (Next sessions / event page date). Recurring daily items (sunrise paddle surf) → day "DAILY", put last.
 - Max 8 rows. Order by day/time.
