@@ -4,12 +4,12 @@ on:
   # Automatic: pushing a NEW posts/<date>/caption.txt to main publishes that folder.
   push:
     branches: [main]
-    paths: ["posts/**/caption.txt"]
+    paths: ["posts/**/caption.txt", "f3dez/posts/**/caption.txt"]
   # Manual: run from the Actions tab (dry run by default).
   workflow_dispatch:
     inputs:
       folder:
-        description: "Post folder, e.g. posts/2026-11-30"
+        description: "Post folder, e.g. posts/2026-11-30 or f3dez/posts/2026-12-07"
         required: true
       publish:
         description: "Really publish to Instagram? (false = dry run)"
@@ -32,14 +32,23 @@ jobs:
           python-version: "3.12"
       - name: Publish
         env:
+          F3DEZ_IG_USER_ID: ""   # @f3dezbarcelona Instagram ID, set once the account is in the business portfolio
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
         run: |
+          pub() {  # $1 = folder, $2 = --publish or empty
+            case "$1" in
+              f3dez/*)
+                if [ -z "$F3DEZ_IG_USER_ID" ]; then echo "::error::F3DEZ_IG_USER_ID not set yet, cannot publish $1"; return 1; fi
+                IG_USER_ID="$F3DEZ_IG_USER_ID" python publish.py "$1" $2 ;;
+              *) python publish.py "$1" $2 ;;
+            esac
+          }
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ "${{ inputs.publish }}" = "true" ]; then
-              python publish.py "${{ inputs.folder }}" --publish
+              pub "${{ inputs.folder }}" --publish
             else
-              python publish.py "${{ inputs.folder }}"
+              pub "${{ inputs.folder }}"
             fi
             exit 0
           fi
@@ -48,9 +57,9 @@ jobs:
           if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             BEFORE="$(git rev-list --max-parents=0 HEAD | tail -1)"
           fi
-          FOLDERS=$(git diff --name-only --diff-filter=A "$BEFORE" "${{ github.sha }}" -- 'posts/*/caption.txt' | xargs -r -n1 dirname | sort -u)
+          FOLDERS=$(git diff --name-only --diff-filter=A "$BEFORE" "${{ github.sha }}" -- 'posts/*/caption.txt' 'f3dez/posts/*/caption.txt' | xargs -r -n1 dirname | sort -u)
           if [ -z "$FOLDERS" ]; then echo "No new post folders in this push."; exit 0; fi
           for f in $FOLDERS; do
             echo "Publishing $f"
-            python publish.py "$f" --publish
+            pub "$f" --publish
           done
