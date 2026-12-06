@@ -1,0 +1,25 @@
+{
+ "week_label": "7 — 13 December",
+ "week_num": 50,
+ "range": "7 — 13 DEC 2026",
+ "cover_photo": "photos/cover1.jpg",
+ "sports": ["RUN", "HIIT", "HYROX", "VOLLEY", "YOGA", "PADEL", "SURF"],
+ "f3dez": [
+  {"day": "TUE 8", "title": "HIIT + RUN", "sub": "Maka Maka · Barceloneta", "time": "18:00", "free": true, "ig": "f3dezbarcelona"},
+  {"day": "WED 9", "title": "MORNING RUN", "sub": "Maka Maka · Barceloneta", "time": "08:00", "free": true, "ig": "f3dezbarcelona"},
+  {"day": "FRI 11", "title": "GIRLY WORKOUT", "sub": "La Cala · Barceloneta · €5", "time": "15:30", "ig": "f3dezbarcelona"},
+  {"day": "SAT 12", "title": "BEACH VOLLEYBALL", "sub": "In front of Opium · €5", "time": "11:30", "ig": "f3dezbarcelona"},
+  {"day": "SAT 12", "title": "HYROX TRAINING", "sub": "PrepNation · Gràcia · €10", "time": "15:00", "ig": "f3dezbarcelona"},
+  {"day": "DAILY", "title": "SUNRISE PADDLE SURF", "sub": "Almirall Aixada 32 · Barceloneta · €15", "time": "06:00", "ig": "f3dezbarcelona"}
+ ],
+ "others": [
+  {"day": "MON 7", "title": "VINYASA YOGA", "sub": "Roots Yoga · Spirit Sadhana, Eixample · €5", "time": "18:00", "book": "meetup", "ig": ""},
+  {"day": "MON 7", "title": "STRENGTH FOR RUNNERS", "sub": "PB Running Club · Ciutadella · €10", "time": "19:30", "book": "meetup", "ig": ""},
+  {"day": "TUE 8", "title": "WOMEN'S SOCIAL RUN", "sub": "La Colectiva · Arc de Triomf", "time": "19:00", "free": true, "book": "luma", "ig": "la.colectiva.bcn"},
+  {"day": "TUE 8", "title": "CASUAL RUNNERS", "sub": "Barcelona Casual Runners · El Parc, Poblenou", "time": "19:30", "book": "meetup", "ig": ""},
+  {"day": "WED 9", "title": "BATTLE RUN", "sub": "Running Club Barcelona · CrossFit Poblenou", "time": "19:00", "free": true, "book": "luma", "ig": "runningclub_bcn"},
+  {"day": "FRI 11", "title": "SOCIAL PADEL NIGHT", "sub": "Social Padel Club · L'Hospitalet · €32.67", "time": "19:30", "book": "luma", "ig": "socialpadelclub.bcn"},
+  {"day": "SAT 12", "title": "SOCIAL RUN", "sub": "Funtastic Race · Creu Coberta, Sants", "time": "09:30", "book": "meetup", "ig": ""},
+  {"day": "SUN 13", "title": "BEACH VOLLEY TOURNAMENT", "sub": "ATP Beach Volley · Somorrostro · €18", "time": "09:00", "book": "meetup", "ig": ""}
+ ]
+}

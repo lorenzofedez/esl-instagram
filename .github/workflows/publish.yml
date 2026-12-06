@@ -32,7 +32,7 @@ jobs:
           python-version: "3.12"
       - name: Publish
         env:
-          F3DEZ_IG_USER_ID: ""   # @f3dezbarcelona Instagram ID, set once the account is in the business portfolio
+          F3DEZ_IG_USER_ID: "17841475599738429"   # @f3dezbarcelona
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
         run: |
