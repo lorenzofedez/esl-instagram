@@ -42,7 +42,8 @@ One slide per category, 2–5 events each (slides with 4+ events switch to a com
 - Every event verified for this week's date with a source URL; every place verified as open. Never invent prices, addresses or awards.
 - NEVER include Bluvita / Blu Vita, erasmusbarcelona.org or erasmusbarcelona.com.
 - Paddle surf: only friendsinbarcelona.com (never SeaYou/erasmusbarcelona.es).
-- `ig`: organiser/restaurant Instagram handle only when shown on their own site/page; build.py tags them on the slide where each event/place appears. Never put @handles in the caption.
+- **Tag EVERY restaurant (founder: fundamental).** Each of the 5 places must have its `ig` handle. Verify it by opening https://www.instagram.com/<handle>/ (the page title must show the restaurant's name) or from the restaurant's own website / Guía Repsol / Time Out. If a place has no verifiable Instagram account, replace it with another place that has one. Known handles: La Balmesina @la_balmesina, Sartoria Panatieri @sartoriapanatieri, Xemei @xemeibcn, A33 @a33bcn, Le Cucine Mandarosso @lecucinemandarosso.
+- Events: add `ig` for organisers/venues when verifiable the same way (our F3DEZ events: f3dezbarcelona). build.py tags everything on the slide where it appears (max 20 tags per slide). Never put @handles in the caption.
 - Text limits so rows never overflow: title ≤ 24 chars, sub ≤ 48 chars, day ≤ 7 chars ("Gio 10", "Fino 13"), time ≤ 6 chars, book ≤ 14 chars. Max 5 events per menu slide.
 
 ## week.json (see templates/week_example.json)

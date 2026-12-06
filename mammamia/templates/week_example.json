@@ -19,7 +19,8 @@
    "time": "21:00",
    "title": "Barça – Man City",
    "sub": "Champions · Spotify Camp Nou",
-   "book": "fcbarcelona"
+   "book": "fcbarcelona",
+   "ig": "fcbarcelona"
   },
   {
    "course": "sport",
@@ -144,27 +145,32 @@
   {
    "day": "pizza",
    "title": "La Balmesina",
-   "sub": "Fondata da 3 veronesi · 50 Top Pizza Europe"
+   "sub": "Fondata da 3 veronesi · 50 Top Pizza Europe",
+   "ig": "la_balmesina"
   },
   {
    "day": "pizza",
    "title": "Sartoria Panatieri",
-   "sub": "Gràcia · in una casa modernista del 1870"
+   "sub": "Gràcia · in una casa modernista del 1870",
+   "ig": "sartoriapanatieri"
   },
   {
    "day": "trattoria",
    "title": "Xemei",
-   "sub": "Cucina veneziana dei gemelli Colombo"
+   "sub": "Cucina veneziana dei gemelli Colombo",
+   "ig": "xemeibcn"
   },
   {
    "day": "pizza",
    "title": "A33",
-   "sub": "Sant Antoni · pizza napoletana"
+   "sub": "Sant Antoni · pizza napoletana",
+   "ig": "a33bcn"
   },
   {
-   "day": "aperitivo",
+   "day": "trattoria",
    "title": "Le Cucine Mandarosso",
-   "sub": "Spritz e aperitivo all'italiana"
+   "sub": "El Born · pasta fatta in casa",
+   "ig": "lecucinemandarosso"
   }
  ]
 }
