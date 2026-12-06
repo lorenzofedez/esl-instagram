@@ -3,7 +3,7 @@
 Fully automatic (founder decision, 6 Dec 2026): every Monday research the week (Monday–Sunday), build the carousel and publish it on @mammamiasbcn. No approval step.
 Goal: build the biggest Italian community in Barcelona. Make Italians feel part of something new: useful, warm, a bit funny. Full strategy: the "Italiani a Barcellona — Piano di lancio della community" doc.
 
-## Style: "Mamma mia, che settimana!" (founder choice, 6 Dec 2026 — keep it every Monday)
+## Style: "Mamma mias, che settimana!" (founder choice, 6 Dec 2026 — keep it every Monday)
 Bold tricolore: tilted Italian flag band on the cover, big Anton type, slides alternate green / cream / red, yellow day tags. Same look every week so people recognise it in the feed. Do not switch styles.
 
 ## Language and tone
@@ -20,7 +20,7 @@ Italian, informal, like a friend who has lived here for years, with a touch of S
 One slide per category, 2–4 events each (10–14 total; slides with 4 events switch to a compact layout automatically), all verified for this week:
 - `social`: language exchanges, aperitivo nights, Italian meetups, coffee/networking events.
 - `sport`: run clubs, padel, fitness classes, big matches to watch or attend (Barça, Champions, Nazionale/Serie A screenings in Italian bars).
-- `nightlife`: concerts (especially Italian artists), club nights (Razzmatazz, Apolo, Input, etc.), Italian parties.
+- `nightlife`: always a MIX of styles — one commercial night, one techno night, one reggaeton/latin night (take them from F3DEZ Nightlife on friendsinbarcelona.com/nightlife: Opium, Sutton, Shôko, KU, Twenties, Downtown, Otto Zutz…, `"book": "F3DEZ list"`, `"mine": true`, genre in `sub`), plus an Italian concert or party if there is one. Never all from the same venue. Use time "notte" unless the start time is stated.
 - `creative`: Italian cinema, exhibitions, books, theatre, markets, workshops.
 - Then "Mangia come a casa" (5 Italian places).
 - **Our events ARE included** (founder, 6 Dec 2026), marked `"mine": true`, `"book": "link in bio"`, `"ig": "f3dezbarcelona"` (or the right own account):
@@ -30,7 +30,7 @@ One slide per category, 2–4 events each (10–14 total; slides with 4 events s
 - Never 3+ events from the same organiser/venue in one category if alternatives exist.
 
 ## Slides (render_mammamia.py)
-1. Cover "MAMMA MIA, CHE SETTIMANA!" + date + `hook` (numbers: how many plans + places). Cover is top priority.
+1. Cover "MAMMA MIAS, CHE SETTIMANA!" + date + `hook` (numbers: how many plans + places). Cover is top priority.
 2–5. Social (cream) · Sport (red) · Nightlife (F3DEZ purple, with the F3DEZ Nightlife note) · Creative (green). Order events by date inside each slide.. Empty categories are skipped.
 6. Mangia come a casa — 5 Italian places, numbered 01–05. Rotate a theme each week (pizza napoletana, carbonara, gelato, aperitivo, colazione con cornetto, panettone at Christmas…). Never repeat a place used in the previous 4 weeks (check older mammamia/posts).
 7. Closing slide "Benvenuto a casa." (fixed).
@@ -47,7 +47,7 @@ One slide per category, 2–4 events each (10–14 total; slides with 4 events s
 
 ## Caption (caption.txt), Italian
 ```
-Mamma mia, che settimana! 🇮🇹 Cosa si fa a Barcellona 7–13 dicembre: 12 piani + 5 posti dove mangiare come a casa
+Mamma mias, che settimana! 🇮🇹 Cosa si fa a Barcellona 7–13 dicembre: 12 piani + 5 posti dove mangiare come a casa
 
 🥂 SOCIAL
 • Gio 10 19:15 · Scambio italiano-spagnolo · Aloha (Meetup)

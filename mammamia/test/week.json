@@ -1,7 +1,7 @@
 {
  "week_label": "7 — 13 dicembre",
  "week_num": 50,
- "hook": "13 piani a Barcellona tra social, sport, serate e cultura + 5 posti dove mangiare come a casa",
+ "hook": "14 piani a Barcellona tra social, sport, serate e cultura + 5 posti dove mangiare come a casa",
  "events": [
   {
    "course": "social",
@@ -64,6 +64,15 @@
   },
   {
    "course": "nightlife",
+   "day": "Lun 7",
+   "time": "notte",
+   "title": "Sight @ KU",
+   "sub": "Techno · Magda, Marc Houle, Gaiser",
+   "book": "F3DEZ list",
+   "mine": true
+  },
+  {
+   "course": "nightlife",
    "day": "Mer 9",
    "time": "20:30",
    "title": "Radio Italia Live",
@@ -72,19 +81,21 @@
   },
   {
    "course": "nightlife",
-   "day": "Ven 11",
-   "time": "23:59",
-   "title": "Razzclub: Mainline",
-   "sub": "Club night · Razzmatazz",
-   "book": "razzmatazz"
+   "day": "Gio 10",
+   "time": "notte",
+   "title": "Lonuestro · Twenties",
+   "sub": "Reggaeton & latin",
+   "book": "F3DEZ list",
+   "mine": true
   },
   {
    "course": "nightlife",
-   "day": "Sab 12",
-   "time": "23:59",
-   "title": "Razzclub: Antidoto",
-   "sub": "Techno con Objekt · Razzmatazz",
-   "book": "razzmatazz"
+   "day": "Ven 11",
+   "time": "notte",
+   "title": "Addicted · Opium",
+   "sub": "Commerciale · fronte mare",
+   "book": "F3DEZ list",
+   "mine": true
   },
   {
    "course": "creative",

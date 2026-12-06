@@ -1,4 +1,4 @@
-"""Mamma Mia BCN weekly carousel (@mammamiasbcn) - "Mamma mia, che settimana!".
+"""Mamma Mia BCN weekly carousel (@mammamiasbcn) - "Mamma mias, che settimana!".
 Bold tricolore style: big Anton type, slides alternate green / cream / red. Deliberately different from ESL / F3DEZ.
 Usage: python3 render_mammamia.py week.json out_dir/
 Slides: 1 cover · one slide per category (social, sport, nightlife, creative; empty ones skipped) · mangia come a casa · end
@@ -10,12 +10,12 @@ ROOT = pathlib.Path(__file__).parent.resolve()
 e = html.escape
 F = (ROOT / "fonts").as_uri()
 GREEN, CREAM, RED, YELLOW, INK = "#0E5C3A", "#FFF7E8", "#C8102E", "#F4C542", "#1A1A1A"
-PURPLE, LILAC = "#7C4DFF", "#D99BF5"  # F3DEZ colours, used for the nightlife slide
+F3BG, VIOLET, LILAC = "#0C0B10", "#6B3BFF", "#E59BFF"  # F3DEZ Barcelona colours (friendsinbarcelona.com), nightlife slide
 # category key -> (title, kicker, bg, fg, accent)
 # category key -> (title, kicker, bg, fg, accent, note)
 CATS = [("social", "Social", "aperitivi, scambi e gente nuova", CREAM, INK, RED, ""),
         ("sport", "Sport", "allenarsi, correre, tifare", RED, CREAM, YELLOW, ""),
-        ("nightlife", "Nightlife", "concerti e serate", PURPLE, CREAM, YELLOW,
+        ("nightlife", "Nightlife", "concerti e serate", F3BG, CREAM, LILAC,
          "Tutte le serate della settimana → F3DEZ Nightlife su friendsinbarcelona.com"),
         ("creative", "Creative", "cinema, arte e mercatini", GREEN, CREAM, YELLOW, "")]
 OLD = {"antipasti": "social", "primi": "creative", "secondi": "sport", "dolci": "nightlife"}
@@ -74,9 +74,14 @@ def row(i, accent):
 def cat_slide(cat, its, wl, foot):
     key, title, kicker, bg, fg, accent, note = cat
     nb = f'<div class="note">{e(note)}</div>' if note else ""
+    theme = ""
+    if key == "nightlife":
+        theme = (f"<style>.hd h2{{color:{LILAC};text-shadow:0 0 40px {VIOLET}aa}}.when{{background:{VIOLET};color:#fff}}"
+                 f".ours{{background:{LILAC};color:{F3BG}}}.note{{background:{VIOLET};border-left-color:{LILAC};border-radius:14px}}"
+                 f"body{{background:radial-gradient(900px 600px at 50% -10%,{VIOLET}55,transparent 70%),{F3BG}!important}}</style>")
     compact = " compact" if len(its) > 3 else ""
     return page(f'<div class="hd"><div class="k sp" style="color:{accent}">{e(wl)} · {e(kicker)}</div><h2>{title}</h2></div>'
-                f'<div class="list{compact}">{"".join(row(x, accent) for x in its)}</div>{nb}<div class="foot sp">{e(foot)}</div>', bg, fg)
+                f'<div class="list{compact}">{"".join(row(x, accent) for x in its)}</div>{nb}<div class="foot sp">{e(foot)}</div>{theme}', bg, fg)
 
 
 def main(src, out):
@@ -84,8 +89,8 @@ def main(src, out):
     out = pathlib.Path(out).resolve(); out.mkdir(parents=True, exist_ok=True)
     ev = d["events"]
     wl = d["week_label"]
-    slides = [page(f"""<div class="cv"><div class="k sp">Mamma Mia BCN · {e(wl)}</div>
-        <h1>Mamma mia,<br><i>che</i> settimana!</h1><p>{e(d['hook'])}</p></div>
+    slides = [page(f"""<div class="cv"><div class="k sp">Mamma Mias BCN · {e(wl)}</div>
+        <h1>Mamma mias,<br><i>che</i> settimana!</h1><p>{e(d['hook'])}</p></div>
         <div class="swipe sp">scorri →</div>""", GREEN, CREAM, flag=True)]
     for cat in CATS:
         its = [x for x in ev if OLD.get(x.get("course"), x.get("course")) == cat[0]]
