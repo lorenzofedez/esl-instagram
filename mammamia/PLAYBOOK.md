@@ -17,13 +17,13 @@ Slides in Italian (simple words, so Spanish speakers understand too) with a touc
 5. Also: Italian concerts/comedy at Razzmatazz, Apolo, Sala Barts; Nazionale or big Serie A matches in Italian bars; Christmas markets and big city events.
 
 ## Categories (founder request, 6 Dec 2026) — `course` field
-One slide per category, 2–4 events each (10–14 total; slides with 4 events switch to a compact layout automatically), all verified for this week:
+One slide per category, 2–5 events each (slides with 4+ events switch to a compact layout automatically), all verified for this week:
 - `social`: language exchanges, aperitivo nights, Italian meetups, coffee/networking events.
 - `sport`: run clubs, padel, fitness classes, big matches to watch or attend (Barça, Champions, Nazionale/Serie A screenings in Italian bars).
-- `nightlife`: focus on OUR best venues (founder, 6 Dec 2026), all from F3DEZ Nightlife (friendsinbarcelona.com/nightlife), `"mine": true`, `"book": "F3DEZ list"`:
-  - EVERY week the Sunday route: **Tardeo all'italiana at Velissima** (Sunday predrink, time "tardeo") → **free Sunday dinner at Opium** for everyone with the F3DEZ list (time "cena").
-  - Main club nights: **Sutton** and/or **Shôko** (they pay us best) — pick their strongest night of the week.
-  - Other venues only if there is space. Italian concerts go in `creative`. Use "notte" unless a start time is stated; never invent times.
+- `nightlife`: 4–5 events, a MIX of ours and external (the fixed note at the bottom already sends people to all F3DEZ nights):
+  - OURS (`"mine": true`, `"book": "F3DEZ list"`, from friendsinbarcelona.com/nightlife): EVERY week the Sunday route — **Tardeo all'italiana at Velissima** (Sunday predrink, time "tardeo") and the **free Sunday dinner at Opium** for everyone with the F3DEZ list (time "cena") — plus ONE strongest night at **Sutton or Shôko** (they pay us best; alternate week by week).
+  - EXTERNAL (2 events): concerts and club nights found on Google / Resident Advisor (ra.co) / Razzmatazz, Apolo, Input, Sala Barts agendas — prefer Italian artists, big names, different genres. Use the organiser's site as `book`.
+  - Never invent times: use "notte", "tardeo", "cena", "live" when no start time is stated.
 - `creative`: Italian cinema, exhibitions, books, theatre, markets, workshops.
 - "Mangia come a casa" (5 Italian places) comes first, right after the cover.
 - **Our events ARE included** (founder, 6 Dec 2026), marked `"mine": true`, `"book": "link in bio"`, `"ig": "f3dezbarcelona"` (or the right own account):

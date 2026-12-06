@@ -1,7 +1,7 @@
 {
  "week_label": "7 — 13 dicembre",
  "week_num": 50,
- "hook": "5 posti dove mangiare italiano + 14 piani tra sport, serate, cultura e social",
+ "hook": "5 posti dove mangiare italiano + 15 piani tra sport, serate, cultura e social",
  "events": [
   {
    "course": "sport",
@@ -40,12 +40,19 @@
   },
   {
    "course": "nightlife",
-   "day": "Gio 10",
-   "time": "notte",
-   "title": "Jolie Thursdays · Sutton",
-   "sub": "Il giovedì al club di Tuset",
-   "book": "F3DEZ list",
-   "mine": true
+   "day": "Ven 11",
+   "time": "live",
+   "title": "La Sra Tomasa",
+   "sub": "Concerto · Razzmatazz · da €27",
+   "book": "razzmatazz"
+  },
+  {
+   "course": "nightlife",
+   "day": "Sab 12",
+   "time": "23:59",
+   "title": "Razzclub: Antidoto",
+   "sub": "Techno con Objekt · Razzmatazz",
+   "book": "razzmatazz"
   },
   {
    "course": "nightlife",
