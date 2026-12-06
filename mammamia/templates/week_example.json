@@ -1,25 +1,109 @@
 {
  "week_label": "7 — 13 dicembre",
  "week_num": 50,
- "hook": "9 piani italiani per la settimana e 5 posti dove mangiare come a casa.",
+ "hook": "9 piani italiani a Barcellona + 5 posti dove mangiare come a casa",
  "events": [
-  {"course": "antipasti", "day": "Gio 10", "time": "19:15", "title": "Scambio italiano-spagnolo", "sub": "Aloha, Carrer de Provença 159", "book": "meetup"},
-  {"course": "antipasti", "day": "Sab 12", "time": "20:00", "title": "Pizza night & lingue", "sub": "Trafalgar Pizza Club, C/ Trafalgar 19", "book": "meetup"},
-  {"course": "primi", "day": "Mer 9", "time": "20:30", "title": "Radio Italia Live", "sub": "Concerto · Razzmatazz, Sala 1", "book": "info IIC"},
-  {"course": "primi", "day": "Ven 11", "time": "19:00", "title": "Cineforum italiano", "sub": "\"Che Dio perdona a tutti\" · Gràcia", "book": "meetup"},
-  {"course": "primi", "day": "fino al 13", "time": "", "title": "Mostra Aldo Rossi", "sub": "Architettura · Istituto Italiano di Cultura", "book": "info IIC"},
-  {"course": "secondi", "day": "Mer 9", "time": "19:00", "title": "Battle Run", "sub": "Running Club Barcelona · CrossFit Poblenou · gratis", "book": "luma"},
-  {"course": "secondi", "day": "Sab 12", "time": "15:00", "title": "HYROX class", "sub": "PrepNation · Gràcia · €10", "book": "link in bio", "mine": true},
-  {"course": "dolci", "day": "ogni giorno", "time": "10–21", "title": "Fira de Santa Llúcia", "sub": "Mercatino di Natale · Av. de la Catedral", "book": "ingresso libero"},
-  {"course": "dolci", "day": "Sab 12", "time": "11:30", "title": "BCN Coffee Rave", "sub": "Labtwentytwo Hotel · €16,50", "book": "luma"}
+  {
+   "course": "antipasti",
+   "day": "Gio 10",
+   "time": "19:15",
+   "title": "Scambio italiano-spagnolo",
+   "sub": "Aloha, Carrer de Provença 159",
+   "book": "meetup"
+  },
+  {
+   "course": "antipasti",
+   "day": "Sab 12",
+   "time": "20:00",
+   "title": "Pizza night & lingue",
+   "sub": "Trafalgar Pizza Club, C/ Trafalgar 19",
+   "book": "meetup"
+  },
+  {
+   "course": "primi",
+   "day": "Mer 9",
+   "time": "20:30",
+   "title": "Radio Italia Live",
+   "sub": "Concerto · Razzmatazz, Sala 1",
+   "book": "info IIC"
+  },
+  {
+   "course": "primi",
+   "day": "Ven 11",
+   "time": "19:00",
+   "title": "Cineforum italiano",
+   "sub": "\"Che Dio perdona a tutti\" · Gràcia",
+   "book": "meetup"
+  },
+  {
+   "course": "primi",
+   "day": "Fino 13",
+   "time": "",
+   "title": "Mostra Aldo Rossi",
+   "sub": "Architettura · Istituto Italiano di Cultura",
+   "book": "info IIC"
+  },
+  {
+   "course": "secondi",
+   "day": "Mer 9",
+   "time": "19:00",
+   "title": "Battle Run",
+   "sub": "Running Club Barcelona · CrossFit Poblenou · gratis",
+   "book": "luma"
+  },
+  {
+   "course": "secondi",
+   "day": "Sab 12",
+   "time": "15:00",
+   "title": "HYROX class",
+   "sub": "PrepNation · Gràcia · €10",
+   "book": "link in bio",
+   "mine": true
+  },
+  {
+   "course": "dolci",
+   "day": "Ogni dì",
+   "time": "10–21",
+   "title": "Fira de Santa Llúcia",
+   "sub": "Mercatino di Natale · Av. de la Catedral",
+   "book": "ingresso libero"
+  },
+  {
+   "course": "dolci",
+   "day": "Sab 12",
+   "time": "11:30",
+   "title": "BCN Coffee Rave",
+   "sub": "Labtwentytwo Hotel · €16,50",
+   "book": "luma"
+  }
  ],
  "food_title": "La carta",
  "food_sub": "5 posti approvati dagli italiani",
  "food": [
-  {"day": "pizza", "title": "La Balmesina", "sub": "Fondata da 3 veronesi · 50 Top Pizza Europe"},
-  {"day": "pizza", "title": "Sartoria Panatieri", "sub": "Gràcia · in una casa modernista del 1870"},
-  {"day": "trattoria", "title": "Xemei", "sub": "Cucina veneziana dei gemelli Colombo"},
-  {"day": "pizza", "title": "A33", "sub": "Sant Antoni · pizza napoletana"},
-  {"day": "aperitivo", "title": "Le Cucine Mandarosso", "sub": "Spritz e aperitivo all'italiana"}
+  {
+   "day": "pizza",
+   "title": "La Balmesina",
+   "sub": "Fondata da 3 veronesi · 50 Top Pizza Europe"
+  },
+  {
+   "day": "pizza",
+   "title": "Sartoria Panatieri",
+   "sub": "Gràcia · in una casa modernista del 1870"
+  },
+  {
+   "day": "trattoria",
+   "title": "Xemei",
+   "sub": "Cucina veneziana dei gemelli Colombo"
+  },
+  {
+   "day": "pizza",
+   "title": "A33",
+   "sub": "Sant Antoni · pizza napoletana"
+  },
+  {
+   "day": "aperitivo",
+   "title": "Le Cucine Mandarosso",
+   "sub": "Spritz e aperitivo all'italiana"
+  }
  ]
 }
