@@ -1,13 +1,13 @@
 # Mamma Mia BCN — weekly post for Italians in Barcelona (@mammamiasbcn)
 
 Fully automatic (founder decision, 6 Dec 2026): every Monday research the week (Monday–Sunday), build the carousel and publish it on @mammamiasbcn. No approval step.
-Goal: build the biggest Italian community in Barcelona. Make Italians feel part of something new: useful, warm, a bit funny. Full strategy: the "Italiani a Barcellona — Piano di lancio della community" doc.
+Goal: build the biggest Italian community in Barcelona — but the page is FOR EVERYONE (Italians, Spanish, internationals) who likes Italian food, events and vibe; never write as if only Italians are welcome. Spanish-language videos/posts will be added too. Make Italians feel part of something new: useful, warm, a bit funny. Full strategy: the "Italiani a Barcellona — Piano di lancio della community" doc.
 
 ## Style: "Mamma mias, che settimana!" (founder choice, 6 Dec 2026 — keep it every Monday)
 Bold tricolore: tilted Italian flag band on the cover, big Anton type, slides alternate green / cream / red, yellow day tags. Same look every week so people recognise it in the feed. Do not switch styles.
 
 ## Language and tone
-Italian, informal, like a friend who has lived here for years, with a touch of Spanish/Catalan ("¡Vamos!", "vermut", "empadronarse"). Never complain about Italy or Spain. Every post must be worth saving or sharing.
+Slides in Italian (simple words, so Spanish speakers understand too) with a touch of Spanish/Catalan. Caption: Italian, then one short Spanish summary line ("🇪🇸 Esta semana en Barcelona: …"). Informal, like a friend who has lived here for years, with a touch of Spanish/Catalan ("¡Vamos!", "vermut", "empadronarse"). Never complain about Italy or Spain. Every post must be worth saving or sharing.
 
 ## Research — EVERY week, all of these (fresh, never reuse last week's list)
 1. **Meetup**: search meetup.com/find for Barcelona this week with keywords "italiano", "italian", "italia", "intercambio italiano", "language exchange", "aperitivo"; open each event page to confirm date, time and venue.
@@ -22,7 +22,7 @@ One slide per category, 2–4 events each (10–14 total; slides with 4 events s
 - `sport`: run clubs, padel, fitness classes, big matches to watch or attend (Barça, Champions, Nazionale/Serie A screenings in Italian bars).
 - `nightlife`: always a MIX of styles — one commercial night, one techno night, one reggaeton/latin night (take them from F3DEZ Nightlife on friendsinbarcelona.com/nightlife: Opium, Sutton, Shôko, KU, Twenties, Downtown, Otto Zutz…, `"book": "F3DEZ list"`, `"mine": true`, genre in `sub`), plus an Italian concert or party if there is one. Never all from the same venue. Use time "notte" unless the start time is stated.
 - `creative`: Italian cinema, exhibitions, books, theatre, markets, workshops.
-- Then "Mangia come a casa" (5 Italian places).
+- "Mangia come a casa" (5 Italian places) comes first, right after the cover.
 - **Our events ARE included** (founder, 6 Dec 2026), marked `"mine": true`, `"book": "link in bio"`, `"ig": "f3dezbarcelona"` (or the right own account):
   - Sport: ALWAYS the Tuesday F3DEZ run club (Run club + HIIT, 18:00, Maka Maka, Barceloneta, free) — it runs every week; confirm on friendsinbarcelona.com / f3dez PLAYBOOK if the time changed. Add other F3DEZ sport sessions of the week (HYROX, morning run…) when they exist.
   - Nightlife: add our F3DEZ nights of the week from friendsinbarcelona.com (F3DEZ Nightlife). The nightlife slide always carries the fixed note "Tutte le serate della settimana → F3DEZ Nightlife su friendsinbarcelona.com".
@@ -31,8 +31,8 @@ One slide per category, 2–4 events each (10–14 total; slides with 4 events s
 
 ## Slides (render_mammamia.py)
 1. Cover "MAMMA MIAS, CHE SETTIMANA!" + date + `hook` (numbers: how many plans + places). Cover is top priority.
-2–5. Social (cream) · Sport (red) · Nightlife (F3DEZ purple, with the F3DEZ Nightlife note) · Creative (green). Order events by date inside each slide.. Empty categories are skipped.
-6. Mangia come a casa — 5 Italian places, numbered 01–05. Rotate a theme each week (pizza napoletana, carbonara, gelato, aperitivo, colazione con cornetto, panettone at Christmas…). Never repeat a place used in the previous 4 weeks (check older mammamia/posts).
+2. Mangia come a casa — 5 Italian places, numbered 01–05. Rotate a theme each week (pizza napoletana, carbonara, gelato, aperitivo, colazione con cornetto, panettone at Christmas…). Never repeat a place used in the previous 4 weeks (check older mammamia/posts).
+3–6. Sport (red) · Nightlife (F3DEZ black/violet/lilac, with the F3DEZ Nightlife note) · Creative (green) · Social (cream). Empty categories are skipped. Order events by date inside each slide.
 7. Closing slide "Benvenuto a casa." (fixed).
 
 ## Rules
@@ -45,27 +45,30 @@ One slide per category, 2–4 events each (10–14 total; slides with 4 events s
 ## week.json (see templates/week_example.json)
 `week_label` "7 — 13 dicembre", `week_num` ISO week, `hook`, `events` [{course, day, time, title, sub, book, ig?, mine?}], `food_title`, `food_sub`, `food` [{day (= type: pizza, gelato…), title, sub, ig?}].
 
-## Caption (caption.txt), Italian
+## Caption (caption.txt)
 ```
-Mamma mias, che settimana! 🇮🇹 Cosa si fa a Barcellona 7–13 dicembre: 12 piani + 5 posti dove mangiare come a casa
-
-🥂 SOCIAL
-• Gio 10 19:15 · Scambio italiano-spagnolo · Aloha (Meetup)
-⚽ SPORT
-• …
-🌙 NIGHTLIFE
-• …
-🎨 CREATIVE
-• …
+Mamma mias, che settimana! 🇮🇹 Cosa si fa a Barcellona 7–13 dicembre: 14 piani + 5 posti dove mangiare come a casa
 
 🍝 MANGIA COME A CASA
 1. La Balmesina — pizza
 …
+⚽ SPORT
+• Mar 8 18:00 · Run club + HIIT · Maka Maka (link in bio)
+…
+🌙 NIGHTLIFE
+• Gio 10 · Lonuestro · Twenties — reggaeton (F3DEZ list)
+…
+Tutte le serate: F3DEZ Nightlife su friendsinbarcelona.com
+🎨 CREATIVE
+• …
+🥂 SOCIAL
+• …
 
+🇪🇸 Esta semana en Barcelona: comida italiana de verdad, deporte, fiestas y planes para todos.
 Pagamento solo sui siti ufficiali degli organizzatori.
-Salvalo e mandalo a chi ha bisogno di sentirsi a casa 💚🤍❤️
+Salvalo e mandalo a chi deve uscire questa settimana 💚🤍❤️
 Entra nella community → link in bio
-#mammamiasbcn #italianiabarcellona #italianiinspagna #barcellona #barcelona
+#mammamiasbcn #italianiabarcellona #barcellona #barcelona #planesbarcelona #comidaitaliana
 ```
 
 ## Build & publish

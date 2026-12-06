@@ -1,7 +1,7 @@
 """Mamma Mia BCN weekly carousel (@mammamiasbcn) - "Mamma mias, che settimana!".
 Bold tricolore style: big Anton type, slides alternate green / cream / red. Deliberately different from ESL / F3DEZ.
 Usage: python3 render_mammamia.py week.json out_dir/
-Slides: 1 cover · one slide per category (social, sport, nightlife, creative; empty ones skipped) · mangia come a casa · end
+Slides: 1 cover · mangia come a casa · sport · nightlife · creative · social (empty categories skipped) · end
 """
 import json, sys, html, pathlib
 from playwright.sync_api import sync_playwright
@@ -13,11 +13,11 @@ GREEN, CREAM, RED, YELLOW, INK = "#0E5C3A", "#FFF7E8", "#C8102E", "#F4C542", "#1
 F3BG, VIOLET, LILAC = "#0C0B10", "#6B3BFF", "#E59BFF"  # F3DEZ Barcelona colours (friendsinbarcelona.com), nightlife slide
 # category key -> (title, kicker, bg, fg, accent)
 # category key -> (title, kicker, bg, fg, accent, note)
-CATS = [("social", "Social", "aperitivi, scambi e gente nuova", CREAM, INK, RED, ""),
-        ("sport", "Sport", "allenarsi, correre, tifare", RED, CREAM, YELLOW, ""),
+CATS = [("sport", "Sport", "allenarsi, correre, tifare", RED, CREAM, YELLOW, ""),
         ("nightlife", "Nightlife", "concerti e serate", F3BG, CREAM, LILAC,
          "Tutte le serate della settimana → F3DEZ Nightlife su friendsinbarcelona.com"),
-        ("creative", "Creative", "cinema, arte e mercatini", GREEN, CREAM, YELLOW, "")]
+        ("creative", "Creative", "cinema, arte e mercatini", GREEN, CREAM, YELLOW, ""),
+        ("social", "Social", "aperitivi, scambi e gente nuova", CREAM, INK, RED, "")]
 OLD = {"antipasti": "social", "primi": "creative", "secondi": "sport", "dolci": "nightlife"}
 
 CSS = f"""
@@ -92,17 +92,17 @@ def main(src, out):
     slides = [page(f"""<div class="cv"><div class="k sp">Mamma Mias BCN · {e(wl)}</div>
         <h1>Mamma mias,<br><i>che</i> settimana!</h1><p>{e(d['hook'])}</p></div>
         <div class="swipe sp">scorri →</div>""", GREEN, CREAM, flag=True)]
+    food = [{**f, "day": f"{k:02d}", "time": f.get("day", "")} for k, f in enumerate(d["food"], 1)]
+    slides.append(page(f"""<div class="hd"><div class="k sp" style="color:{RED}">{e(wl)} · {e(d.get('food_sub', 'dove mangiare come a casa'))}</div>
+        <h2>Mangia come<br>a casa</h2></div><div class="list compact" style="top:420px">{''.join(row(f, RED) for f in food)}</div>
+        <div class="foot sp">salva il post · scorri per gli eventi →</div>""", CREAM, INK))
     for cat in CATS:
         its = [x for x in ev if OLD.get(x.get("course"), x.get("course")) == cat[0]]
         if its:
             slides.append(cat_slide(cat, its, wl, "pagamento solo sui siti ufficiali · scorri →"))
-    food = [{**f, "day": f"{k:02d}", "time": f.get("day", "")} for k, f in enumerate(d["food"], 1)]
-    slides.append(page(f"""<div class="hd"><div class="k sp" style="color:{RED}">{e(wl)} · {e(d.get('food_sub', 'dove mangiare come a casa'))}</div>
-        <h2>Mangia come<br>a casa</h2></div><div class="list compact" style="top:420px">{''.join(row(f, RED) for f in food)}</div>
-        <div class="foot sp">salva il post · mandalo a chi ha fame</div>""", CREAM, INK))
-    slides.append(page(f"""<div class="en"><div class="sp" style="color:{YELLOW};font-size:24px">Italiani a Barcellona</div>
+    slides.append(page(f"""<div class="en"><div class="sp" style="color:{YELLOW};font-size:24px">Mamma Mias BCN · per tutti</div>
         <h1 style="margin-top:20px">Benvenuto<br><span style="color:{YELLOW}">a casa.</span></h1>
-        <p>Ogni lunedì la tua settimana italiana:<br>eventi, cibo vero, gente come te.<br>¡Vamos!</p>
+        <p>Ogni lunedì la settimana a Barcellona:<br>eventi, cucina italiana vera, gente nuova.<br>¡Vente, que hay sitio para todos!</p>
         <div class="cta sp" style="background:{YELLOW};color:{INK}">entra nella community → link in bio</div></div>""", RED, CREAM, flag=False))
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
