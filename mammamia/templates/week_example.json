@@ -1,18 +1,26 @@
 {
  "week_label": "7 — 13 dicembre",
  "week_num": 50,
- "hook": "9 piani italiani a Barcellona + 5 posti dove mangiare come a casa",
+ "hook": "12 piani a Barcellona tra social, sport, serate e cultura + 5 posti dove mangiare come a casa",
  "events": [
   {
-   "course": "antipasti",
+   "course": "social",
    "day": "Gio 10",
    "time": "19:15",
-   "title": "Scambio italiano-spagnolo",
+   "title": "Scambio ita-spa",
    "sub": "Aloha, Carrer de Provença 159",
    "book": "meetup"
   },
   {
-   "course": "antipasti",
+   "course": "social",
+   "day": "Sab 12",
+   "time": "11:30",
+   "title": "BCN Coffee Rave",
+   "sub": "Labtwentytwo Hotel · €16,50",
+   "book": "luma"
+  },
+  {
+   "course": "social",
    "day": "Sab 12",
    "time": "20:00",
    "title": "Pizza night & lingue",
@@ -20,39 +28,23 @@
    "book": "meetup"
   },
   {
-   "course": "primi",
-   "day": "Mer 9",
-   "time": "20:30",
-   "title": "Radio Italia Live",
-   "sub": "Concerto · Razzmatazz, Sala 1",
-   "book": "info IIC"
+   "course": "sport",
+   "day": "Mar 8",
+   "time": "21:00",
+   "title": "Barça – Man City",
+   "sub": "Champions · Spotify Camp Nou",
+   "book": "fcbarcelona"
   },
   {
-   "course": "primi",
-   "day": "Ven 11",
-   "time": "19:00",
-   "title": "Cineforum italiano",
-   "sub": "\"Che Dio perdona a tutti\" · Gràcia",
-   "book": "meetup"
-  },
-  {
-   "course": "primi",
-   "day": "Fino 13",
-   "time": "",
-   "title": "Mostra Aldo Rossi",
-   "sub": "Architettura · Istituto Italiano di Cultura",
-   "book": "info IIC"
-  },
-  {
-   "course": "secondi",
+   "course": "sport",
    "day": "Mer 9",
    "time": "19:00",
    "title": "Battle Run",
-   "sub": "Running Club Barcelona · CrossFit Poblenou · gratis",
+   "sub": "Running Club BCN · Poblenou · gratis",
    "book": "luma"
   },
   {
-   "course": "secondi",
+   "course": "sport",
    "day": "Sab 12",
    "time": "15:00",
    "title": "HYROX class",
@@ -61,23 +53,55 @@
    "mine": true
   },
   {
-   "course": "dolci",
+   "course": "nightlife",
+   "day": "Mer 9",
+   "time": "20:30",
+   "title": "Radio Italia Live",
+   "sub": "Concerto · Razzmatazz, Sala 1",
+   "book": "info IIC"
+  },
+  {
+   "course": "nightlife",
+   "day": "Ven 11",
+   "time": "23:59",
+   "title": "Razzclub: Mainline",
+   "sub": "Club night · Razzmatazz",
+   "book": "razzmatazz"
+  },
+  {
+   "course": "nightlife",
+   "day": "Sab 12",
+   "time": "23:59",
+   "title": "Razzclub: Antidoto",
+   "sub": "Techno con Objekt · Razzmatazz",
+   "book": "razzmatazz"
+  },
+  {
+   "course": "creative",
+   "day": "Ven 11",
+   "time": "19:00",
+   "title": "Cineforum italiano",
+   "sub": "\"Che Dio perdona a tutti\" · Gràcia",
+   "book": "meetup"
+  },
+  {
+   "course": "creative",
+   "day": "Fino 13",
+   "time": "",
+   "title": "Mostra Aldo Rossi",
+   "sub": "Architettura · Istituto Italiano di Cultura",
+   "book": "info IIC"
+  },
+  {
+   "course": "creative",
    "day": "Ogni dì",
    "time": "10–21",
    "title": "Fira de Santa Llúcia",
    "sub": "Mercatino di Natale · Av. de la Catedral",
-   "book": "ingresso libero"
-  },
-  {
-   "course": "dolci",
-   "day": "Sab 12",
-   "time": "11:30",
-   "title": "BCN Coffee Rave",
-   "sub": "Labtwentytwo Hotel · €16,50",
-   "book": "luma"
+   "book": "gratis"
   }
  ],
- "food_title": "La carta",
+ "food_title": "Mangia come a casa",
  "food_sub": "5 posti approvati dagli italiani",
  "food": [
   {

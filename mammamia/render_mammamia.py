@@ -1,7 +1,7 @@
 """Mamma Mia BCN weekly carousel (@mammamiasbcn) - "Mamma mia, che settimana!".
 Bold tricolore style: big Anton type, slides alternate green / cream / red. Deliberately different from ESL / F3DEZ.
 Usage: python3 render_mammamia.py week.json out_dir/
-Slides: 1 cover · 2 aperitivi + cultura · 3 sport + feste · 4 mangia come a casa · 5 end
+Slides: 1 cover · one slide per category (social, sport, nightlife, creative; empty ones skipped) · mangia come a casa · end
 """
 import json, sys, html, pathlib
 from playwright.sync_api import sync_playwright
@@ -10,8 +10,12 @@ ROOT = pathlib.Path(__file__).parent.resolve()
 e = html.escape
 F = (ROOT / "fonts").as_uri()
 GREEN, CREAM, RED, YELLOW, INK = "#0E5C3A", "#FFF7E8", "#C8102E", "#F4C542", "#1A1A1A"
-LABELS = {"antipasti": "Aperitivi e incontri", "primi": "Cultura, musica e cinema",
-          "secondi": "Sport e partite", "dolci": "Feste e serate"}
+# category key -> (title, kicker, bg, fg, accent)
+CATS = [("social", "Social", "aperitivi, scambi e gente nuova", CREAM, INK, RED),
+        ("sport", "Sport", "allenarsi, correre, tifare", RED, CREAM, YELLOW),
+        ("nightlife", "Nightlife", "concerti e serate", INK, CREAM, YELLOW),
+        ("creative", "Creative", "cinema, arte e mercatini", GREEN, CREAM, YELLOW)]
+OLD = {"antipasti": "social", "primi": "creative", "secondi": "sport", "dolci": "nightlife"}
 
 CSS = f"""
 @font-face{{font-family:A;src:url('{F}/anton.woff2')}}
@@ -29,18 +33,19 @@ html,body{{width:1080px;height:1350px;overflow:hidden;font-family:I}}
 .cv p{{font-weight:600;font-size:36px;line-height:1.35;margin-top:36px;max-width:680px}}
 .swipe{{position:absolute;right:70px;bottom:70px;background:{YELLOW};color:{INK};font-size:22px;padding:16px 24px}}
 .hd{{position:absolute;left:70px;right:70px;top:80px}}
-.hd h2{{font-family:A;font-weight:400;font-size:120px;line-height:.9;text-transform:uppercase}}
+.hd h2{{font-family:A;font-weight:400;font-size:150px;line-height:.9;text-transform:uppercase}}
 .hd .k{{font-size:20px;margin-bottom:14px}}
-.list{{position:absolute;left:70px;right:70px;top:300px;bottom:130px;display:flex;flex-direction:column;justify-content:center}}
+.list{{position:absolute;left:70px;right:70px;top:290px;bottom:200px;display:flex;flex-direction:column;justify-content:center}}
 .grp{{font-size:19px;margin:12px 0 14px}}
-.row{{display:flex;gap:26px;align-items:center;margin-bottom:22px}}
-.when{{flex:0 0 150px;background:{YELLOW};color:{INK};text-align:center;padding:12px 6px;transform:rotate(-2deg)}}
-.when b{{display:block;font-family:A;font-weight:400;font-size:38px;line-height:1;text-transform:uppercase}}
-.when span{{display:block;font-weight:800;font-size:20px;margin-top:4px}}
-.tx .t{{font-family:A;font-size:50px;line-height:1.02;text-transform:uppercase}}
-.tx .s{{font-weight:600;font-size:24px;line-height:1.3;margin-top:4px;opacity:.85}}
-.tx .s b{{font-weight:800;letter-spacing:.1em;font-size:17px;margin-left:8px;text-transform:uppercase}}
+.row{{display:flex;gap:30px;align-items:center;margin-bottom:46px}}
+.when{{flex:0 0 176px;background:{YELLOW};color:{INK};text-align:center;padding:12px 6px;transform:rotate(-2deg)}}
+.when b{{display:block;font-family:A;font-weight:400;font-size:46px;line-height:1;text-transform:uppercase}}
+.when span{{display:block;font-weight:800;font-size:24px;margin-top:4px}}
+.tx .t{{font-family:A;font-size:66px;line-height:1.02;text-transform:uppercase}}
+.tx .s{{font-weight:600;font-size:28px;line-height:1.3;margin-top:4px;opacity:.85}}
+.tx .s b{{font-weight:800;letter-spacing:.1em;font-size:19px;margin-left:8px;text-transform:uppercase}}
 .ours{{display:inline-block;font-family:I;font-weight:800;font-size:15px;letter-spacing:.14em;background:{YELLOW};color:{INK};padding:5px 9px;margin-left:12px;vertical-align:12px}}
+.compact .row{{margin-bottom:26px}}.compact .tx .t{{font-size:54px}}.compact .when b{{font-size:40px}}
 .foot{{position:absolute;left:70px;right:70px;bottom:60px;font-size:17px;opacity:.75}}
 .en{{position:absolute;left:70px;right:70px;top:50%;transform:translateY(-50%)}}
 .en h1{{font-family:A;font-weight:400;font-size:190px;line-height:.88;text-transform:uppercase}}
@@ -62,14 +67,10 @@ def row(i, accent):
             f'<div class="tx"><div class="t">{e(i["title"])}{ours}</div><div class="s">{e(i["sub"])}{book}</div></div></div>')
 
 
-def events_slide(keys, ev, title, kicker, bg, fg, accent, foot):
-    body = ""
-    for k in keys:
-        its = [x for x in ev if x.get("course") == k]
-        if its:
-            body += f'<div class="grp sp" style="color:{accent}">{LABELS[k]}</div>' + "".join(row(x, accent) for x in its)
-    return page(f'<div class="hd"><div class="k sp" style="color:{accent}">{e(kicker)}</div><h2>{title}</h2></div>'
-                f'<div class="list">{body}</div><div class="foot sp">{e(foot)}</div>', bg, fg)
+def cat_slide(cat, its, wl, foot):
+    key, title, kicker, bg, fg, accent = cat
+    return page(f'<div class="hd"><div class="k sp" style="color:{accent}">{e(wl)} · {e(kicker)}</div><h2>{title}</h2></div>'
+                f'<div class="list">{"".join(row(x, accent) for x in its)}</div><div class="foot sp">{e(foot)}</div>', bg, fg)
 
 
 def main(src, out):
@@ -80,16 +81,18 @@ def main(src, out):
     slides = [page(f"""<div class="cv"><div class="k sp">Mamma Mia BCN · {e(wl)}</div>
         <h1>Mamma mia,<br><i>che</i> settimana!</h1><p>{e(d['hook'])}</p></div>
         <div class="swipe sp">scorri →</div>""", GREEN, CREAM, flag=True)]
-    slides.append(events_slide(["antipasti", "primi"], ev, "Cosa si fa", wl, CREAM, INK, RED, "continua →"))
-    slides.append(events_slide(["secondi", "dolci"], ev, "E poi…", wl, RED, CREAM, YELLOW, "pagamento solo sui siti ufficiali"))
+    for cat in CATS:
+        its = [x for x in ev if OLD.get(x.get("course"), x.get("course")) == cat[0]]
+        if its:
+            slides.append(cat_slide(cat, its, wl, "pagamento solo sui siti ufficiali · scorri →"))
     food = [{**f, "day": f"{k:02d}", "time": f.get("day", "")} for k, f in enumerate(d["food"], 1)]
-    slides.append(page(f"""<div class="hd"><div class="k sp" style="color:{YELLOW}">{e(d.get('food_sub', 'dove mangiare come a casa'))}</div>
-        <h2>Mangia come<br>a casa</h2></div><div class="list" style="top:380px">{''.join(row(f, YELLOW) for f in food)}</div>
-        <div class="foot sp">salva il post · mandalo a chi ha fame</div>""", GREEN, CREAM))
-    slides.append(page(f"""<div class="en"><div class="sp" style="color:{RED};font-size:24px">Italiani a Barcellona</div>
-        <h1 style="margin-top:20px">Benvenuto<br><span style="color:{RED}">a casa.</span></h1>
+    slides.append(page(f"""<div class="hd"><div class="k sp" style="color:{RED}">{e(wl)} · {e(d.get('food_sub', 'dove mangiare come a casa'))}</div>
+        <h2>Mangia come<br>a casa</h2></div><div class="list compact" style="top:420px">{''.join(row(f, RED) for f in food)}</div>
+        <div class="foot sp">salva il post · mandalo a chi ha fame</div>""", CREAM, INK))
+    slides.append(page(f"""<div class="en"><div class="sp" style="color:{YELLOW};font-size:24px">Italiani a Barcellona</div>
+        <h1 style="margin-top:20px">Benvenuto<br><span style="color:{YELLOW}">a casa.</span></h1>
         <p>Ogni lunedì la tua settimana italiana:<br>eventi, cibo vero, gente come te.<br>¡Vamos!</p>
-        <div class="cta sp">entra nella community → link in bio</div></div>""", CREAM, INK, flag=False))
+        <div class="cta sp" style="background:{YELLOW};color:{INK}">entra nella community → link in bio</div></div>""", RED, CREAM, flag=False))
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
         pg = b.new_page(viewport={"width": 1080, "height": 1350})

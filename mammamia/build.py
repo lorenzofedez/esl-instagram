@@ -31,13 +31,19 @@ def main(week_json):
         return out[:20]
     tags = {}
     ev = week.get("events", [])
-    for slide, courses in (("slide_02.jpg", ("antipasti", "primi")), ("slide_03.jpg", ("secondi", "dolci"))):
-        hs = handles([i for i in ev if i.get("course") in courses])
+    old = {"antipasti": "social", "primi": "creative", "secondi": "sport", "dolci": "nightlife"}
+    n = 2  # slide 1 is the cover; same order and skipping as render_mammamia.py
+    for cat in ("social", "sport", "nightlife", "creative"):
+        its = [i for i in ev if old.get(i.get("course"), i.get("course")) == cat]
+        if not its:
+            continue
+        hs = handles(its)
         if hs:
-            tags[slide] = hs
+            tags[f"slide_{n:02d}.jpg"] = hs
+        n += 1
     fs = handles(week.get("food", []))
     if fs:
-        tags["slide_04.jpg"] = fs
+        tags[f"slide_{n:02d}.jpg"] = fs
     (folder / "tags.json").write_text(json.dumps(tags, indent=1))
     print(f"built {len(pngs)} slides in {folder}; tags: {tags}")
 

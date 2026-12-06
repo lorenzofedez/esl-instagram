@@ -16,26 +16,27 @@ Italian, informal, like a friend who has lived here for years, with a touch of S
 4. **Istituto Italiano di Cultura**: iicbarcellona.esteri.it agenda (cinema, mostre, libri, concerti).
 5. Also: Italian concerts/comedy at Razzmatazz, Apolo, Sala Barts; Nazionale or big Serie A matches in Italian bars; Christmas markets and big city events.
 
-## Mix of events (8–9 total, varied)
-- course `antipasti` (aperitivi e incontri): language exchanges, aperitivo nights, Italian meetups, networking. 2–3.
-- course `primi` (cultura, musica e cinema): concerts, cinema in Italian, exhibitions, books, comedy. 2–3.
-- course `secondi` (sport e partite): run clubs, padel, football matches to watch, hikes, fitness classes. 1–2.
-- course `dolci` (feste e serate): markets, festivals, parties, food events. 1–2.
-- **Max 1 of OUR events** (Exchange Student Life / F3DEZ) per post, with `"mine": true` and `"book": "link in bio"`. Most weeks pick the one most relevant to Italians. The post is about the city, not about us.
-- At least 3 courses must have events; never put 3+ events from the same organiser.
+## Categories (founder request, 6 Dec 2026) — `course` field
+One slide per category, 2–3 events each (10–12 total), all verified for this week:
+- `social`: language exchanges, aperitivo nights, Italian meetups, coffee/networking events.
+- `sport`: run clubs, padel, fitness classes, big matches to watch or attend (Barça, Champions, Nazionale/Serie A screenings in Italian bars).
+- `nightlife`: concerts (especially Italian artists), club nights (Razzmatazz, Apolo, Input, etc.), Italian parties.
+- `creative`: Italian cinema, exhibitions, books, theatre, markets, workshops.
+- Then "Mangia come a casa" (5 Italian places).
+- **Max 1 of OUR events** (Exchange Student Life / F3DEZ, including F3DEZ guestlist nights) per post, with `"mine": true` and `"book": "link in bio"`. The post is about the city, not about us.
+- Never 3+ events from the same organiser/venue in one category if alternatives exist.
 
 ## Slides (render_mammamia.py)
 1. Cover "MAMMA MIA, CHE SETTIMANA!" + date + `hook` (numbers: how many plans + places). Cover is top priority.
-2. "Cosa si fa": aperitivi e incontri (course antipasti) + cultura, musica e cinema (course primi).
-3. "E poi…": sport e partite (course secondi) + feste e serate (course dolci). Footer: payment only on official sites.
-4. Mangia come a casa — 5 Italian places, numbered 01–05. Rotate a theme each week (pizza napoletana, carbonara, gelato, aperitivo, colazione con cornetto, panettone at Christmas…). Never repeat a place used in the previous 4 weeks (check older mammamia/posts).
-5. Closing slide "Benvenuto a casa." (fixed).
+2–5. Social (cream) · Sport (red) · Nightlife (black) · Creative (green). Empty categories are skipped.
+6. Mangia come a casa — 5 Italian places, numbered 01–05. Rotate a theme each week (pizza napoletana, carbonara, gelato, aperitivo, colazione con cornetto, panettone at Christmas…). Never repeat a place used in the previous 4 weeks (check older mammamia/posts).
+7. Closing slide "Benvenuto a casa." (fixed).
 
 ## Rules
 - Every event verified for this week's date with a source URL; every place verified as open. Never invent prices, addresses or awards.
 - NEVER include Bluvita / Blu Vita, erasmusbarcelona.org or erasmusbarcelona.com.
 - Paddle surf: only friendsinbarcelona.com (never SeaYou/erasmusbarcelona.es).
-- `ig`: organiser/restaurant Instagram handle only when shown on their own site/page; build.py tags them (slide 2 antipasti+primi, slide 3 secondi+dolci, slide 4 places). Never put @handles in the caption.
+- `ig`: organiser/restaurant Instagram handle only when shown on their own site/page; build.py tags them on the slide where each event/place appears. Never put @handles in the caption.
 - Text limits so rows never overflow: title ≤ 24 chars, sub ≤ 48 chars, day ≤ 7 chars ("Gio 10", "Fino 13"), time ≤ 6 chars, book ≤ 14 chars. Max 5 events per menu slide.
 
 ## week.json (see templates/week_example.json)
@@ -43,15 +44,15 @@ Italian, informal, like a friend who has lived here for years, with a touch of S
 
 ## Caption (caption.txt), Italian
 ```
-Mamma mia, che settimana! 🇮🇹 Cosa si fa a Barcellona 7–13 dicembre: 9 piani + 5 posti dove mangiare come a casa
+Mamma mia, che settimana! 🇮🇹 Cosa si fa a Barcellona 7–13 dicembre: 12 piani + 5 posti dove mangiare come a casa
 
-🥂 APERITIVI E INCONTRI
+🥂 SOCIAL
 • Gio 10 19:15 · Scambio italiano-spagnolo · Aloha (Meetup)
-🎭 CULTURA
-• …
 ⚽ SPORT
 • …
-🎉 FESTE
+🌙 NIGHTLIFE
+• …
+🎨 CREATIVE
 • …
 
 🍝 MANGIA COME A CASA
