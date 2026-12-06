@@ -30,12 +30,14 @@ def main(week_json):
                 out.append(h)
         return out[:20]
     tags = {}
-    hs = handles(week.get("events", []))
-    if hs:
-        tags["slide_02.jpg"] = hs
+    ev = week.get("events", [])
+    for slide, courses in (("slide_02.jpg", ("antipasti", "primi")), ("slide_03.jpg", ("secondi", "dolci"))):
+        hs = handles([i for i in ev if i.get("course") in courses])
+        if hs:
+            tags[slide] = hs
     fs = handles(week.get("food", []))
     if fs:
-        tags["slide_03.jpg"] = fs
+        tags["slide_04.jpg"] = fs
     (folder / "tags.json").write_text(json.dumps(tags, indent=1))
     print(f"built {len(pngs)} slides in {folder}; tags: {tags}")
 

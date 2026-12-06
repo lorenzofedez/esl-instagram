@@ -1,7 +1,7 @@
-"""Mamma Mia BCN weekly carousel (@mammamiasbcn) - Italians in Barcelona.
+"""Mamma Mia BCN weekly carousel (@mammamiasbcn) - "Il menù della settimana".
+Italian trattoria-menu style (cream paper, serif, checked tablecloth), deliberately different from ESL / F3DEZ.
 Usage: python3 render_mammamia.py week.json out_dir/
-Slides: 1 cover "LA TUA SETTIMANA ITALIANA" · 2 COSA FARE · 3 MANGIA COME A CASA · 4 end
-Language: Italian with a touch of Spanish.
+Slides: 1 cover · 2 antipasti + primi · 3 secondi + dolci · 4 la carta (where to eat) · 5 end
 """
 import json, sys, html, pathlib
 from playwright.sync_api import sync_playwright
@@ -9,96 +9,106 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).parent.resolve()
 e = html.escape
 F = (ROOT / "fonts").as_uri()
-CREAM, GREEN, RED, BG, CARD = "#F6F0E4", "#4CC27E", "#F0564A", "#0E1712", "#18241D"
+PAPER, INK, RED, GREEN, SOFT = "#F7F0E1", "#2B1D14", "#C8322B", "#1F6B3E", "#8A7663"
+COURSES = [("antipasti", "Antipasti", "aperitivi e incontri"), ("primi", "Primi", "cultura, musica e cinema"),
+           ("secondi", "Secondi", "sport e partite"), ("dolci", "Dolci", "feste e serate")]
+ROMAN = ["I", "II", "III", "IV", "V", "VI"]
 
 CSS = f"""
-@font-face{{font-family:Anton;src:url('{F}/anton.woff2')}}
-@font-face{{font-family:Bar;src:url('{F}/barlow-700.woff2');font-weight:700}}
-@font-face{{font-family:Bar;src:url('{F}/barlow-800.woff2');font-weight:800}}
-@font-face{{font-family:Ser;src:url('{F}/serif-italic.woff2');font-style:italic}}
+@font-face{{font-family:Play;src:url('{F}/playfair-900-normal.woff2');font-weight:900}}
+@font-face{{font-family:Play;src:url('{F}/playfair-700-normal.woff2');font-weight:700}}
+@font-face{{font-family:Play;src:url('{F}/playfair-700-italic.woff2');font-weight:700;font-style:italic}}
+@font-face{{font-family:Play;src:url('{F}/playfair-900-italic.woff2');font-weight:900;font-style:italic}}
 @font-face{{font-family:Int;src:url('{F}/inter-600.woff2');font-weight:600}}
 @font-face{{font-family:Int;src:url('{F}/inter-800.woff2');font-weight:800}}
 *{{margin:0;padding:0;box-sizing:border-box}}
-html,body{{width:1080px;height:1350px;overflow:hidden;background:{BG};color:{CREAM};font-family:Bar}}
-.sp{{font-family:Int;font-weight:800;letter-spacing:.2em;text-transform:uppercase}}
-.flag{{position:absolute;left:0;right:0;height:14px;display:flex}} .flag i{{flex:1}}
-.flag i:nth-child(1){{background:{GREEN}}} .flag i:nth-child(2){{background:{CREAM}}} .flag i:nth-child(3){{background:{RED}}}
-.wm{{position:absolute;top:66px;left:64px;font-family:Anton;font-size:44px;letter-spacing:.02em}}
-.wm b{{color:{RED};font-weight:400}}
-.wk{{position:absolute;top:82px;right:64px;font-size:18px;opacity:.75}}
-.glow{{position:absolute;inset:0;background:radial-gradient(900px 700px at 85% 10%,#1f5a3a55,transparent 70%),radial-gradient(700px 600px at 0% 100%,#5a1f1f44,transparent 70%)}}
-.ph{{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.55) saturate(1.1)}}
-.cv{{position:absolute;left:64px;right:64px;bottom:96px}}
-.cv .dt{{font-family:Ser;font-style:italic;font-size:76px;line-height:1;margin-bottom:10px}}
-.cv h1{{font-family:Anton;font-weight:400;font-size:178px;line-height:.9;letter-spacing:-.005em}}
-.cv h1 .cg{{color:{GREEN}}} .cv h1 .cr{{color:{RED}}}
-.cv .sub{{font-family:Int;font-weight:600;font-size:30px;line-height:1.35;margin-top:34px;opacity:.9;max-width:860px}}
-.btm{{display:flex;justify-content:space-between;align-items:center;margin-top:44px}}
-.btm .tags{{font-size:16px;opacity:.85}}
-.pill{{background:{RED};color:#fff;font-size:17px;padding:16px 26px;border-radius:999px}}
-.hd{{position:absolute;left:64px;right:64px;top:84px}}
-.hd .k{{font-size:20px;color:{GREEN}}}
-.hd h2{{font-family:Anton;font-weight:400;font-size:112px;line-height:.95;margin-top:10px}}
-.hd .rng{{font-family:Ser;font-style:italic;font-size:44px;margin-top:6px;opacity:.9}}
-.rows{{position:absolute;left:52px;right:52px;top:390px;bottom:130px;display:flex;flex-direction:column;gap:12px;justify-content:center}}
-.r{{display:grid;grid-template-columns:150px 1fr auto;align-items:center;background:{CARD};border-radius:12px;flex:1;max-height:128px;border-left:6px solid var(--c)}}
-.r .d{{font-weight:800;font-size:30px;padding-left:24px;line-height:1.05}}
-.r .d small{{display:block;font-family:Int;font-weight:600;font-size:18px;opacity:.6;margin-top:4px}}
-.r .m{{padding:10px 0 10px 4px}}
-.r .t{{font-weight:800;font-size:38px;line-height:1.02;text-transform:uppercase}}
-.r .s{{font-family:Int;font-weight:600;font-size:19px;opacity:.65;margin-top:7px}}
-.r .bk{{font-family:Int;font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;border-radius:999px;margin-right:24px;border:2px solid {CREAM}55;white-space:nowrap}}
-.r .bk.lib{{background:{RED};border-color:{RED};color:#fff}}
-.ours{{display:inline-block;vertical-align:6px;margin-left:12px;font-family:Int;font-weight:800;font-size:14px;letter-spacing:.1em;background:{GREEN};color:{BG};padding:5px 10px;border-radius:999px}}
-.ft{{position:absolute;bottom:56px;left:64px;right:64px;font-size:22px;opacity:.85}}
-.en{{position:absolute;left:64px;right:64px;top:50%;transform:translateY(-50%)}}
-.en h1{{font-family:Anton;font-weight:400;font-size:150px;line-height:.95}}
-.en h1 .g{{color:{GREEN}}}
-.en p{{font-family:Int;font-weight:600;font-size:34px;line-height:1.45;margin-top:40px;opacity:.9}}
-.en .pill{{display:inline-block;margin-top:44px;font-size:20px}}
+html,body{{width:1080px;height:1350px;overflow:hidden;background:{PAPER};color:{INK};font-family:Play}}
+body{{background-image:radial-gradient(#00000008 1px,transparent 1px);background-size:6px 6px}}
+.cloth{{position:absolute;left:0;right:0;height:56px;background-color:#fff;
+  background-image:linear-gradient(90deg,{RED}aa 50%,transparent 50%),linear-gradient({RED}aa 50%,transparent 50%);
+  background-size:56px 56px}}
+.frame{{position:absolute;left:44px;right:44px;top:92px;bottom:92px;border:3px solid {INK};outline:1px solid {INK};outline-offset:-12px}}
+.sp{{font-family:Int;font-weight:800;letter-spacing:.24em;text-transform:uppercase}}
+.wm{{text-align:center;font-style:italic;font-weight:900;font-size:40px;color:{RED}}}
+.wm small{{display:block;font-family:Int;font-style:normal;font-weight:800;font-size:15px;letter-spacing:.3em;color:{INK};margin-top:6px}}
+.orn{{text-align:center;color:{GREEN};font-size:30px;letter-spacing:.4em;margin:18px 0}}
+.cv{{position:absolute;left:96px;right:96px;top:150px;bottom:150px;display:flex;flex-direction:column;justify-content:center;text-align:center}}
+.cv .k{{font-size:18px;color:{GREEN}}}
+.cv h1{{font-weight:900;font-size:138px;line-height:.95;margin-top:22px;letter-spacing:-.01em}}
+.cv h1 i{{color:{RED};font-weight:900}}
+.cv .dt{{font-style:italic;font-weight:700;font-size:56px;margin-top:26px}}
+.cv .hook{{font-family:Int;font-weight:600;font-size:28px;line-height:1.4;margin:30px auto 0;max-width:760px;color:{SOFT}}}
+.stamp{{position:absolute;right:76px;top:126px;width:150px;height:150px;border:3px solid {GREEN};border-radius:50%;color:{GREEN};
+  display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(12deg);font-family:Int;font-weight:800;font-size:14px;letter-spacing:.12em;line-height:1.35;background:{PAPER}}}
+.swipe{{font-size:17px;color:{RED};margin-top:40px}}
+.menu{{position:absolute;left:100px;right:100px;top:150px;bottom:170px;display:flex;flex-direction:column;justify-content:center}}
+.course{{margin:6px 0 16px}}
+.course h3{{text-align:center;font-weight:900;font-style:italic;font-size:62px;color:{RED};line-height:1}}
+.course .cs{{text-align:center;font-size:15px;color:{SOFT};margin:8px 0 18px}}
+.it{{margin:0 0 18px}}
+.it .row{{display:flex;align-items:baseline;gap:12px}}
+.it .n{{font-weight:700;font-size:35px;white-space:nowrap}}
+.it .dots{{flex:1;min-width:20px;border-bottom:3px dotted {INK}55;transform:translateY(-8px)}}
+.it .w{{font-family:Int;font-weight:800;font-size:22px;white-space:nowrap;color:{GREEN}}}
+.it .s{{font-style:italic;font-weight:700;font-size:23px;color:{SOFT};margin-top:4px}}
+.it .s b{{font-family:Int;font-style:normal;font-weight:800;font-size:14px;letter-spacing:.12em;color:{RED};margin-left:10px}}
+.ours{{display:inline-block;font-family:Int;font-weight:800;font-size:13px;letter-spacing:.14em;color:#fff;background:{GREEN};padding:5px 9px;border-radius:4px;margin-left:12px;vertical-align:8px}}
+.foot{{position:absolute;left:0;right:0;bottom:124px;text-align:center;font-size:15px;color:{SOFT}}}
+.en{{position:absolute;left:96px;right:96px;top:50%;transform:translateY(-50%);text-align:center}}
+.en h1{{font-weight:900;font-size:128px;line-height:.95}}
+.en h1 i{{color:{RED}}}
+.en p{{font-family:Int;font-weight:600;font-size:30px;line-height:1.5;margin-top:34px;color:{SOFT}}}
+.en .cta{{display:inline-block;margin-top:40px;background:{RED};color:#fff;font-size:18px;padding:18px 30px;border-radius:6px}}
 """
 
 
-def page(inner, flag_top=True):
-    fl = '<div class="flag" style="top:0"><i></i><i></i><i></i></div>' if flag_top else '<div class="flag" style="bottom:0"><i></i><i></i><i></i></div>'
-    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{inner}{fl}</body></html>'
+def page(inner):
+    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
+            f'<div class="cloth" style="top:0"></div><div class="cloth" style="bottom:0"></div><div class="frame"></div>{inner}</body></html>')
 
 
-def rows(items, color):
-    out = ""
-    for i in items:
-        ours = '<span class="ours">NOSTRO</span>' if i.get("mine") else ""
-        bk = i.get("book", "")
-        cls = "bk lib" if bk.upper() == "LINK IN BIO" else "bk"
-        chip = f'<div class="{cls}">{e(bk)}</div>' if bk else "<div></div>"
-        when = e(i.get("day", "")) + (f"<small>{e(i['time'])}</small>" if i.get("time") else "")
-        out += f"""<div class="r" style="--c:{color}"><div class="d">{when}</div>
-          <div class="m"><div class="t">{e(i['title'])}{ours}</div><div class="s">{e(i['sub'])}</div></div>{chip}</div>"""
-    return out
+def item(i):
+    ours = '<span class="ours">NOSTRO</span>' if i.get("mine") else ""
+    when = " · ".join(x for x in [i.get("day", ""), i.get("time", "")] if x)
+    bk = i.get("book", "")
+    book = f"<b>{e(bk.upper())}</b>" if bk else ""
+    return (f'<div class="it"><div class="row"><div class="n">{e(i["title"])}{ours}</div><div class="dots"></div>'
+            f'<div class="w">{e(when)}</div></div><div class="s">{e(i["sub"])}{book}</div></div>')
 
 
-def list_slide(kicker, title, rng, items, color, foot):
-    return page(f"""<div class="glow"></div><div class="hd"><div class="k sp">{e(kicker)}</div><h2>{e(title)}</h2><div class="rng">{e(rng)}</div></div>
-      <div class="rows">{rows(items, color)}</div><div class="ft sp">{e(foot)}</div>""")
+def course_block(key, events):
+    k = dict((c[0], c) for c in COURSES)[key]
+    its = [x for x in events if x.get("course") == key]
+    if not its:
+        return ""
+    return f'<div class="course"><h3>{k[1]}</h3><div class="cs sp">{k[2]}</div>{"".join(item(x) for x in its)}</div>'
+
+
+def menu_slide(keys, events, foot):
+    return page(f'<div class="menu">{"".join(course_block(k, events) for k in keys)}</div><div class="foot sp">{e(foot)}</div>')
 
 
 def main(src, out):
     d = json.loads(pathlib.Path(src).read_text())
     out = pathlib.Path(out).resolve(); out.mkdir(parents=True, exist_ok=True)
-    photo = d.get("cover_photo")
-    bgimg = f'<div class="ph" style="background-image:url(\'{(ROOT / photo).as_uri()}\')"></div>' if photo else ""
-    slides = [page(f"""<div class="glow"></div>{bgimg}
-      <div class="wm">MAMMA MIA <b>BCN</b></div><div class="wk sp">settimana {d['week_num']}</div>
-      <div class="cv"><div class="dt">{e(d['week_label'])}</div>
-        <h1>LA TUA<br><span class="cg">SETTIMANA</span><br><span class="cr">ITALIANA</span></h1>
-        <div class="sub">{e(d['hook'])}</div>
-        <div class="btm"><div class="tags sp">{e(' · '.join(d['tags']))}</div><div class="pill sp">scorri →</div></div></div>""")]
-    slides.append(list_slide("la settimana", "COSA FARE", d["week_label"], d["events"], GREEN, "gli eventi nostri → link in bio"))
-    slides.append(list_slide("i posti del mese", d.get("food_title", "MANGIA COME A CASA"), d.get("food_sub", "i posti del mese"), d["food"], RED, "salva il post · mandalo a chi ha fame"))
-    slides.append(page(f"""<div class="glow"></div><div class="wm">MAMMA MIA <b>BCN</b></div>
-      <div class="en"><h1>BENVENUTO<br><span class="g">A CASA.</span></h1>
-      <p>La community degli italiani a Barcellona.<br>Eventi, cibo vero, consigli per sistemarti.<br>¡Vamos!</p>
-      <div class="pill sp">entra nel gruppo → link in bio</div></div>""", flag_top=False))
+    ev = d["events"]
+    slides = [page(f"""<div class="stamp">ITALIANI<br>A BARCELLONA<br>· N. {d['week_num']} ·</div>
+      <div class="cv"><div class="wm">Mamma Mia BCN<small>trattoria di eventi</small></div><div class="orn">✦ ✦ ✦</div>
+        <div class="k sp">il menù della settimana</div>
+        <h1>Cosa si fa<br><i>questa settimana</i></h1>
+        <div class="dt">{e(d['week_label'])}</div>
+        <div class="hook">{e(d['hook'])}</div>
+        <div class="swipe sp">sfoglia il menù →</div></div>""")]
+    slides.append(menu_slide(["antipasti", "primi"], ev, "il menù continua →"))
+    slides.append(menu_slide(["secondi", "dolci"], ev, "pagamento solo sui siti ufficiali"))
+    carta = "".join(item({**f, "title": f"{ROMAN[k]}. {f['title']}"}) for k, f in enumerate(d["food"]))
+    slides.append(page(f"""<div class="menu"><div class="course"><h3>{e(d.get('food_title', 'La carta'))}</h3>
+      <div class="cs sp">{e(d.get('food_sub', 'dove mangiare come a casa'))}</div>{carta}</div></div>
+      <div class="foot sp">salva il post · mandalo a chi ha fame</div>"""))
+    slides.append(page(f"""<div class="en"><div class="wm">Mamma Mia BCN<small>italiani a barcellona</small></div><div class="orn">✦ ✦ ✦</div>
+      <h1>Benvenuto<br><i>a casa.</i></h1>
+      <p>Ogni lunedì il menù della settimana:<br>eventi, cibo vero, gente come te.<br>¡Vamos, che si mangia!</p>
+      <div class="cta sp">entra nella community → link in bio</div></div>"""))
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
