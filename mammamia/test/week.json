@@ -1,0 +1,23 @@
+{
+ "week_label": "7 — 13 dicembre",
+ "week_num": 50,
+ "hook": "6 cose da fare questa settimana + 5 posti dove mangiare come a casa.",
+ "tags": ["eventi", "cibo", "sport", "viaggi"],
+ "events": [
+  {"day": "MAR 8", "time": "18:00", "title": "Run club + HIIT", "sub": "Maka Maka · Barceloneta · gratis", "book": "LINK IN BIO", "mine": true},
+  {"day": "MER 9", "time": "20:30", "title": "Radio Italia Live", "sub": "Concerto · Razzmatazz, Sala 1", "book": "info: IIC"},
+  {"day": "FINO 13", "time": "dic", "title": "Mostra Aldo Rossi", "sub": "Architettura italiana · Istituto Italiano di Cultura", "book": "info: IIC"},
+  {"day": "TUTTI", "time": "10–21", "title": "Fira de Santa Llúcia", "sub": "Mercatino di Natale · Av. de la Catedral", "book": "walk in"},
+  {"day": "VEN 11", "time": "3 giorni", "title": "Ski trip Andorra", "sub": "Grandvalira · da €119", "book": "LINK IN BIO", "mine": true},
+  {"day": "SAB 12", "time": "15:00", "title": "HYROX class", "sub": "PrepNation · Gràcia · €10", "book": "LINK IN BIO", "mine": true}
+ ],
+ "food_title": "MANGIA COME A CASA",
+ "food_sub": "5 posti approvati dagli italiani",
+ "food": [
+  {"day": "01", "time": "pizza", "title": "La Balmesina", "sub": "Fondata da 3 veronesi · nella 50 Top Pizza Europe"},
+  {"day": "02", "time": "pizza", "title": "Sartoria Panatieri", "sub": "Gràcia · in una casa modernista del 1870"},
+  {"day": "03", "time": "trattoria", "title": "Xemei", "sub": "Cucina veneziana dei gemelli Colombo"},
+  {"day": "04", "time": "pizza", "title": "A33 Pizzeria Napoletana", "sub": "Sant Antoni · tra le più votate in città"},
+  {"day": "05", "time": "aperitivo", "title": "Le Cucine Mandarosso", "sub": "Spritz e aperitivo all'italiana"}
+ ]
+}
