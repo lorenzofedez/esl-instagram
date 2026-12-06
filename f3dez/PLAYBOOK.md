@@ -45,3 +45,6 @@ No @handles in the caption (organisers are tagged on slide 3 automatically via t
 
 ## Build & publish
 `python3 f3dez/build.py f3dez/posts/<monday>/week.json` → check every slide image (no overflow), save sources.md, commit, push to main. The GitHub Action publishes any new `f3dez/posts/*/caption.txt` to @f3dezbarcelona.
+
+## Cover = top priority (founder, 6 Dec 2026)
+The cover slide and the first line of the caption are the most important part of the post: they decide whether people stop scrolling. Before pushing, open slide_01 and check: correct week dates and week number, title fully visible and big, photo clean (no cut faces, text readable). The caption's first line must be a short, strong hook naming the week (e.g. "Your week in Barcelona 🗓️ 7–13 Dec — 20 plans, 6 free").

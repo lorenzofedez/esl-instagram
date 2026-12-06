@@ -46,3 +46,6 @@ Founder direction (approved design v8): **simple and readable above all.** 4 cat
 2. `python3 build.py posts/<date>/week.json` → slide_01..06.jpg. Look at every slide; fix overflowing text and rebuild.
 3. Also save `sources.md` in the folder (one URL per item).
 4. Commit and push to `main`. The GitHub Action publishes any newly added `posts/*/caption.txt` folder to Instagram automatically. Never re-push or modify an already published week's caption.txt (it would not republish, but don't touch old weeks).
+
+## Cover = top priority (founder, 6 Dec 2026)
+The cover slide and the first line of the caption are the most important part of the post: they decide whether people stop scrolling. Before pushing, open slide_01 and check: correct week dates and week number, title fully visible and big, photo clean (no cut faces, text readable). The caption's first line must be a short, strong hook naming the week (e.g. "Your week in Barcelona 🗓️ 7–13 Dec — 20 plans, 6 free").
