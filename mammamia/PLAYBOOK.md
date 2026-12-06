@@ -20,7 +20,10 @@ Slides in Italian (simple words, so Spanish speakers understand too) with a touc
 One slide per category, 2–4 events each (10–14 total; slides with 4 events switch to a compact layout automatically), all verified for this week:
 - `social`: language exchanges, aperitivo nights, Italian meetups, coffee/networking events.
 - `sport`: run clubs, padel, fitness classes, big matches to watch or attend (Barça, Champions, Nazionale/Serie A screenings in Italian bars).
-- `nightlife`: always a MIX of styles — one commercial night, one techno night, one reggaeton/latin night (take them from F3DEZ Nightlife on friendsinbarcelona.com/nightlife: Opium, Sutton, Shôko, KU, Twenties, Downtown, Otto Zutz…, `"book": "F3DEZ list"`, `"mine": true`, genre in `sub`), plus an Italian concert or party if there is one. Never all from the same venue. Use time "notte" unless the start time is stated.
+- `nightlife`: focus on OUR best venues (founder, 6 Dec 2026), all from F3DEZ Nightlife (friendsinbarcelona.com/nightlife), `"mine": true`, `"book": "F3DEZ list"`:
+  - EVERY week the Sunday route: **Tardeo all'italiana at Velissima** (Sunday predrink, time "tardeo") → **free Sunday dinner at Opium** for everyone with the F3DEZ list (time "cena").
+  - Main club nights: **Sutton** and/or **Shôko** (they pay us best) — pick their strongest night of the week.
+  - Other venues only if there is space. Italian concerts go in `creative`. Use "notte" unless a start time is stated; never invent times.
 - `creative`: Italian cinema, exhibitions, books, theatre, markets, workshops.
 - "Mangia come a casa" (5 Italian places) comes first, right after the cover.
 - **Our events ARE included** (founder, 6 Dec 2026), marked `"mine": true`, `"book": "link in bio"`, `"ig": "f3dezbarcelona"` (or the right own account):

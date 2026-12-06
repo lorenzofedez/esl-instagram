@@ -4,30 +4,6 @@
  "hook": "5 posti dove mangiare italiano + 14 piani tra sport, serate, cultura e social",
  "events": [
   {
-   "course": "social",
-   "day": "Gio 10",
-   "time": "19:15",
-   "title": "Scambio ita-spa",
-   "sub": "Aloha, Carrer de Provença 159",
-   "book": "meetup"
-  },
-  {
-   "course": "social",
-   "day": "Sab 12",
-   "time": "11:30",
-   "title": "BCN Coffee Rave",
-   "sub": "Labtwentytwo Hotel · €16,50",
-   "book": "luma"
-  },
-  {
-   "course": "social",
-   "day": "Sab 12",
-   "time": "20:00",
-   "title": "Pizza night & lingue",
-   "sub": "Trafalgar Pizza Club, C/ Trafalgar 19",
-   "book": "meetup"
-  },
-  {
    "course": "sport",
    "day": "Mar 8",
    "time": "18:00",
@@ -64,38 +40,47 @@
   },
   {
    "course": "nightlife",
-   "day": "Lun 7",
+   "day": "Gio 10",
    "time": "notte",
-   "title": "Sight @ KU",
-   "sub": "Techno · Magda, Marc Houle, Gaiser",
+   "title": "Jolie Thursdays · Sutton",
+   "sub": "Il giovedì al club di Tuset",
    "book": "F3DEZ list",
    "mine": true
   },
   {
    "course": "nightlife",
+   "day": "Sab 12",
+   "time": "notte",
+   "title": "Pure Shôko",
+   "sub": "Club sul mare · Port Olímpic",
+   "book": "F3DEZ list",
+   "mine": true
+  },
+  {
+   "course": "nightlife",
+   "day": "Dom 13",
+   "time": "tardeo",
+   "title": "Tardeo all'italiana",
+   "sub": "Velissima · il predrink della domenica",
+   "book": "F3DEZ list",
+   "mine": true
+  },
+  {
+   "course": "nightlife",
+   "day": "Dom 13",
+   "time": "cena",
+   "title": "Cena gratis · Opium",
+   "sub": "Off Duty · per tutti con la lista F3DEZ",
+   "book": "F3DEZ list",
+   "mine": true
+  },
+  {
+   "course": "creative",
    "day": "Mer 9",
    "time": "20:30",
    "title": "Radio Italia Live",
    "sub": "Concerto · Razzmatazz, Sala 1",
    "book": "info IIC"
-  },
-  {
-   "course": "nightlife",
-   "day": "Gio 10",
-   "time": "notte",
-   "title": "Lonuestro · Twenties",
-   "sub": "Reggaeton & latin",
-   "book": "F3DEZ list",
-   "mine": true
-  },
-  {
-   "course": "nightlife",
-   "day": "Ven 11",
-   "time": "notte",
-   "title": "Addicted · Opium",
-   "sub": "Commerciale · fronte mare",
-   "book": "F3DEZ list",
-   "mine": true
   },
   {
    "course": "creative",
@@ -120,6 +105,30 @@
    "title": "Fira de Santa Llúcia",
    "sub": "Mercatino di Natale · Av. de la Catedral",
    "book": "gratis"
+  },
+  {
+   "course": "social",
+   "day": "Gio 10",
+   "time": "19:15",
+   "title": "Scambio ita-spa",
+   "sub": "Aloha, Carrer de Provença 159",
+   "book": "meetup"
+  },
+  {
+   "course": "social",
+   "day": "Sab 12",
+   "time": "11:30",
+   "title": "BCN Coffee Rave",
+   "sub": "Labtwentytwo Hotel · €16,50",
+   "book": "luma"
+  },
+  {
+   "course": "social",
+   "day": "Sab 12",
+   "time": "20:00",
+   "title": "Pizza night & lingue",
+   "sub": "Trafalgar Pizza Club, C/ Trafalgar 19",
+   "book": "meetup"
   }
  ],
  "food_title": "Mangia come a casa",
