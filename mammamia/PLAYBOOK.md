@@ -17,18 +17,21 @@ Italian, informal, like a friend who has lived here for years, with a touch of S
 5. Also: Italian concerts/comedy at Razzmatazz, Apolo, Sala Barts; Nazionale or big Serie A matches in Italian bars; Christmas markets and big city events.
 
 ## Categories (founder request, 6 Dec 2026) — `course` field
-One slide per category, 2–3 events each (10–12 total), all verified for this week:
+One slide per category, 2–4 events each (10–14 total; slides with 4 events switch to a compact layout automatically), all verified for this week:
 - `social`: language exchanges, aperitivo nights, Italian meetups, coffee/networking events.
 - `sport`: run clubs, padel, fitness classes, big matches to watch or attend (Barça, Champions, Nazionale/Serie A screenings in Italian bars).
 - `nightlife`: concerts (especially Italian artists), club nights (Razzmatazz, Apolo, Input, etc.), Italian parties.
 - `creative`: Italian cinema, exhibitions, books, theatre, markets, workshops.
 - Then "Mangia come a casa" (5 Italian places).
-- **Max 1 of OUR events** (Exchange Student Life / F3DEZ, including F3DEZ guestlist nights) per post, with `"mine": true` and `"book": "link in bio"`. The post is about the city, not about us.
+- **Our events ARE included** (founder, 6 Dec 2026), marked `"mine": true`, `"book": "link in bio"`, `"ig": "f3dezbarcelona"` (or the right own account):
+  - Sport: ALWAYS the Tuesday F3DEZ run club (Run club + HIIT, 18:00, Maka Maka, Barceloneta, free) — it runs every week; confirm on friendsinbarcelona.com / f3dez PLAYBOOK if the time changed. Add other F3DEZ sport sessions of the week (HYROX, morning run…) when they exist.
+  - Nightlife: add our F3DEZ nights of the week from friendsinbarcelona.com (F3DEZ Nightlife). The nightlife slide always carries the fixed note "Tutte le serate della settimana → F3DEZ Nightlife su friendsinbarcelona.com".
+  - Keep external city events in every category too (at least half of each slide), so the page stays useful for all Italians.
 - Never 3+ events from the same organiser/venue in one category if alternatives exist.
 
 ## Slides (render_mammamia.py)
 1. Cover "MAMMA MIA, CHE SETTIMANA!" + date + `hook` (numbers: how many plans + places). Cover is top priority.
-2–5. Social (cream) · Sport (red) · Nightlife (black) · Creative (green). Empty categories are skipped.
+2–5. Social (cream) · Sport (red) · Nightlife (F3DEZ purple, with the F3DEZ Nightlife note) · Creative (green). Order events by date inside each slide.. Empty categories are skipped.
 6. Mangia come a casa — 5 Italian places, numbered 01–05. Rotate a theme each week (pizza napoletana, carbonara, gelato, aperitivo, colazione con cornetto, panettone at Christmas…). Never repeat a place used in the previous 4 weeks (check older mammamia/posts).
 7. Closing slide "Benvenuto a casa." (fixed).
 

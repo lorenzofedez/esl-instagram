@@ -10,11 +10,14 @@ ROOT = pathlib.Path(__file__).parent.resolve()
 e = html.escape
 F = (ROOT / "fonts").as_uri()
 GREEN, CREAM, RED, YELLOW, INK = "#0E5C3A", "#FFF7E8", "#C8102E", "#F4C542", "#1A1A1A"
+PURPLE, LILAC = "#7C4DFF", "#D99BF5"  # F3DEZ colours, used for the nightlife slide
 # category key -> (title, kicker, bg, fg, accent)
-CATS = [("social", "Social", "aperitivi, scambi e gente nuova", CREAM, INK, RED),
-        ("sport", "Sport", "allenarsi, correre, tifare", RED, CREAM, YELLOW),
-        ("nightlife", "Nightlife", "concerti e serate", INK, CREAM, YELLOW),
-        ("creative", "Creative", "cinema, arte e mercatini", GREEN, CREAM, YELLOW)]
+# category key -> (title, kicker, bg, fg, accent, note)
+CATS = [("social", "Social", "aperitivi, scambi e gente nuova", CREAM, INK, RED, ""),
+        ("sport", "Sport", "allenarsi, correre, tifare", RED, CREAM, YELLOW, ""),
+        ("nightlife", "Nightlife", "concerti e serate", PURPLE, CREAM, YELLOW,
+         "Tutte le serate della settimana → F3DEZ Nightlife su friendsinbarcelona.com"),
+        ("creative", "Creative", "cinema, arte e mercatini", GREEN, CREAM, YELLOW, "")]
 OLD = {"antipasti": "social", "primi": "creative", "secondi": "sport", "dolci": "nightlife"}
 
 CSS = f"""
@@ -46,6 +49,7 @@ html,body{{width:1080px;height:1350px;overflow:hidden;font-family:I}}
 .tx .s b{{font-weight:800;letter-spacing:.1em;font-size:19px;margin-left:8px;text-transform:uppercase}}
 .ours{{display:inline-block;font-family:I;font-weight:800;font-size:15px;letter-spacing:.14em;background:{YELLOW};color:{INK};padding:5px 9px;margin-left:12px;vertical-align:12px}}
 .compact .row{{margin-bottom:26px}}.compact .tx .t{{font-size:54px}}.compact .when b{{font-size:40px}}
+.note{{position:absolute;left:70px;right:70px;bottom:110px;background:#1A1A1A;color:#FFF7E8;font-weight:800;font-size:26px;line-height:1.3;padding:20px 26px;border-left:10px solid #F4C542}}
 .foot{{position:absolute;left:70px;right:70px;bottom:60px;font-size:17px;opacity:.75}}
 .en{{position:absolute;left:70px;right:70px;top:50%;transform:translateY(-50%)}}
 .en h1{{font-family:A;font-weight:400;font-size:190px;line-height:.88;text-transform:uppercase}}
@@ -68,9 +72,11 @@ def row(i, accent):
 
 
 def cat_slide(cat, its, wl, foot):
-    key, title, kicker, bg, fg, accent = cat
+    key, title, kicker, bg, fg, accent, note = cat
+    nb = f'<div class="note">{e(note)}</div>' if note else ""
+    compact = " compact" if len(its) > 3 else ""
     return page(f'<div class="hd"><div class="k sp" style="color:{accent}">{e(wl)} · {e(kicker)}</div><h2>{title}</h2></div>'
-                f'<div class="list">{"".join(row(x, accent) for x in its)}</div><div class="foot sp">{e(foot)}</div>', bg, fg)
+                f'<div class="list{compact}">{"".join(row(x, accent) for x in its)}</div>{nb}<div class="foot sp">{e(foot)}</div>', bg, fg)
 
 
 def main(src, out):

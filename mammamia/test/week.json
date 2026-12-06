@@ -1,7 +1,7 @@
 {
  "week_label": "7 — 13 dicembre",
  "week_num": 50,
- "hook": "12 piani a Barcellona tra social, sport, serate e cultura + 5 posti dove mangiare come a casa",
+ "hook": "13 piani a Barcellona tra social, sport, serate e cultura + 5 posti dove mangiare come a casa",
  "events": [
   {
    "course": "social",
@@ -26,6 +26,16 @@
    "title": "Pizza night & lingue",
    "sub": "Trafalgar Pizza Club, C/ Trafalgar 19",
    "book": "meetup"
+  },
+  {
+   "course": "sport",
+   "day": "Mar 8",
+   "time": "18:00",
+   "title": "Run club + HIIT",
+   "sub": "F3DEZ · Maka Maka, Barceloneta · gratis",
+   "book": "link in bio",
+   "mine": true,
+   "ig": "f3dezbarcelona"
   },
   {
    "course": "sport",
