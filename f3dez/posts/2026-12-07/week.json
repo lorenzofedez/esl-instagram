@@ -1,0 +1,21 @@
+{
+ "week_label": "7 — 13 December",
+ "week_num": 50,
+ "range": "7 — 13 DEC 2026",
+ "cover_photo": "photos/cover3.jpg",
+ "sports": ["RUN", "HIIT", "YOGA", "VOLLEY", "HIKE", "SURF"],
+ "f3dez": [
+  {"day": "TUE 8", "title": "F3DEZ RUNNING CLUB", "sub": "HIIT + run · Makamaka · Barceloneta", "time": "18:00", "ig": "f3dezbarcelona"},
+  {"day": "DAILY", "title": "SUNRISE PADDLE SURF", "sub": "Almirall Aixada 32 · Barceloneta · €15", "time": "06:00", "ig": "f3dezbarcelona"}
+ ],
+ "others": [
+  {"day": "MON 7", "title": "SOCIAL RUN · ALL LEVELS", "sub": "Keep Calm Barcelona · English-speaking", "time": "18:00", "book": "meetup", "ig": ""},
+  {"day": "MON 7", "title": "STRONG VINYASA", "sub": "Roots Yoga Barcelona · €5", "time": "18:00", "book": "meetup", "ig": ""},
+  {"day": "MON 7", "title": "STRENGTH FOR RUNNERS", "sub": "PB Running Club · Ciutadella · €10", "time": "19:30", "book": "meetup", "ig": ""},
+  {"day": "TUE 8", "title": "WOMEN'S SOCIAL RUN", "sub": "La Colectiva · Honest Greens Arc de Triomf", "time": "19:00", "free": true, "book": "luma", "ig": "la.colectiva.bcn"},
+  {"day": "WED 9", "title": "BATTLE RUN", "sub": "Running Club Barcelona · CrossFit Poblenou", "time": "19:00", "free": true, "book": "luma", "ig": "runningclub_bcn"},
+  {"day": "FRI 11", "title": "WOMEN'S VOLLEYBALL", "sub": "Keep Calm Barcelona · all levels", "time": "18:00", "book": "meetup", "ig": ""},
+  {"day": "SAT 12", "title": "HIKE GALLINA PELADA", "sub": "Hiking BCN · Serra d'Ensija · intermediate", "time": "07:45", "book": "meetup", "ig": ""},
+  {"day": "SUN 13", "title": "YIN YOGA", "sub": "Roots Yoga Barcelona · €5", "time": "18:45", "book": "meetup", "ig": ""}
+ ]
+}
