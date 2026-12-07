@@ -1,0 +1,230 @@
+{
+ "week_label": "7 — 13 December",
+ "handle": "@exchangestudentlife_bcn",
+ "cover_photo": "photos/cover.jpg",
+ "end_photo": "photos/end.jpg",
+ "sections": [
+  {
+   "club": "social",
+   "kicker": "meet new people",
+   "color": "#FFD84D",
+   "photo": "photos/social.jpg",
+   "items": [
+    {
+     "day": "MON 7",
+     "time": "19:00",
+     "title": "Monday Language Exchange",
+     "where": "Space Cowboy, Carders 31",
+     "price": "free entry",
+     "what": "languages → drinks → new friends",
+     "book": "meetup",
+     "ig": "barcelonalanguageexchange"
+    },
+    {
+     "day": "TUE 8",
+     "time": "19:00",
+     "title": "Girls-only board game night",
+     "where": "Nomad House Barcelona",
+     "what": "board games → gossip → new friends",
+     "book": "meetup"
+    },
+    {
+     "day": "WED 9",
+     "time": "21:00",
+     "title": "Bachata class + social dance",
+     "where": "La Previa, Aribau",
+     "price": "€4",
+     "mine": true,
+     "what": "beginner class → free social dance",
+     "book": "LINK IN BIO",
+     "ig": "f3dezbarcelona"
+    },
+    {
+     "day": "FRI 11",
+     "time": "20:00",
+     "title": "Friday Language Exchange",
+     "where": "Bare Nostrum",
+     "what": "talk 5 languages → drinks",
+     "book": "meetup",
+     "ig": "barcelonalanguageexchange"
+    },
+    {
+     "day": "FRI 11",
+     "time": "21:30",
+     "title": "Free salsa, bachata & reparto",
+     "where": "Gràcia Latina, Gràcia",
+     "price": "free",
+     "what": "latin dance → meet people",
+     "book": "meetup"
+    }
+   ]
+  },
+  {
+   "club": "sport",
+   "kicker": "move with others",
+   "color": "#B8F25A",
+   "photo": "photos/sport.jpg",
+   "items": [
+    {
+     "day": "MON 7",
+     "time": "18:00",
+     "title": "Badminton in English",
+     "where": "Keep Calm Barcelona",
+     "price": "€5",
+     "what": "all levels → social games",
+     "book": "meetup",
+     "ig": "keepcalmbarcelona"
+    },
+    {
+     "day": "TUE 8",
+     "time": "08:30",
+     "title": "Holiday hike · Santa Fe lake",
+     "where": "Montseny",
+     "what": "day hike → autumn forest → lake",
+     "book": "meetup"
+    },
+    {
+     "day": "TUE 8",
+     "time": "18:00",
+     "title": "F3DEZ Run Club + HIIT",
+     "where": "Makamaka, Barceloneta",
+     "price": "free",
+     "mine": true,
+     "what": "2 km run → HIIT → drinks",
+     "book": "LINK IN BIO",
+     "ig": "f3dezbarcelona"
+    },
+    {
+     "day": "FRI 11",
+     "time": "14:00",
+     "title": "Ski trip Andorra · 3 days",
+     "where": "Grandvalira, Pas de la Casa",
+     "price": "from €119",
+     "mine": true,
+     "what": "bus → 2 nights → ski & party",
+     "book": "LINK IN BIO",
+     "ig": "f3dezbarcelona"
+    },
+    {
+     "day": "SUN 13",
+     "time": "11:00",
+     "title": "Urban walk to the Bunkers",
+     "where": "Arc de Triomf",
+     "what": "city walk → Bunkers viewpoint",
+     "book": "meetup",
+     "ig": "barcelonasocialhikers"
+    }
+   ]
+  },
+  {
+   "club": "creative",
+   "kicker": "make something",
+   "color": "#FF9AAE",
+   "photo": "photos/creative.jpg",
+   "items": [
+    {
+     "day": "DAILY",
+     "time": "10:00",
+     "title": "Fira de Santa Llúcia",
+     "where": "Cathedral square, Gòtic",
+     "what": "christmas market → crafts → gifts",
+     "book": "walk in"
+    },
+    {
+     "day": "WED 9",
+     "time": "19:00",
+     "title": "Storytelling · Secrets & Lies",
+     "where": "Café El Noa Noa, Eixample",
+     "price": "free",
+     "what": "true stories on stage → drinks",
+     "book": "meetup",
+     "ig": "storytellingbarcelona"
+    },
+    {
+     "day": "WED 9",
+     "time": "20:00",
+     "title": "Silent films + live music",
+     "where": "Teatro Metamorfosis",
+     "what": "silent shorts → live score",
+     "book": "meetup",
+     "ig": "kinoclub_bcn"
+    },
+    {
+     "day": "SAT 12",
+     "time": "18:00",
+     "title": "Open mic night",
+     "where": "BackStory Bookshop",
+     "what": "poems, songs, stories → listen",
+     "book": "meetup"
+    },
+    {
+     "day": "SUN 13",
+     "time": "15:00",
+     "title": "Free museum Sunday afternoon",
+     "where": "CCCB · Disseny · Marítim",
+     "price": "free",
+     "what": "every Sunday from 15:00 → free",
+     "book": "walk in"
+    }
+   ]
+  },
+  {
+   "club": "nightclubs",
+   "kicker": "dance till late",
+   "color": "#B9A2FF",
+   "photo": "photos/night.jpg",
+   "items": [
+    {
+     "day": "DAILY",
+     "time": "23:00",
+     "title": "F3DEZ guestlist",
+     "where": "top Barcelona clubs",
+     "price": "free",
+     "mine": true,
+     "what": "best clubs → free before 1:00",
+     "book": "LINK IN BIO",
+     "ig": "barcelonanightlife_f3dez"
+    },
+    {
+     "day": "WED 9",
+     "time": "22:15",
+     "title": "Beer pong tournament",
+     "where": "La Taberna del Espit, Aribau 81",
+     "price": "€5",
+     "mine": true,
+     "what": "teams of 2 → tournament → party",
+     "book": "LINK IN BIO",
+     "ig": "barcelonanightlife_f3dez"
+    },
+    {
+     "day": "WED 9",
+     "time": "00:30",
+     "title": "El Dirty · Ugly Xmas Sweater",
+     "where": "Razzmatazz",
+     "price": "from €13",
+     "what": "ugly sweater → 3 rooms → late",
+     "book": "razzmatazz",
+     "ig": "eldirtyderazzmatazz"
+    },
+    {
+     "day": "FRI 11",
+     "time": "00:30",
+     "title": "Nitsa: Somoslas · Jen Cardini",
+     "where": "Sala Apolo",
+     "price": "from €22",
+     "what": "electronic → all night",
+     "book": "apolo",
+     "ig": "nitsa_club"
+    },
+    {
+     "day": "SAT 12",
+     "time": "23:59",
+     "title": "Crazy P DJ set",
+     "where": "La Paloma, Tigre 27",
+     "what": "disco-house → till 5:30",
+     "book": "RA"
+    }
+   ]
+  }
+ ]
+}
