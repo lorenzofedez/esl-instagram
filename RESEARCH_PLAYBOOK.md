@@ -22,7 +22,7 @@ Founder direction (approved design v8): **simple and readable above all.** 4 cat
 - Days run Monday→Sunday of the target week. Recurring daily items: `"day":"DAILY"` is fine.
 
 ## 3. Sources — search the whole internet, not only Meetup
-- **Our own events (always include the best ones):** erasmusbarcelona.es (event pages /events/<slug>; data in `__NEXT_DATA__` → props.pageProps.seo.event), friendsinbarcelona.com (/event-details/...), our Meetup groups meetup.com/students-in-barcelona and meetup.com/makefriendsinbarcelona, our Luma calendars luma.com/makefriendsinbarcelona (F3DEZ Barcelona) and the Erasmus Exchange Barcelona calendar. Recurring: F3DEZ Running Club (Tue/Thu 18:00), F3DEZ guestlist (daily 23:00), HYROX class (Sat), salsa & bachata, beer pong.
+- **Our own events (always include the best ones):** erasmusbarcelona.es (event pages /events/<slug>; data in `__NEXT_DATA__` → props.pageProps.seo.event), friendsinbarcelona.com (/event-details/...), our Meetup groups meetup.com/students-in-barcelona and meetup.com/makefriendsinbarcelona, our Luma calendars luma.com/makefriendsinbarcelona (F3DEZ Barcelona) and the Erasmus Exchange Barcelona calendar. Recurring: F3DEZ Running Club (Tue/Thu 18:00), F3DEZ guestlist (daily 23:00), HYROX class (Sat), salsa & bachata, beer pong **every Wednesday AND Thursday** at La Taberna del Espit (founder, 7 Dec 2026: list it as one row with day "WED+THU" or two rows; don't treat Wed vs Thu listings as a conflict).
 - **Meetup:** meetup.com/find (Barcelona, date range).
 - **Luma:** luma.com/barcelona; `api.lu.ma/discover/get-paginated-events?discover_place_api_id=discplace-WcS4REeayDPXV4n` (times UTC → +1h).
 - **Fever, Eventbrite, Xceed, Dice, Songkick** for workshops, concerts, clubs.
@@ -46,6 +46,13 @@ Founder direction (approved design v8): **simple and readable above all.** 4 cat
 2. `python3 build.py posts/<date>/week.json` → slide_01..06.jpg. Look at every slide; fix overflowing text and rebuild.
 3. Also save `sources.md` in the folder (one URL per item).
 4. Commit and push to `main`. The GitHub Action publishes any newly added `posts/*/caption.txt` folder to Instagram automatically. Never re-push or modify an already published week's caption.txt (it would not republish, but don't touch old weeks).
+
+## Photos must change every week (founder, 7 Dec 2026)
+Never reuse the same photos week after week, **above all the cover**. Before writing week.json, open the previous `posts/*/week.json` and check which photos it used.
+- **Cover (`cover_photo`)**: must be different from the last 3 weeks. Pool (our own community photos, 1080×1350): photos/cover.jpg, photos/curious.jpg, f3dez/photos/cover2.jpg, f3dez/photos/cover5.jpg, f3dez/photos/cover3.jpg, f3dez/photos/cover1.jpg, plus anything in photos/covers/. Prefer group shots with faces (people meeting people). Pick the first in the list not used in the last 3 weeks.
+- **Inner slides (`photo` per section) and `end_photo`**: also rotate; don't use the exact same set as the previous week (e.g. night slide alternates photos/night.jpg ↔ photos/underground.jpg; sport can use f3dez/photos/cover4.jpg or cover6.jpg; swap end_photo with a pool photo not used as cover this week).
+- Only use our own photos from the repo — never download photos from the web.
+- If the pool runs out (fewer than 4 unused covers), still publish, but say in the final report that new photos are needed (founder can drop them in photos/covers/, 1080×1350 jpg).
 
 ## Cover = top priority (founder, 6 Dec 2026)
 The cover slide and the first line of the caption are the most important part of the post: they decide whether people stop scrolling. Before pushing, open slide_01 and check: correct week dates and week number, title fully visible and big, photo clean (no cut faces, text readable). The caption's first line must be a short, strong hook naming the week (e.g. "Your week in Barcelona 🗓️ 7–13 Dec — 20 plans, 6 free").
