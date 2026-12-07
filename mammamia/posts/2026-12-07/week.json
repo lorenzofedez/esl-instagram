@@ -1,0 +1,34 @@
+{
+ "week_label": "7 — 13 dicembre",
+ "week_num": 50,
+ "hook": "15 piani tra sport, serate, cultura e social + 5 posti dove mangiare italiano",
+ "events": [
+  {"course": "sport", "day": "Mar 8", "time": "18:00", "title": "Run club + HIIT", "sub": "F3DEZ · Maka Maka, Barceloneta · gratis", "book": "link in bio", "mine": true, "ig": "f3dezbarcelona"},
+  {"course": "sport", "day": "Mar 8", "time": "21:00", "title": "Barça – Man City", "sub": "Champions · Spotify Camp Nou", "book": "fcbarcelona", "ig": "fcbarcelona"},
+  {"course": "sport", "day": "Gio 10", "time": "13:00", "title": "Premier Padel Finals", "sub": "Palau Sant Jordi · fino a domenica 13", "book": "premierpadel"},
+
+  {"course": "nightlife", "day": "Mer 9", "time": "20:30", "title": "Radio Italia Live", "sub": "Gaia, J-Ax, Sangiovanni · Razzmatazz", "book": "razzmatazz"},
+  {"course": "nightlife", "day": "Mer 9", "time": "23:45", "title": "Polaris Wednesdays", "sub": "Sutton · gratis prima dell'1 con lista", "book": "F3DEZ list", "mine": true},
+  {"course": "nightlife", "day": "Ven 11", "time": "21:00", "title": "DJ Gruff + T. Esposito", "sub": "Rap e ritmi napoletani · La Nau · €16,50", "book": "dice.fm"},
+  {"course": "nightlife", "day": "Dom 13", "time": "tardeo", "title": "Tardeo all'italiana", "sub": "Velissima · il predrink della domenica", "book": "F3DEZ list", "mine": true},
+  {"course": "nightlife", "day": "Dom 13", "time": "cena", "title": "Cena gratis · Opium", "sub": "Per tutti con la lista F3DEZ", "book": "F3DEZ list", "mine": true},
+
+  {"course": "creative", "day": "Mar 8", "time": "19:00", "title": "Ghizzani Quartet", "sub": "Jazz · Jamboree, Plaça Reial · €15", "book": "jamboree"},
+  {"course": "creative", "day": "Gio 10", "time": "19:30", "title": "Gaia Banfi + J. Colom", "sub": "Cantautrici · AFERS · Sala Apolo · €13,50", "book": "sala-apolo"},
+  {"course": "creative", "day": "Fino 13", "time": "", "title": "Mostra Aldo Rossi", "sub": "Architettura · Istituto Italiano di Cultura", "book": "info IIC"},
+  {"course": "creative", "day": "Ogni dì", "time": "10–21", "title": "Fira de Santa Llúcia", "sub": "Mercatino di Natale · davanti alla Cattedrale", "book": "gratis"},
+
+  {"course": "social", "day": "Gio 10", "time": "", "title": "Festa del Panettone", "sub": "Casa degli Italiani · info sul loro sito", "book": "casaitaliani"},
+  {"course": "social", "day": "Ven 11", "time": "20:00", "title": "Language exchange", "sub": "Bare Nostrum · tutte le lingue, gente nuova", "book": "meetup"},
+  {"course": "social", "day": "Sab 12", "time": "11:30", "title": "BCN Coffee Rave", "sub": "Rave di giorno · Hotel Labtwentytwo", "book": "online"}
+ ],
+ "food_title": "Mangia come a casa",
+ "food_sub": "I classici: pizza e trattoria",
+ "food": [
+  {"day": "pizza", "title": "La Balmesina", "sub": "Sant Gervasi · lievito madre, 3 impasti", "ig": "la_balmesina"},
+  {"day": "pizza", "title": "Sartoria Panatieri", "sub": "Gràcia · in una casa modernista del 1870", "ig": "sartoriapanatieri"},
+  {"day": "pizza", "title": "A33", "sub": "Sant Antoni · pizza napoletana", "ig": "a33bcn"},
+  {"day": "trattoria", "title": "Xemei", "sub": "Poble-sec · cucina veneziana dei Colombo", "ig": "xemeibcn"},
+  {"day": "trattoria", "title": "Le Cucine Mandarosso", "sub": "Born · cucina di casa, spesso pieno", "ig": "lecucinemandarosso"}
+ ]
+}
