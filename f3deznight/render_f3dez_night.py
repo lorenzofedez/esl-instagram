@@ -109,14 +109,14 @@ def page(inner, cls=""):
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body class="{cls}">{inner}</body></html>'
 
 
-def day_slide(d, n):
+def day_slide(d, n, tot=7):
     rows = "".join(
         f'<div class="r{" pick" if v.get("top") else ""}"><div class="n">{e(v["name"])}<span class="age">{e(v.get("age","18+"))}</span>{"<span class=vip>GIRLS VIP</span>" if v.get("vip") else ""}<small>{e(v.get("party",""))}</small></div>'
         f'<div class="t"><b>{e(v["entry"])}</b>{e(v.get("until",""))}</div></div>' for v in d["venues"])
     photo = (ROOT / "photos" / d["photo"]).as_uri()
     h = {1: 680, 2: 680, 3: 640, 4: 540, 5: 470}.get(len(d["venues"]), 470)
     return page(f"""<div class="pass"><div class="img" style="background-image:url('{photo}');height:{h}px">
-      <img class="stk2" src="{LOGO}"><div class="no">PASS {n:02d}/07</div>
+      <img class="stk2" src="{LOGO}"><div class="no">PASS {n:02d}/{tot:02d}</div>
       <div class="ov"><div class="ovd">{e(d['date'])}</div><h1 class="ovh">{e(d['day'])}</h1></div></div><div class="perf"></div>
       <div class="pb"><div class="rows" style="margin-top:6px">{rows}</div>
       <div class="bar"><span>PROMOTER &amp; TIMES IN OUR CHANNEL</span><div class="code"></div></div></div></div>""", "drk")
@@ -138,13 +138,19 @@ def main(src, out):
     pols = "".join(
         f'<div class="pol" style="transform:{t}"><div style="background-image:url(\'{(ROOT / "photos" / n).as_uri()}\')"></div></div>'
         for n, t in zip(w["cover_photos"], ["rotate(-6deg)", "translateY(-20px)", "rotate(6deg)"]))
-    slides = [page(f"""<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:110px;text-align:center;color:{DEEP}">
-        <div class="sp" style="font-size:24px">this week's guestlist</div>
-        <img src="{LOGO}" style="width:880px;margin-top:40px">
-        <div style="margin-top:40px;background:{DEEP};color:#fff;border-radius:60px;padding:22px 44px;font-family:U;font-weight:800;font-size:40px">{e(w['range_short'])}</div>
+    dark = w.get("cover_style") == "dark"
+    nd = len(w["days"])
+    kick = w.get("cover_kicker", "this week's guestlist")
+    foot = w.get("cover_footer", f"free entry · {nd} nights · best clubs in bcn →")
+    txt, pillbg, pillfg = (LILAC, LILAC, INK) if dark else (DEEP, DEEP, "#fff")
+    glow = "filter:drop-shadow(0 0 40px #6B3BFF99) drop-shadow(0 0 90px #E59BFF33)" if dark else ""
+    slides = [page(f"""<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:110px;text-align:center;color:{txt}">
+        <div class="sp" style="font-size:24px">{e(kick)}</div>
+        <img src="{LOGO}" style="width:880px;margin-top:40px;{glow}">
+        <div style="margin-top:40px;background:{pillbg};color:{pillfg};border-radius:60px;padding:22px 44px;font-family:U;font-weight:800;font-size:40px">{e(w['range_short'])}</div>
         <div style="display:flex;gap:28px;margin-top:80px">{pols}</div>
-        <div class="sp" style="font-size:22px;margin-top:70px">free entry · 7 nights · best clubs in bcn →</div></div>""", "iri")]
-    slides += [day_slide(d, i) for i, d in enumerate(w["days"], 1)]
+        <div class="sp" style="font-size:22px;margin-top:70px">{e(foot)}</div></div>""", "drk" if dark else "iri")]
+    slides += [day_slide(d, i, nd) for i, d in enumerate(w["days"], 1)]
     if w.get("daytime"):
         slides.append(daytime_slide(w["daytime"]))
     steps = [("01", "Join our channel", "F3DEZ GUESTLIST · tap our profile, it's right under the bio"),

@@ -172,7 +172,7 @@
    "venues": [
     {
      "name": "Downtown",
-     "party": "",
+     "party": "Pulse of Friday",
      "entry": "FREE",
      "until": "till 1:00",
      "top": true,
@@ -181,7 +181,7 @@
     },
     {
      "name": "Sutton",
-     "party": "",
+     "party": "Fridays at Sutton · Xmas Event",
      "entry": "FREE",
      "until": "till 1:00",
      "top": true,
@@ -190,7 +190,7 @@
     },
     {
      "name": "Twenties",
-     "party": "",
+     "party": "Playful",
      "entry": "FREE",
      "until": "till 1:00",
      "top": false,
@@ -199,7 +199,7 @@
     },
     {
      "name": "KU",
-     "party": "ex Pacha",
+     "party": "Ku Fridays",
      "entry": "FREE",
      "until": "till 1:00",
      "top": false,
@@ -224,7 +224,7 @@
    "venues": [
     {
      "name": "Downtown",
-     "party": "",
+     "party": "The Vibe Saturday",
      "entry": "FREE",
      "until": "till 1:00",
      "top": true,
@@ -233,7 +233,7 @@
     },
     {
      "name": "Sutton",
-     "party": "",
+     "party": "This Is Sutton",
      "entry": "FREE",
      "until": "till 1:00",
      "top": true,
@@ -251,7 +251,7 @@
     },
     {
      "name": "KU",
-     "party": "ex Pacha",
+     "party": "La Casita x KU",
      "entry": "FREE",
      "until": "till 1:00",
      "top": false,
@@ -285,7 +285,7 @@
     },
     {
      "name": "Opium",
-     "party": "Free dinner night",
+     "party": "Off Duty · free dinner",
      "entry": "DINNER",
      "until": "free · then entry till 1:00",
      "top": true,
@@ -299,6 +299,15 @@
      "until": "till 1:00",
      "top": false,
      "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "KU",
+     "party": "Sight · Dio, Freddy Bello & more",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": false,
      "age": "18+"
     }
    ]

@@ -1,0 +1,205 @@
+{
+ "range": "18 — 20 December",
+ "hook": "Free entry to Barcelona's best clubs, every night of the week.",
+ "days": [
+  {
+   "day": "Friday",
+   "date": "18 DECEMBER",
+   "photo": "_DSC2954.jpg",
+   "venues": [
+    {
+     "name": "Downtown",
+     "party": "Pulse of Friday",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Sutton",
+     "party": "Fridays at Sutton · Xmas Event",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "23+"
+    },
+    {
+     "name": "Twenties",
+     "party": "Playful",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "KU",
+     "party": "Ku Fridays",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Shôko",
+     "party": "The Room",
+     "entry": "€15",
+     "until": "ticket + drink · link in bio",
+     "top": false,
+     "vip": false,
+     "age": "18+"
+    }
+   ]
+  },
+  {
+   "day": "Saturday",
+   "date": "19 DECEMBER",
+   "photo": "_DSC0511.jpg",
+   "venues": [
+    {
+     "name": "Downtown",
+     "party": "The Vibe Saturday",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Sutton",
+     "party": "This Is Sutton",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "23+"
+    },
+    {
+     "name": "Twenties",
+     "party": "",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "KU",
+     "party": "La Casita x KU",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Shôko",
+     "party": "Pure Shôko",
+     "entry": "€15",
+     "until": "ticket + drink · link in bio",
+     "top": false,
+     "vip": false,
+     "age": "18+"
+    }
+   ]
+  },
+  {
+   "day": "Sunday",
+   "date": "20 DECEMBER",
+   "photo": "_DSC8321.jpg",
+   "venues": [
+    {
+     "name": "Velissima",
+     "party": "Sunday tardeo",
+     "entry": "FREE",
+     "until": "from 19:00",
+     "top": true,
+     "vip": false,
+     "age": "18+"
+    },
+    {
+     "name": "Opium",
+     "party": "Off Duty · free dinner",
+     "entry": "DINNER",
+     "until": "free · then entry till 1:00",
+     "top": true,
+     "vip": false,
+     "age": "18+"
+    },
+    {
+     "name": "Shôko",
+     "party": "Level Up",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "KU",
+     "party": "Sight · Dio, Freddy Bello & more",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": false,
+     "age": "18+"
+    }
+   ]
+  }
+ ],
+ "daytime": [
+  {
+   "name": "Run club + HIIT",
+   "sub": "Maka Maka · Barceloneta · free",
+   "when": "TUE",
+   "at": "18:00"
+  },
+  {
+   "name": "Morning run",
+   "sub": "La Cala · Barceloneta",
+   "when": "WED",
+   "at": "8:00"
+  },
+  {
+   "name": "Pilates & Yoga",
+   "sub": "Times in the channel",
+   "when": "WEEKLY",
+   "at": ""
+  },
+  {
+   "name": "Salsa & Bachata",
+   "sub": "Times in the channel",
+   "when": "WEEKLY",
+   "at": ""
+  },
+  {
+   "name": "Sunrise paddle surf",
+   "sub": "Every day · €15",
+   "when": "DAILY",
+   "at": "6:00"
+  },
+  {
+   "name": "Trips",
+   "sub": "Day trips & weekend getaways",
+   "when": "WEEKENDS",
+   "at": ""
+  }
+ ],
+ "cover_photo": "_DSC5588.jpg",
+ "range_short": "18 — 20 DEC",
+ "cover_photos": [
+  "_DSC2954.jpg",
+  "_DSC0511.jpg",
+  "_DSC8321.jpg"
+ ],
+ "daytime_ig": [
+  "f3dezbarcelona",
+  "erasmusexchangebarcelona"
+ ],
+ "cover_style": "dark",
+ "cover_kicker": "this weekend's guestlist",
+ "cover_footer": "free entry · fri · sat · sun · best clubs in bcn →"
+}
