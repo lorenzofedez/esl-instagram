@@ -58,7 +58,10 @@ def main():
     folder = pathlib.Path(sys.argv[1])
     really = "--publish" in sys.argv
     slides = sorted(folder.glob("slide_*.jpg"))
-    caption = (folder / "caption.txt").read_text(encoding="utf-8").strip()
+    cap = folder / "caption.txt"
+    if not cap.exists() and not really and (folder / "caption.ready").exists():
+        cap = folder / "caption.ready"  # staged post: dry run checks it before it goes live
+    caption = cap.read_text(encoding="utf-8").strip()
     if not 2 <= len(slides) <= 10:
         sys.exit(f"carousel needs 2-10 slides, found {len(slides)}")
 
