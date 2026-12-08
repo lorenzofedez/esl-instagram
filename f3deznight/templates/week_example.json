@@ -29,7 +29,7 @@
      "name": "W Hotel · Noxe",
      "party": "Skylab",
      "entry": "FREE",
-     "until": "sign up · link in bio",
+     "until": "till 1:30 · sign up link in bio",
      "top": false,
      "vip": false,
      "age": "21+"
@@ -63,7 +63,7 @@
      "name": "W Hotel · Noxe",
      "party": "Moods",
      "entry": "FREE",
-     "until": "sign up · link in bio",
+     "until": "till 1:30 · sign up link in bio",
      "top": false,
      "vip": false,
      "age": "21+"
@@ -96,6 +96,15 @@
     {
      "name": "Opium",
      "party": "Full Party",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Twenties",
+     "party": "Live: Luar La L",
      "entry": "FREE",
      "until": "till 1:00",
      "top": false,
