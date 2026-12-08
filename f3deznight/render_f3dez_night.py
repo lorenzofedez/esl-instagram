@@ -157,12 +157,24 @@ def main(src, out):
              ("02", "Find tonight's promoter", "Every day we post the promoter of each club, with photo and free-entry time"),
              ("03", "At the door", "Show the F3DEZ flyer (last slide) and arrive before the free-entry time")]
     st = "".join(f'<div class="r"><div class="n" style="font-size:64px;color:#E59BFF;min-width:120px">{a}</div><div style="flex:1;padding-left:10px"><div class="n">{e(b)}</div><small style="display:block;font-weight:600;font-size:24px;color:#ffffffcc;margin-top:8px;line-height:1.35">{e(c)}</small></div></div>' for a, b, c in steps)
-    slides.append(page(f"""<div class="pass"><div class="pb" style="color:#fff">
+    howto = page(f"""<div class="pass"><div class="pb" style="color:#fff">
       <div class="dt" style="color:#E59BFF;margin-top:20px">FREE ENTRY IN 3 STEPS</div>
       <h1 style="font-family:A;font-weight:400;color:#fff;margin-top:14px;font-size:150px;line-height:.95;text-transform:uppercase">How to<br>get in</h1>
       <div class="rows dk" style="margin-top:40px">{st}</div>
-      <div class="bar" style="color:#E59BFF"><span>ALL INFO IN THE CHANNEL · LINK IN BIO</span><img src="{LOGO}" style="width:200px"></div></div></div>""", "drk"))
-    slides.append(page(f"""<div class="fl"><div class="y">You are on the</div>
+      <div class="bar" style="color:#E59BFF"><span>ALL INFO IN THE CHANNEL · LINK IN BIO</span><img src="{LOGO}" style="width:200px"></div></div></div>""", "drk")
+    # Instagram API carousels max 10 slides: if the separate how-to slide doesn't fit, its 3 steps go on the flyer.
+    merged = len(slides) + 2 > 10
+    if not merged:
+        slides.append(howto)
+    mini = "".join(f'<div style="display:flex;gap:22px;align-items:baseline;text-align:left"><span style="font-family:A;font-size:44px;color:{VIOLET};min-width:60px">{a}</span><span style="font-weight:800;font-size:26px;line-height:1.3;text-transform:uppercase">{e(b)}<br><span style="font-weight:600;text-transform:none;font-size:22px;color:{DEEP}cc">{e(c)}</span></span></div>' for a, b, c in steps[:2] + [("03", "At the door", "Show this screenshot and arrive before the free-entry time")])
+    if merged:
+        slides.append(page(f"""<div class="fl" style="padding-top:130px"><div class="y">You are on the</div>
+        <img class="logo" src="{LOGO}" style="width:700px;margin-top:16px">
+        <div class="b" style="margin-top:34px;font-size:36px">Show this screenshot at the door and say “I'm on F3DEZ guestlist”</div>
+        <div style="margin-top:40px;display:flex;flex-direction:column;gap:20px;color:{DEEP};width:860px">{mini}</div>
+        <div class="c" style="margin-top:40px;padding:26px 40px;font-size:28px">Every night, new free entries →<br><span>Join our channel F3DEZ GUESTLIST</span> · link in bio</div></div>""", "iri"))
+    else:
+        slides.append(page(f"""<div class="fl"><div class="y">You are on the</div>
         <img class="logo" src="{LOGO}" style="width:780px;margin-top:20px">
         <div class="b">Just show this screenshot at the door and say “I'm on F3DEZ guestlist”</div>
         <div class="m">Valid for you and your friends · no need to sign up</div>
