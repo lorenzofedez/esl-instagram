@@ -1,0 +1,347 @@
+{
+ "range": "14 — 20 December",
+ "hook": "Free entry to Barcelona's best clubs, every night of the week.",
+ "days": [
+  {
+   "day": "Monday",
+   "date": "14 DECEMBER",
+   "photo": "_DSC0623.jpg",
+   "venues": [
+    {
+     "name": "Shôko",
+     "party": "Mondaze",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Opium",
+     "party": "Monday Madness",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "W Hotel · Noxe",
+     "party": "Skylab",
+     "entry": "FREE",
+     "until": "sign up · link in bio",
+     "top": false,
+     "vip": false,
+     "age": "21+"
+    }
+   ]
+  },
+  {
+   "day": "Tuesday",
+   "date": "15 DECEMBER",
+   "photo": "_DSC0698.jpg",
+   "venues": [
+    {
+     "name": "Opium",
+     "party": "Ladies night · dinner",
+     "entry": "DINNER",
+     "until": "free for girls · then entry till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Shôko",
+     "party": "Kiss Kiss Bang Bang",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "W Hotel · Noxe",
+     "party": "Moods",
+     "entry": "FREE",
+     "until": "sign up · link in bio",
+     "top": false,
+     "vip": false,
+     "age": "21+"
+    }
+   ]
+  },
+  {
+   "day": "Wednesday",
+   "date": "16 DECEMBER",
+   "photo": "_DSC0808.jpg",
+   "venues": [
+    {
+     "name": "Sutton",
+     "party": "Polaris Wednesdays",
+     "entry": "FREE",
+     "until": "till 1:30",
+     "top": true,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Shôko",
+     "party": "Pop That Party",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Opium",
+     "party": "Full Party",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    }
+   ]
+  },
+  {
+   "day": "Thursday",
+   "date": "17 DECEMBER",
+   "photo": "_DSC2403.jpg",
+   "venues": [
+    {
+     "name": "Sutton",
+     "party": "Jolie Thursdays",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Shôko",
+     "party": "La Residencia",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Twenties",
+     "party": "Lonuestro",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Downtown",
+     "party": "Wild Thursday",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "KU",
+     "party": "ex Pacha",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    }
+   ]
+  },
+  {
+   "day": "Friday",
+   "date": "18 DECEMBER",
+   "photo": "_DSC2954.jpg",
+   "venues": [
+    {
+     "name": "Downtown",
+     "party": "",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Sutton",
+     "party": "",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "23+"
+    },
+    {
+     "name": "Twenties",
+     "party": "",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "KU",
+     "party": "ex Pacha",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Shôko",
+     "party": "The Room",
+     "entry": "€15",
+     "until": "ticket + drink · link in bio",
+     "top": false,
+     "vip": false,
+     "age": "18+"
+    }
+   ]
+  },
+  {
+   "day": "Saturday",
+   "date": "19 DECEMBER",
+   "photo": "_DSC0511.jpg",
+   "venues": [
+    {
+     "name": "Downtown",
+     "party": "",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Sutton",
+     "party": "",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "23+"
+    },
+    {
+     "name": "Twenties",
+     "party": "",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "KU",
+     "party": "ex Pacha",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Shôko",
+     "party": "Pure Shôko",
+     "entry": "€15",
+     "until": "ticket + drink · link in bio",
+     "top": false,
+     "vip": false,
+     "age": "18+"
+    }
+   ]
+  },
+  {
+   "day": "Sunday",
+   "date": "20 DECEMBER",
+   "photo": "_DSC8321.jpg",
+   "venues": [
+    {
+     "name": "Velissima",
+     "party": "Sunday tardeo",
+     "entry": "FREE",
+     "until": "from 19:00",
+     "top": true,
+     "vip": false,
+     "age": "18+"
+    },
+    {
+     "name": "Opium",
+     "party": "Free dinner night",
+     "entry": "DINNER",
+     "until": "free · then entry till 1:00",
+     "top": true,
+     "vip": false,
+     "age": "18+"
+    },
+    {
+     "name": "Shôko",
+     "party": "Level Up",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    }
+   ]
+  }
+ ],
+ "daytime": [
+  {
+   "name": "Run club + HIIT",
+   "sub": "Maka Maka · Barceloneta · free",
+   "when": "TUE",
+   "at": "18:00"
+  },
+  {
+   "name": "Morning run",
+   "sub": "La Cala · Barceloneta",
+   "when": "WED",
+   "at": "8:00"
+  },
+  {
+   "name": "Pilates & Yoga",
+   "sub": "Times in the channel",
+   "when": "WEEKLY",
+   "at": ""
+  },
+  {
+   "name": "Salsa & Bachata",
+   "sub": "Times in the channel",
+   "when": "WEEKLY",
+   "at": ""
+  },
+  {
+   "name": "Sunrise paddle surf",
+   "sub": "Every day · €15",
+   "when": "DAILY",
+   "at": "6:00"
+  },
+  {
+   "name": "Trips",
+   "sub": "Day trips & weekend getaways",
+   "when": "WEEKENDS",
+   "at": ""
+  }
+ ],
+ "cover_photo": "_DSC5588.jpg",
+ "range_short": "14 — 20 DEC",
+ "cover_photos": [
+  "_DSC2383.jpg",
+  "_DSC2403.jpg",
+  "_DSC8681.jpg"
+ ],
+ "daytime_ig": [
+  "f3dezbarcelona",
+  "erasmusexchangebarcelona"
+ ]
+}
