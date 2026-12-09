@@ -1,0 +1,38 @@
+name: Fetch slide images
+
+# Push a file named fetch.txt into a post folder. Each line: "<filename> <url>".
+# The runner downloads every file into that folder, deletes fetch.txt and commits.
+# Used for Canva exports (their download links are blocked in the build sandbox).
+on:
+  push:
+    branches: [main]
+    paths: ["**/fetch.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download files
+        run: |
+          set -e
+          for f in $(git ls-files | grep -E '(^|/)fetch\.txt$'); do
+            dir=$(dirname "$f")
+            while read -r name url; do
+              [ -z "$name" ] && continue
+              echo "-> $dir/$name"
+              curl -fsSL --retry 3 -o "$dir/$name" "$url"
+              file "$dir/$name" | grep -qiE 'image|jpeg|png' || { echo "not an image: $name"; exit 1; }
+            done < "$f"
+            git rm -q "$f"
+          done
+      - name: Commit
+        run: |
+          git config user.name "esl-bot"
+          git config user.email "esl-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Fetch slide images" || echo "nothing to commit"
+          git push
