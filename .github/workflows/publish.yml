@@ -4,7 +4,7 @@ on:
   # Automatic: pushing a NEW posts/<date>/caption.txt to main publishes that folder.
   push:
     branches: [main]
-    paths: ["posts/**/caption.txt", "f3dez/posts/**/caption.txt", "mammamia/posts/**/caption.txt", "f3deznight/posts/**/caption.txt"]
+    paths: ["posts/**/caption.txt", "f3dez/posts/**/caption.txt", "mammamia/posts/**/caption.txt", "f3deznight/posts/**/caption.txt", "rome/posts/**/caption.txt"]
   # Manual: run from the Actions tab (dry run by default).
   workflow_dispatch:
     inputs:
@@ -35,6 +35,7 @@ jobs:
           F3DEZ_IG_USER_ID: "17841475599738429"   # @f3dezbarcelona
           MAMMAMIA_IG_USER_ID: "17841452934373578"   # @mammamiasbcn
           NIGHT_IG_USER_ID: "17841466284556815"   # @barcelonanightlife_f3dez
+          ROME_IG_USER_ID: "17841427166512284"   # @erasmusexchangerome
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}
         run: |
@@ -45,6 +46,7 @@ jobs:
                 IG_USER_ID="$F3DEZ_IG_USER_ID" python publish.py "$1" $2 ;;
               mammamia/*) IG_USER_ID="$MAMMAMIA_IG_USER_ID" python publish.py "$1" $2 ;;
               f3deznight/*) IG_USER_ID="$NIGHT_IG_USER_ID" python publish.py "$1" $2 ;;
+              rome/*) IG_USER_ID="$ROME_IG_USER_ID" python publish.py "$1" $2 ;;
               *) python publish.py "$1" $2 ;;
             esac
           }
@@ -61,7 +63,7 @@ jobs:
           if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             BEFORE="$(git rev-list --max-parents=0 HEAD | tail -1)"
           fi
-          FOLDERS=$(git diff --name-only --diff-filter=A "$BEFORE" "${{ github.sha }}" -- 'posts/*/caption.txt' 'f3dez/posts/*/caption.txt' 'mammamia/posts/*/caption.txt' 'f3deznight/posts/*/caption.txt' | xargs -r -n1 dirname | sort -u)
+          FOLDERS=$(git diff --name-only --diff-filter=A "$BEFORE" "${{ github.sha }}" -- 'posts/*/caption.txt' 'f3dez/posts/*/caption.txt' 'mammamia/posts/*/caption.txt' 'f3deznight/posts/*/caption.txt' 'rome/posts/*/caption.txt' | xargs -r -n1 dirname | sort -u)
           if [ -z "$FOLDERS" ]; then echo "No new post folders in this push."; exit 0; fi
           for f in $FOLDERS; do
             echo "Publishing $f"
