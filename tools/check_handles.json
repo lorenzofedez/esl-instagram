@@ -1,17 +1,19 @@
 {
- "erasmus_girona": {
-  "id": "17841451065138248",
-  "biography": "🇪🇸 Live the best experiences of your life.\n 🗺️ Trips, Parties, Dinners and more!\n📲 Collabs :+34 644 278 982\n+34 697 713 191‬\n📲Join our WhatsApp group",
-  "followers_count": 1063,
-  "name": "Erasmus Girona | for Erasmus & international students",
-  "username": "erasmus_girona"
+ "barcelonarentroom": {
+  "id": "17841455394281651",
+  "biography": "Are you looking for a room in Barcelona ?\nDo you have a room and you want to rent it?\n📍Barcelona \n📍Tarragona",
+  "followers_count": 181,
+  "name": "RoomBCN",
+  "username": "barcelonarentroom",
+  "website": "https://linktr.ee/exchangestudentlifebarcelona?utm_source=linktree_profile_share&ltsid=3235030e-dfd1-4a51-a157-d520e07d9941"
  },
- "erasmus_tarragona": {
-  "id": "17841447855297769",
-  "biography": "Erasmus life in Tarragona🇪🇸\nTrips • Parties • Events • Dinners\nContact: (+34) 697 71 31 91‬\nFor be part of the WhatsApp group send a DM📨\n⤵️Take a look:",
-  "followers_count": 1963,
-  "name": "Erasmus Tarragona",
-  "username": "erasmus_tarragona",
-  "website": "https://tally.so/r/VpJk2l"
+ "barcelona_rent_room": {
+  "error": "Invalid user id"
+ },
+ "barcelonarentrooms": {
+  "error": "Invalid user id"
+ },
+ "barcelonarentroom_": {
+  "error": "Invalid user id"
  }
 }
