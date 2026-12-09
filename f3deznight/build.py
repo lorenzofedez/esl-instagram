@@ -13,7 +13,7 @@ OWN = "barcelonanightlife_f3dez"
 
 def main(week_json):
     src = pathlib.Path(week_json).resolve(); folder = src.parent
-    if not (folder / "caption.txt").exists():
+    if not ((folder / "caption.txt").exists() or (folder / "caption.ready").exists()):
         sys.exit(f"missing {folder}/caption.txt")
     week = json.loads(src.read_text())
     with tempfile.TemporaryDirectory() as tmp:
