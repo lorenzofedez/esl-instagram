@@ -13,7 +13,7 @@ concurrency: {group: instagram-publish, cancel-in-progress: false}
 permissions: {contents: write}
 
 env:
-  ROOMS_FEED_URL: https://script.google.com/macros/s/AKfycbwzPueqhLIzIFE65V2uE4mYiBDHlHuV3pU99r8n7jf2MpT_wYGQFrAtQpFZELYSM9cR5A/exec
+  ROOMS_FEED_URL: https://script.google.com/macros/s/AKfycbwzPueqhLIzlFE65V2uE4mYiBDHlHuV3pU99r8n7jf2MpT_wYGQFrAtQpFZELYSM9cR5A/exec
 
 jobs:
   stories:
