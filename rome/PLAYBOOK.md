@@ -10,8 +10,8 @@ Goal: give real value (what to do, see, eat, how life works in Rome), then push 
 - **Tuesday = City guide.** One evergreen topic per week. Rotate and never repeat a topic used in the last 8 weeks (check `rome/posts/*/post.json` → `topic`). Topics:
   free things to do · cheap eats under €10 · hidden spots / secret views · best study spots & libraries · day trips by train from Rome · neighbourhoods for students (Trastevere, San Lorenzo, Pigneto, Testaccio…) · Roman food you must try · how to use public transport (ATAC, metro, tickets) · aperitivo spots · markets · parks & sunset spots · museums with student discounts.
 - **Friday = This weekend in Rome.** 4–6 real public events for Friday–Sunday of that week (concerts, markets, festivals, free museum days, Erasmus/international meetups). Search Meetup (Rome), Luma, Eventbrite, turismoroma.it, wantedinrome.com, romeing.it, the city's museum sites. Every event needs date, place, price (or "free") from the organiser's own page. No event without a verified date this weekend.
-- **First Tuesday of a month:** replace the city guide with "Rome in <Month>" (free museum Sunday, holidays, big exhibitions, practical info), like `rome/posts/2027-01-january`.
-- Skip a run (do not publish) if a post for the same date already exists in `rome/posts/`.
+- **First Tuesday of a month:** replace (January 2027 is already done: `rome/posts/2027-01-january`, published 28 Dec → on 5 Jan do a normal city guide) the city guide with "Rome in <Month>" (free museum Sunday, holidays, big exhibitions, practical info), like `rome/posts/2027-01-january`.
+- If `rome/posts/<today>-*` already exists with `caption.ready` + slides, it was pre-approved by the owner: just publish it. If it has `caption.txt`, it is already out: skip.
 
 ## Facts (most important rule)
 - Never invent anything. Every date, price, opening time, address must come from a source you opened this week. Write them all in `sources.md` (one URL per fact).
@@ -23,7 +23,7 @@ Goal: give real value (what to do, see, eat, how life works in Rome), then push 
 - Make it with the Canva connector (`create-design`, brief in English, style: bold white + sky blue #59cbff headlines, dark blue info pills, emojis). Use the January carousel `DAHdPqYsrHU` and `DAHdP2QYpUI` as references.
 - Photos: rich, attractive, "Instagram" look (the owner prefers these to plain phone/Wikimedia photos). AI images are OK for food and places, BUT:
   - **No readable text, brand names, shop signs or logos inside photos** (no fake "Trapizzino" cups, fake shop signs, fake menus). If a photo has any, regenerate/replace it.
-  - **No AI people** with faces. People only from the owner's own photos.
+  - **No people at all** (the owner has no real Rome photos yet; AI people look fake). Food, streets, monuments, views only.
   - Don't show a famous monument that is not the one named on the slide.
 - **Logo: always the real Erasmus Roma logo**, Canva asset `MAHdPu5HiF8`, 150×150 at top-right (top 16, left 913), on every slide. Canva always draws its own fake logo: delete it (circle + any "Erasmus Roma" text) and put the real one. Check every slide thumbnail before export.
 - Text must be readable: white bold on dark overlay/pill, min 32 px, nothing cut or overlapping. Look at every thumbnail.
