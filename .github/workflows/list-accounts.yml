@@ -1,0 +1,31 @@
+name: List IG accounts
+
+# Push tools/list_accounts.py (one handle per line). The runner looks each one up
+# with business_discovery (public profile data only) and commits tools/check_handles.json.
+on:
+  push:
+    branches: [main]
+    paths: ["tools/list_accounts.py"]
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: List accounts
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python tools/list_accounts.py
+      - name: Commit
+        run: |
+          git config user.name "esl-bot"
+          git config user.email "esl-bot@users.noreply.github.com"
+          git add tools/accounts.json
+          git commit -m "List IG accounts" || echo "nothing to commit"
+          git pull --rebase -q && git push
