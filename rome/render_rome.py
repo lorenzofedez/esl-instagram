@@ -9,7 +9,8 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).parent.resolve()
 F = (ROOT / "fonts").as_uri()
 e = html.escape
-CREAM, TERRA, RED, INK, OCHRE = "#F4ECDF", "#C65A3A", "#8E1B1B", "#1E1410", "#E2A54B"
+CREAM, TERRA, RED, INK, OCHRE = "#F6FAFD", "#1593D8", "#0B0C10", "#0B0C10", "#4DB7EF"
+LOGO = (ROOT / "logo.png").as_uri()
 
 CSS = f"""
 @font-face{{font-family:A;src:url('{F}/anton-latin-400-normal.woff2')}}
@@ -37,15 +38,15 @@ def page(inner, bg=None):
 
 
 def brand(color=INK):
-    return f'<div class="brand" style="color:{color}"><span>@erasmusexchangerome</span><span>save &amp; share →</span></div>'
+    return f'<div class="brand" style="color:{color};align-items:center"><span style="display:flex;align-items:center;gap:16px"><img src="{LOGO}" style="width:58px">@erasmusexchangerome</span><span>save &amp; share →</span></div>'
 
 
 def cover(p):
-    return page(f"""<div class="arch"></div><div class="frame"></div>
-      <div style="position:absolute;left:90px;right:90px;top:150px">
+    return page(f"""<img src="{LOGO}" style="position:absolute;right:80px;top:80px;width:230px"><div class="frame"></div>
+      <div style="position:absolute;left:90px;right:90px;top:290px">
         <div class="k">{e(p['kicker'])}</div>
         <div class="A" style="font-size:190px;margin-top:40px">{e(p['title'])}</div>
-        <div class="P" style="font-size:150px;color:{RED};margin-top:6px;line-height:1">{e(p['accent'])}</div>
+        <div class="P" style="font-size:150px;color:{TERRA};margin-top:6px;line-height:1">{e(p['accent'])}</div>
         <div style="font-weight:800;font-size:40px;margin-top:60px;line-height:1.3;max-width:820px">{e(p['sub'])}</div>
         <div style="margin-top:56px" class="pill">{len(p['items'])} things · free &amp; cheap first</div>
       </div>{brand()}""")
