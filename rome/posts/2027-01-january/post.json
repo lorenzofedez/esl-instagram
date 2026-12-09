@@ -1,0 +1,63 @@
+{
+ "kicker": "Erasmus in Rome · student edition",
+ "title": "Rome in January",
+ "accent": "what to do",
+ "sub": "Free museums, the €2 Trevi hack, the best shows and exhibitions. Save it for when you're back from the holidays.",
+ "items": [
+  {
+   "tag": "free",
+   "date": "Sunday 3 January",
+   "title": "Free museum Sunday",
+   "body": "First Sunday of the month: state museums and sites are free for everyone, <b>Colosseum &amp; Roman Forum</b> included. City museums too: Musei Capitolini, Mercati di Traiano, Ara Pacis, Palazzo Braschi.",
+   "tip": "Go early: entry depends on capacity. Check each museum's site the day before."
+  },
+  {
+   "tag": "holiday",
+   "date": "Wednesday 6 January",
+   "title": "Befana day",
+   "body": "The Epiphany ends the Christmas season in Italy. It's a public holiday, so most shops and offices are closed.",
+   "tip": "Plan your groceries the day before."
+  },
+  {
+   "tag": "money hack",
+   "date": "Every day",
+   "title": "Trevi for €0",
+   "body": "Since February 2026, non-residents pay <b>€2</b> to enter the area by the fountain. The ticket applies 9:00–22:00, and on Mondays and Fridays 11:30–22:00.",
+   "tip": "Go before 9:00 or after 22:00: no ticket, no crowds."
+  },
+  {
+   "tag": "exhibition",
+   "date": "Until 28 March",
+   "title": "Andy Warhol",
+   "body": "<b>Forever Love</b> at La Vaccheria. Pop art, rainy-day plan, good photos for your feed.",
+   "tip": "Check student prices on the official site before you buy."
+  },
+  {
+   "tag": "exhibition",
+   "date": "Until 27 March",
+   "title": "L'Ara si rivela",
+   "body": "At the <b>Ara Pacis</b> museum by the Tiber: the Altar of Augustan Peace, built over 2,000 years ago, shown in a new way."
+  },
+  {
+   "tag": "nights out",
+   "date": "From 13 January",
+   "title": "Shows & concerts",
+   "body": "<b>Max Pezzali</b> “Max Forever”: 13 &amp; 14 Jan.<br><b>Supermagic</b> magic show: from 21 Jan.<br><b>Santa Cecilia</b> classical concerts at Auditorium Parco della Musica."
+  }
+ ],
+ "cta": {
+  "kicker": "Moving to Rome in February?",
+  "title": "Don't do it",
+  "accent": "alone",
+  "rows": [
+   [
+    "Find a room",
+    "Rooms for Erasmus students: tell us your dates and budget, it's free."
+   ],
+   [
+    "Join the community",
+    "The Erasmus Rome group: meet people before you land."
+   ]
+  ]
+ }
+}
