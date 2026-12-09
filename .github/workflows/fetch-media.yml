@@ -1,0 +1,31 @@
+name: Fetch Instagram media
+
+# Push tools/fetch_media.txt (one handle per line). The runner looks each one up
+# with business_discovery (public profile data only) and commits tools/check_handles.json.
+on:
+  push:
+    branches: [main]
+    paths: ["tools/fetch_media.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download photos
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python tools/fetch_media.py
+      - name: Commit
+        run: |
+          git config user.name "esl-bot"
+          git config user.email "esl-bot@users.noreply.github.com"
+          git add tools/media
+          git commit -m "Fetch Instagram media" || echo "nothing to commit"
+          git pull --rebase -q && git push
