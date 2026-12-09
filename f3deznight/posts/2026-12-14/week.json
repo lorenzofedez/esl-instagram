@@ -119,20 +119,11 @@
    "photo": "_DSC2403.jpg",
    "venues": [
     {
-     "name": "Sutton",
-     "party": "Jolie Thursdays",
-     "entry": "FREE",
-     "until": "till 1:00",
-     "top": true,
-     "vip": true,
-     "age": "18+"
-    },
-    {
      "name": "Shôko",
      "party": "La Residencia",
      "entry": "FREE",
      "until": "till 1:00",
-     "top": false,
+     "top": true,
      "vip": true,
      "age": "18+"
     },
@@ -162,6 +153,15 @@
      "top": false,
      "vip": true,
      "age": "18+"
+    },
+    {
+     "name": "Sutton",
+     "party": "Jolie Thursdays",
+     "entry": "TICKET",
+     "until": "tickets only · link in bio",
+     "top": false,
+     "vip": false,
+     "age": "18+"
     }
    ]
   },
@@ -180,15 +180,6 @@
      "age": "18+"
     },
     {
-     "name": "Sutton",
-     "party": "Fridays at Sutton · Xmas Event",
-     "entry": "FREE",
-     "until": "till 1:00",
-     "top": true,
-     "vip": true,
-     "age": "23+"
-    },
-    {
      "name": "Twenties",
      "party": "Playful",
      "entry": "FREE",
@@ -205,6 +196,15 @@
      "top": false,
      "vip": true,
      "age": "18+"
+    },
+    {
+     "name": "Sutton",
+     "party": "Fridays at Sutton · Xmas Event",
+     "entry": "TICKET",
+     "until": "tickets only · link in bio",
+     "top": false,
+     "vip": false,
+     "age": "23+"
     },
     {
      "name": "Shôko",
