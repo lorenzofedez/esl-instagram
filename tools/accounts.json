@@ -36,12 +36,39 @@
   }
  },
  {
+  "page": "Barcelonarentroom",
+  "ig": {
+   "id": "17841455394281651",
+   "username": "barcelonarentroom",
+   "name": "RoomBCN",
+   "followers_count": 181
+  }
+ },
+ {
+  "page": "Erasmus Girona",
+  "ig": {
+   "id": "17841451065138248",
+   "username": "erasmus_girona",
+   "name": "Erasmus Girona | for Erasmus & international students",
+   "followers_count": 1063
+  }
+ },
+ {
   "page": "Erasmus Exchange Rome",
   "ig": {
    "id": "17841427166512284",
    "username": "erasmusexchangerome",
    "name": "Erasmus Rome | Exchange student life",
    "followers_count": 960
+  }
+ },
+ {
+  "page": "Erasmus Tarragona",
+  "ig": {
+   "id": "17841447855297769",
+   "username": "erasmus_tarragona",
+   "name": "Erasmus Tarragona",
+   "followers_count": 1962
   }
  }
 ]
