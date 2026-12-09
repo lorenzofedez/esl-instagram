@@ -1,19 +1,115 @@
 {
- "barcelonarentroom": {
-  "id": "17841455394281651",
-  "biography": "Are you looking for a room in Barcelona ?\nDo you have a room and you want to rent it?\n📍Barcelona \n📍Tarragona",
-  "followers_count": 181,
-  "name": "RoomBCN",
-  "username": "barcelonarentroom",
-  "website": "https://linktr.ee/exchangestudentlifebarcelona?utm_source=linktree_profile_share&ltsid=3235030e-dfd1-4a51-a157-d520e07d9941"
- },
- "barcelona_rent_room": {
+ "elisabetsrestaurant": {
   "error": "Invalid user id"
  },
- "barcelonarentrooms": {
+ "restaurantelisabets": {
   "error": "Invalid user id"
  },
- "barcelonarentroom_": {
+ "elisabets_bcn": {
   "error": "Invalid user id"
+ },
+ "elisabetsbcn": {
+  "error": "Invalid user id"
+ },
+ "haitibar": {
+  "id": "17841409125163238",
+  "biography": "Caffetteria d'autore ☕\nPub, Cocktail, Eventi musicali 🍹👩‍🎤\nPiazza Caduti della Repubblica, 2\nFiesso Umbertiano 📍",
+  "followers_count": 463,
+  "name": "Bar Haiti",
+  "username": "haitibar"
+ },
+ "barhaiti": {
+  "error": "Invalid user id"
+ },
+ "haitibarbcn": {
+  "error": "Invalid user id"
+ },
+ "bar_haiti": {
+  "id": "17841406792377014",
+  "biography": "• Colazione ☕️🥐 • Pranzo 🍝🥪 • Merenda 🍪🫖 • Aperitivo 🍹🍺 • Cena 🍲🍝\n• Tutti i giorni dalle 6.00 alle 2.00\n• Info e prenotazioni 03519902253",
+  "followers_count": 1340,
+  "name": "Bar Haiti",
+  "username": "bar_haiti"
+ },
+ "elmenjadordelabeckett": {
+  "id": "17841404911919177",
+  "biography": "🍴🍷Nyam i mam\n♦️“La vida es puro teatro”\n♦️Obrim cada dia\n📍Poblenou\n🌴 També a @eljardidelateneu @elmuntal\nFes la teva reserva ⤵️",
+  "followers_count": 5546,
+  "name": "El Menjador de la Beckett | Restaurant BCN | Poblenou",
+  "username": "elmenjadordelabeckett",
+  "website": "https://www.elmenjadordelabeckett.cat/"
+ },
+ "menjadorbeckett": {
+  "error": "Invalid user id"
+ },
+ "salabeckett": {
+  "id": "17841401007574284",
+  "biography": "Obrador Internacional de Dramatúrgia",
+  "followers_count": 36574,
+  "name": "Sala Beckett",
+  "username": "salabeckett",
+  "website": "https://linktr.ee/salabeckett"
+ },
+ "veracruzbcn": {
+  "error": "Invalid user id"
+ },
+ "barveracruz": {
+  "error": "Invalid user id"
+ },
+ "veracruz.bcn": {
+  "error": "Invalid user id"
+ },
+ "veracruzbarcelona": {
+  "error": "Invalid user id"
+ },
+ "bodegabartoli": {
+  "error": "Invalid user id"
+ },
+ "barbodegabartoli": {
+  "error": "Invalid user id"
+ },
+ "bodega_bartoli": {
+  "id": "17841435762363796",
+  "followers_count": 4039,
+  "name": "Bodega Bartoli",
+  "username": "bodega_bartoli"
+ },
+ "perfeina": {
+  "id": "17841411818571549",
+  "biography": "Espai per compartir recursos gratuïts per a la inserció laboral i la millora de l’ocupabilitat #treball #feina #ocupació #formació #mooc #competencies",
+  "followers_count": 880,
+  "name": "Per Feina",
+  "username": "perfeina",
+  "website": "https://twitter.com/Per_Feina"
+ },
+ "perfeinabcn": {
+  "error": "Invalid user id"
+ },
+ "atipicalbcn": {
+  "id": "17841471678732994",
+  "biography": "🍽️Rest. gastronómico con alma\nChef @matteobertozzi1981\n#4 50 best Time Out 2025\n🕑Miérc y juev 19:30/22:30h, viern y sáb 13:00/15:30h y 19:30/22:30h",
+  "followers_count": 3210,
+  "name": "Atipical",
+  "username": "atipicalbcn",
+  "website": "https://widget.thefork.com/096c8aaa-f8f3-40ae-b5de-c325ce12e164"
+ },
+ "latipicalbcn": {
+  "error": "Invalid user id"
+ },
+ "latapaderabcn": {
+  "error": "Invalid user id"
+ },
+ "latapadera_bcn": {
+  "error": "Invalid user id"
+ },
+ "granjamabel": {
+  "error": "Invalid user id"
+ },
+ "mabelthegranja": {
+  "id": "17841400548314898",
+  "followers_count": 1964,
+  "name": "Mabel the granja",
+  "username": "mabelthegranja",
+  "website": "http://mabelthegranja.com/"
  }
 }
