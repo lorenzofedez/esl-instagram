@@ -1,6 +1,1 @@
-barlaplata
-bodebcn
-can_paixano
-cafe_pages
-pikiotaco
-bodegamontferry
+exchangestudentlife_bcn
