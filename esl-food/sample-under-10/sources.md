@@ -6,3 +6,8 @@ All handles verified via Graph API business_discovery (tools/check_handles.json,
 - Pikio Taco: Còrsega 376, tacos €3.75 (pikiotaco.com); closed Tue & Wed (IG bio; website says daily – bio used)
 - Bodega Montferry: Pg Serra i Arola 13, Sants (Time Out); weekends closed, posts bocadillo of the day (IG bio, Ara)
 Excluded: Rekons (IG bio address Sepúlveda 39 vs Time Out "closed" vs website Sepúlveda 53).
+
+Photos (taken from each venue's own IG via business_discovery, tools/media/):
+- cover + slide 7: bodegamontferry 02 / 04 · slide 2: barlaplata 02 · slide 3: bodebcn 07
+- slide 4: can_paixano 09 · slide 5: cafe_pages 03 · slide 6: pikiotaco 02
+Credit in caption. Before running weekly: decide whether to ask venues for OK to repost (see chat).
