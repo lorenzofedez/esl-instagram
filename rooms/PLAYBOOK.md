@@ -13,3 +13,12 @@ Rules
 
 room.json fields: city, area, type (room|apartment|residence), rent, bills (included|fixed|variable),
 bills_amount, available_from (YYYY-MM-DD), min_stay, handle, photo_url (first landlord photo, Tally file URL).
+
+## How the team uses it (day to day)
+1. A landlord fills in the Tally form → the room appears in the Housing panel ("Alloggi") as "Da controllare".
+2. Team does a short WhatsApp video call with the landlord and checks the room.
+3. If OK: set **Stato = Approvata**. Make sure **Foto principale** (or Foto) has a photo link.
+4. Within 2 hours the Story goes out on the city account with the "✅ Verified" badge, and **Pubblicato su IG** is filled in by itself.
+- Only rooms with OK social = "Sì" are posted. Address, name, phone and email are never posted.
+- Nothing posted? Check: Stato is exactly "Approvata", OK social is "Sì", there is a photo link, the city is Barcelona/Girona/Tarragona/Rome.
+- Logs: GitHub → Actions → "Publish room stories".
