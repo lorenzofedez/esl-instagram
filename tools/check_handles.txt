@@ -1,2 +1,4 @@
-erasmus_girona
-erasmus_tarragona
+barcelonarentroom
+barcelona_rent_room
+barcelonarentrooms
+barcelonarentroom_
