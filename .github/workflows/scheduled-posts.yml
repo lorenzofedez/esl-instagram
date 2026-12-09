@@ -1,0 +1,52 @@
+name: Publish scheduled posts
+
+# A post folder with caption.ready + publish_at.txt (e.g. 2026-12-16T18:00:00+01:00) is published
+# automatically at that time: caption.ready -> caption.txt, then the carousel goes out.
+# Same account routing as "Publish weekly carousel" (posts/ = @exchangestudentlife_bcn).
+on:
+  schedule: [{cron: "*/15 * * * *"}]
+  workflow_dispatch:
+
+concurrency: {group: instagram-publish, cancel-in-progress: false}
+permissions: {contents: write}
+
+jobs:
+  due:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Publish what is due
+        env:
+          F3DEZ_IG_USER_ID: "17841475599738429"
+          MAMMAMIA_IG_USER_ID: "17841452934373578"
+          NIGHT_IG_USER_ID: "17841466284556815"
+          ROME_IG_USER_ID: "17841427166512284"
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          DUE=$(python - <<'PY'
+          import pathlib, datetime
+          now = datetime.datetime.now(datetime.timezone.utc)
+          for f in sorted(pathlib.Path(".").glob("**/publish_at.txt")):
+              d = f.parent
+              if not (d / "caption.ready").exists() or (d / "caption.txt").exists(): continue
+              t = datetime.datetime.fromisoformat(f.read_text().strip())
+              if t <= now and (now - t).total_seconds() < 6 * 3600 and list(d.glob("slide_*.jpg")):
+                  print(d.as_posix())
+          PY
+          )
+          [ -z "$DUE" ] && { echo "Nothing due."; exit 0; }
+          git config user.name "esl-bot"; git config user.email "esl-bot@users.noreply.github.com"
+          for f in $DUE; do
+            git mv "$f/caption.ready" "$f/caption.txt"
+            git commit -qm "Scheduled post: $f"; git pull -q --rebase; git push -q
+            export IMAGE_BASE_URL="https://raw.githubusercontent.com/${{ github.repository }}/$(git rev-parse HEAD)"
+            case "$f" in
+              f3dez/*) IG_USER_ID="$F3DEZ_IG_USER_ID" python publish.py "$f" --publish ;;
+              mammamia/*) IG_USER_ID="$MAMMAMIA_IG_USER_ID" python publish.py "$f" --publish ;;
+              f3deznight/*) IG_USER_ID="$NIGHT_IG_USER_ID" python publish.py "$f" --publish ;;
+              rome/*) IG_USER_ID="$ROME_IG_USER_ID" python publish.py "$f" --publish ;;
+              *) python publish.py "$f" --publish ;;
+            esac
+          done
