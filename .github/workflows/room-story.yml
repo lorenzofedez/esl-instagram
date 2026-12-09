@@ -1,49 +1,47 @@
-name: Publish room story
+name: Publish room stories
 
-# Pushing a NEW rooms/<id>/room.json (written only for VERIFIED rooms) renders the Story
-# from the landlord's photo and publishes it on the city's account.
+# Every 2 hours: read approved rooms from the Housing panel (Stato = Approvata, OK social = Sì),
+# render a Story from the landlord's main photo and publish it on the city's account,
+# then mark "Pubblicato su IG" in the panel. Never posts the same room twice (rooms/<id>/posted.json).
 on:
-  push:
-    branches: [main]
-    paths: ["rooms/*/room.json"]
+  schedule: [{cron: "17 */2 * * *"}]
   workflow_dispatch:
     inputs:
-      folder: {description: "rooms/<id>", required: true}
-      publish: {description: "Really publish?", type: boolean, default: false}
+      publish: {description: "Really publish? (false = render only)", type: boolean, default: true}
 
 concurrency: {group: instagram-publish, cancel-in-progress: false}
 permissions: {contents: write}
 
+env:
+  ROOMS_FEED_URL: https://script.google.com/macros/s/AKfycbwzPueqhLIzIFE65V2uE4mYiBDHlHuV3pU99r8n7jf2MpT_wYGQFrAtQpFZELYSM9cR5A/exec
+
 jobs:
-  story:
+  stories:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 0}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+      - name: Read approved rooms
+        run: python rooms/poll_feed.py
       - name: Render and publish
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
         run: |
-          set -e
+          [ -s /tmp/new_rooms.txt ] || { echo "Nothing new."; exit 0; }
+          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
           git config user.name "esl-bot"; git config user.email "esl-bot@users.noreply.github.com"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then FOLDERS="${{ inputs.folder }}"; else
-            BEFORE="${{ github.event.before }}"
-            FOLDERS=$(git diff --name-only --diff-filter=A "$BEFORE" "${{ github.sha }}" -- 'rooms/*/room.json' | xargs -r -n1 dirname | sort -u); fi
-          [ -z "$FOLDERS" ] && { echo "No new rooms."; exit 0; }
-          for f in $FOLDERS; do
-            [ -f "$f/posted.json" ] && { echo "$f already posted"; continue; }
+          PUB="--publish"; [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.publish }}" != "true" ] && PUB=""
+          for f in $(cat /tmp/new_rooms.txt); do
             URL=$(python -c "import json;print(json.load(open('$f/room.json'))['photo_url'])")
-            curl -fsSL --retry 3 "$URL" -o "$f/photo.jpg"
-            python - "$f" <<'PY'
-          import json,sys,pathlib; p=pathlib.Path(sys.argv[1])/"room.json"; r=json.loads(p.read_text()); r["photo"]="photo.jpg"; p.write_text(json.dumps(r,indent=1,ensure_ascii=False))
-          PY
+            curl -fsSL --retry 3 "$URL" -o "$f/photo.jpg" || { echo "::warning::photo download failed for $f"; rm -rf "$f"; continue; }
+            python -c "import json,sys;p='$f/room.json';r=json.load(open(p));r['photo']='photo.jpg';json.dump(r,open(p,'w'),indent=1,ensure_ascii=False)"
             python rooms/render_story.py "$f/room.json"
-            git add "$f"; git commit -qm "Render story for $f"; git pull -q --rebase; git push -q
+            git add "$f"; git commit -qm "Room story ready: $f"; git pull -q --rebase; git push -q
             SHA=$(git rev-parse HEAD)
-            PUB=""; [ "${{ github.event_name }}" != "workflow_dispatch" ] || [ "${{ inputs.publish }}" = "true" ] && PUB="--publish"
-            IMAGE_BASE_URL="https://raw.githubusercontent.com/${{ github.repository }}/$SHA" python rooms/publish_story.py "$f" $PUB
-            [ -f "$f/posted.json" ] && { git add "$f/posted.json"; git commit -qm "Room story posted: $f"; git pull -q --rebase; git push -q; } || true
+            IMAGE_BASE_URL="https://raw.githubusercontent.com/${{ github.repository }}/$SHA" python rooms/publish_story.py "$f" $PUB || continue
+            if [ -f "$f/posted.json" ]; then
+              curl -sL "$ROOMS_FEED_URL?action=ig_posted&id=$(basename $f)" || true
+              git add "$f/posted.json"; git commit -qm "Room story posted: $f"; git pull -q --rebase; git push -q
+            fi
           done
