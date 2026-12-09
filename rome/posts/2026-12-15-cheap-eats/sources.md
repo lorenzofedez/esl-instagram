@@ -1,0 +1,7 @@
+- Trapizzino ~€5, Trastevere/Ponte Milvio/Testaccio: https://destinia.com/guides/it/il-miglior-cibo-di-strada-a-roma/
+- Supplizio, Via dei Banchi Vecchi 143: https://www.turismoroma.it/it/accoglienza/supplizio
+- Forno Campo de' Fiori closed Sundays: https://www.turismoroma.it/it/accoglienza/forno-di-campo-de-fiori
+- Mordi e Vai €5–7, Testaccio market, closed Sunday: https://doeatbetterexperience.com/it/blog/guida-gastronomica-testaccio-roma/ ; box 15: https://katieparla.com/mordi-e-vai-testaccio-market/
+- Pizzarium, Via della Meloria 43: https://tastingtable.com/1576863/best-pizza-al-taglio-rome-experts
+- Pizza al taglio sold by weight: https://en.wikipedia.org/wiki/Pizza_al_taglio
+- Lunch menu ~€10: https://visitrome.com/rome/travel-guides/cheap-eats-in-rome-where-locals-spend-euro10-or-less
