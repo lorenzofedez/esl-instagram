@@ -1,0 +1,6 @@
+- Average price 2026 (Catalonia €15.70): Ara, 22 Oct 2026 – https://en.ara.cat/economy/catalonia-among-the-communities-where-the-restaurant-menu-of-the-day-is-most-expensive_1_5887326.html
+- Mabel the Granja €16.50 / half €12.50: their own IG menu post 09/12/2026 (tools/media/mabelthegranja/01.jpg)
+- El Menjador de la Beckett €16.50 Mon–Thu, Bodega Bartolí €18.95: betevé, 8 Sep 2026 – https://beteve.cat/estils-de-vida/10-menus-migdia-retorn-feina-barcelona/
+- Bartolí since 1939, Vallespir 41: Time Out – https://www.timeout.es/barcelona/es/bares-y-pubs/bar-bodega-bartoli
+- Beckett address Pere IV 228: elmenjadordelabeckett.cat
+- Dropped: Atipical (IG 2 Nov 2026: no weekday lunch any more); Elisabets, Haití, Veracruz, L'Actiu (no own Instagram found for photos).
