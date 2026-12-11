@@ -2,6 +2,7 @@ name: Publish scheduled posts
 
 # A post folder with caption.ready + publish_at.txt (e.g. 2026-12-16T18:00:00+01:00) is published
 # automatically at that time: caption.ready -> caption.txt, then the carousel goes out.
+# GitHub often skips scheduled runs on quiet repos, so a post stays "due" for 48 h after publish_at.
 # Same account routing as "Publish weekly carousel" (posts/ = @exchangestudentlife_bcn).
 on:
   schedule: [{cron: "7,22,37,52 * * * *"}]
@@ -32,7 +33,7 @@ jobs:
               d = f.parent
               if not (d / "caption.ready").exists() or (d / "caption.txt").exists(): continue
               t = datetime.datetime.fromisoformat(f.read_text().strip())
-              if t <= now and (now - t).total_seconds() < 6 * 3600 and list(d.glob("slide_*.jpg")):
+              if t <= now and (now - t).total_seconds() < 48 * 3600 and list(d.glob("slide_*.jpg")):
                   print(d.as_posix())
           PY
           )
