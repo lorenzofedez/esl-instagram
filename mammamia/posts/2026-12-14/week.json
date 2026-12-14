@@ -1,0 +1,35 @@
+{
+ "week_label": "14 — 20 dicembre",
+ "week_num": 51,
+ "hook": "16 piani tra sport, serate, cultura e social + 5 posti per la pasta di casa",
+ "events": [
+  {"course": "sport", "day": "Mar 15", "time": "18:00", "title": "Run club + HIIT", "sub": "L'ultimo del 2026 · Maka Maka · gratis", "book": "link in bio", "mine": true, "ig": "f3dezbarcelona"},
+  {"course": "sport", "day": "Mer 16", "time": "19:30", "title": "Xmas Wacky Run 5K", "sub": "PB Running · Espigó, Barceloneta · gratis", "book": "meetup"},
+  {"course": "sport", "day": "Sab 19", "time": "21:00", "title": "Barça – Real Sociedad", "sub": "LaLiga · Spotify Camp Nou", "book": "fcbarcelona", "ig": "fcbarcelona"},
+  {"course": "sport", "day": "Dom 20", "time": "10:30", "title": "Cursa Pare Noel", "sub": "La corsa di Natale · 5 km · Parc del Fòrum", "book": "deporticket", "ig": "cursapapanoel"},
+
+  {"course": "nightlife", "day": "Gio 17", "time": "23:45", "title": "La Residencia", "sub": "Shôko · gratis prima dell'1 con lista", "book": "F3DEZ list", "mine": true},
+  {"course": "nightlife", "day": "Ven 18", "time": "23:59", "title": "Mind Against", "sub": "Duo techno milanese · 4 ore · Sala Apolo", "book": "dice.fm"},
+  {"course": "nightlife", "day": "Sab 19", "time": "16:00", "title": "Boys Noize", "sub": "SOUNDIT Closing · Monumental · €18–28", "book": "ra.co"},
+  {"course": "nightlife", "day": "Dom 20", "time": "tardeo", "title": "Tardeo all'italiana", "sub": "Velissima · il predrink della domenica", "book": "F3DEZ list", "mine": true},
+  {"course": "nightlife", "day": "Dom 20", "time": "cena", "title": "Cena gratis · Opium", "sub": "Per tutti con la lista F3DEZ", "book": "F3DEZ list", "mine": true},
+
+  {"course": "creative", "day": "Fino 15", "time": "", "title": "Cinema italiano", "sub": "15ª Mostra · Cines Verdi · gratis, v.o.s.", "book": "info IIC", "ig": "iicbarcellona"},
+  {"course": "creative", "day": "Mar 15", "time": "20:00", "title": "La fabbrica dei sogni", "sub": "D. Ferretti e F. Lo Schiavo · Akadèmia", "book": "info IIC", "ig": "iicbarcellona"},
+  {"course": "creative", "day": "Mer 16", "time": "18:30", "title": "Gioielli + vino", "sub": "Workshop · Moco Museum · €59,50", "book": "luma", "ig": "brut.wine"},
+  {"course": "creative", "day": "Sab 19", "time": "17:15", "title": "Festival de Nadal", "sub": "Circo e musica · Plaça Catalunya · gratis", "book": "gratis"},
+
+  {"course": "social", "day": "Lun 14", "time": "19:00", "title": "Lingue + giochi", "sub": "La Pecera del Pool · biliardo, disco · gratis", "book": "meetup", "ig": "barcelonainternationalsocial"},
+  {"course": "social", "day": "Mer 16", "time": "18:30", "title": "Silent Reading Party", "sub": "The Miners Coffee, Poblenou · €7", "book": "luma", "ig": "theminerscoffee"},
+  {"course": "social", "day": "Ven 18", "time": "20:00", "title": "Language exchange", "sub": "Time Out Market · consumazione min. €6,50", "book": "meetup", "ig": "barcelonalanguageexchange"}
+ ],
+ "food_title": "Mangia come a casa",
+ "food_sub": "Pasta fatta in casa, come a Natale",
+ "food": [
+  {"day": "veneto", "title": "Bacaro", "sub": "Raval · dietro la Boqueria · tagliatelle al ragù", "ig": "bacarobcn"},
+  {"day": "bigoli", "title": "Bronzo", "sub": "Eixample e Born · osteria veneziana", "ig": "bronzobcn"},
+  {"day": "ragù", "title": "Lombo", "sub": "Sant Gervasi · pappardelle al ragù di ossobuco", "ig": "bar_lombo"},
+  {"day": "sardo", "title": "Pappa e Citti", "sub": "Gràcia · cucina sarda, fregola e ragù", "ig": "pappa_e_citti"},
+  {"day": "trattoria", "title": "Bosco de Lobos", "sub": "Diagonal · pasta in un patio pieno di alberi", "ig": "boscodelobos_grupotragaluz"}
+ ]
+}
