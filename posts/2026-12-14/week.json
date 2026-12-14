@@ -1,0 +1,227 @@
+{
+ "week_label": "14 — 20 December",
+ "handle": "@exchangestudentlife_bcn",
+ "cover_photo": "photos/curious.jpg",
+ "end_photo": "f3dez/photos/cover2.jpg",
+ "sections": [
+  {
+   "club": "social",
+   "kicker": "meet new people",
+   "color": "#FFD84D",
+   "photo": "photos/social.jpg",
+   "items": [
+    {
+     "day": "MON 14",
+     "time": "19:00",
+     "title": "Language exchange + games",
+     "where": "La Pecera, Calàbria 171",
+     "price": "free entry",
+     "what": "languages → games → disco",
+     "book": "meetup",
+     "ig": "barcelonainternationalsocial"
+    },
+    {
+     "day": "WED 16",
+     "time": "21:00",
+     "title": "Bachata class + social dance",
+     "where": "La Previa, Aribau",
+     "price": "€4",
+     "mine": true,
+     "what": "beginner class → free social dance",
+     "book": "LINK IN BIO",
+     "ig": "f3dezbarcelona"
+    },
+    {
+     "day": "FRI 18",
+     "time": "18:30",
+     "title": "Speak Spanish: café & games",
+     "where": "Vivari, Sicília 135",
+     "what": "Spanish chat → games → all levels",
+     "book": "meetup"
+    },
+    {
+     "day": "FRI 18",
+     "time": "20:00",
+     "title": "Friday Language Exchange",
+     "where": "Time Out Market, Maremagnum",
+     "what": "name sticker → talk → new friends",
+     "book": "meetup",
+     "ig": "barcelonalanguageexchange"
+    },
+    {
+     "day": "SUN 20",
+     "time": "18:00",
+     "title": "Mario Kart + board games night",
+     "where": "Nomad House, Notariat 1",
+     "what": "tournament → games → drinks",
+     "book": "luma"
+    }
+   ]
+  },
+  {
+   "club": "sport",
+   "kicker": "move with others",
+   "color": "#B8F25A",
+   "photo": "f3dez/photos/cover4.jpg",
+   "items": [
+    {
+     "day": "MON 14",
+     "time": "19:00",
+     "title": "Beach 5K run & social",
+     "where": "La Carioca, Barceloneta",
+     "price": "free",
+     "what": "warm-up → 5K beach run → drinks",
+     "book": "meetup"
+    },
+    {
+     "day": "TUE 15",
+     "time": "18:00",
+     "title": "Last F3DEZ Run Club of 2026",
+     "where": "Makamaka, Barceloneta",
+     "price": "€2",
+     "mine": true,
+     "what": "food & drinks → last run of year",
+     "book": "LINK IN BIO",
+     "ig": "f3dezbarcelona"
+    },
+    {
+     "day": "WED 16",
+     "time": "19:30",
+     "title": "Christmas Wacky Run 5K",
+     "where": "W Hotel breakwater",
+     "price": "free",
+     "what": "fancy dress → 5K → gift swap",
+     "book": "meetup"
+    },
+    {
+     "day": "SAT 19",
+     "time": "09:45",
+     "title": "Free hike to Badalona beach",
+     "where": "Singuerlín metro (L9)",
+     "price": "free",
+     "what": "11 km hike → optional lunch",
+     "book": "meetup"
+    },
+    {
+     "day": "SUN 20",
+     "time": "09:30",
+     "title": "Hike + Caldes thermal town",
+     "where": "Bus station, Pl. Tetuan",
+     "price": "€12",
+     "what": "9.5 km hike → lunch → thermal baths",
+     "book": "meetup",
+     "ig": "barcelonasocialhikers"
+    }
+   ]
+  },
+  {
+   "club": "creative",
+   "kicker": "make something",
+   "color": "#FF9AAE",
+   "photo": "photos/creative.jpg",
+   "items": [
+    {
+     "day": "DAILY",
+     "time": "10:00",
+     "title": "Fira de Santa Llúcia",
+     "where": "Cathedral square, Gòtic",
+     "what": "christmas market → crafts → gifts",
+     "book": "walk in"
+    },
+    {
+     "day": "FRI 18",
+     "time": "18:10",
+     "title": "Dune: Part Three + film chat",
+     "where": "Mooby Aribau cinema",
+     "what": "screening → drinks & tapas",
+     "book": "meetup"
+    },
+    {
+     "day": "SAT 19",
+     "time": "15:00",
+     "title": "Comedy writing workshop",
+     "where": "The Clubhouse, Via Laietana 6",
+     "price": "donation",
+     "what": "write jokes → share → laugh",
+     "book": "meetup",
+     "ig": "thecomedyschoolhouse"
+    },
+    {
+     "day": "SAT 19",
+     "time": "17:15",
+     "title": "Christmas festival · Pl. Catalunya",
+     "where": "Plaça de Catalunya",
+     "price": "free",
+     "what": "circus → sound show → finale",
+     "book": "walk in"
+    },
+    {
+     "day": "SUN 20",
+     "time": "15:00",
+     "title": "Free museum Sunday afternoon",
+     "where": "CCCB · Disseny · Marítim",
+     "price": "free",
+     "what": "every Sunday from 15:00 → free",
+     "book": "walk in"
+    }
+   ]
+  },
+  {
+   "club": "nightclubs",
+   "kicker": "dance till late",
+   "color": "#B9A2FF",
+   "photo": "photos/underground.jpg",
+   "items": [
+    {
+     "day": "DAILY",
+     "time": "23:00",
+     "title": "F3DEZ guestlist",
+     "where": "top Barcelona clubs",
+     "price": "free",
+     "mine": true,
+     "what": "best clubs → free before 1:00",
+     "book": "LINK IN BIO",
+     "ig": "barcelonanightlife_f3dez"
+    },
+    {
+     "day": "WED 16",
+     "time": "22:15",
+     "title": "Beer pong · Wed & Thu",
+     "where": "La Taberna del Espit, Aribau 81",
+     "price": "€5",
+     "mine": true,
+     "what": "teams of 2 → tournament → party",
+     "book": "LINK IN BIO",
+     "ig": "barcelonanightlife_f3dez"
+    },
+    {
+     "day": "WED 16",
+     "time": "00:30",
+     "title": "El Dirty 17th birthday",
+     "where": "Razzmatazz",
+     "price": "from €13",
+     "what": "birthday party → 3 rooms → late",
+     "book": "razzmatazz",
+     "ig": "eldirtyderazzmatazz"
+    },
+    {
+     "day": "FRI 18",
+     "time": "23:59",
+     "title": "Mind Against · 4-hour set",
+     "where": "Sala Apolo",
+     "what": "melodic techno → till 6:00",
+     "book": "dice"
+    },
+    {
+     "day": "SAT 19",
+     "time": "16:00",
+     "title": "Boys Noize · SOUNDIT closing",
+     "where": "Plaza Monumental",
+     "price": "from €18",
+     "what": "daytime rave → 3 DJs → 22:00",
+     "book": "RA"
+    }
+   ]
+  }
+ ]
+}
