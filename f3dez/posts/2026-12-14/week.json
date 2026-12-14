@@ -1,0 +1,23 @@
+{
+ "week_label": "14 — 20 December",
+ "week_num": 51,
+ "range": "14 — 20 DEC 2026",
+ "cover_photo": "photos/cover4.jpg",
+ "sports": ["RUN", "HIIT", "HYROX", "VOLLEY", "SURF", "YOGA", "HIKE"],
+ "f3dez": [
+  {"day": "TUE 15", "title": "LAST RUN CLUB + HIIT", "sub": "Makamaka · Barceloneta", "time": "18:00", "free": true, "ig": "f3dezbarcelona"},
+  {"day": "FRI 18", "title": "GIRLY WORKOUT", "sub": "Meet at Makamaka · La Cala · €5", "time": "15:30", "ig": "f3dezbarcelona"},
+  {"day": "SAT 19", "title": "BEACH VOLLEYBALL", "sub": "In front of Opium · Barceloneta · €5", "time": "11:30", "ig": "f3dezbarcelona"},
+  {"day": "SAT 19", "title": "HYROX CLASS", "sub": "PrepNation · Luis Antúnez 1 · €10", "time": "15:00", "ig": "f3dezbarcelona"},
+  {"day": "SAT–SUN", "title": "SURF WEEKEND", "sub": "All info in our community · link in bio", "time": "INFO", "ig": "f3dezbarcelona"},
+  {"day": "DAILY", "title": "SUNRISE PADDLE SURF", "sub": "Almirall Aixada 32 · Barceloneta · €15", "time": "06:00", "ig": "f3dezbarcelona"}
+ ],
+ "others": [
+  {"day": "MON 14", "title": "STRONG VINYASA", "sub": "Roots Yoga · Spirit Sadhana, Eixample · €5", "time": "18:00", "book": "meetup", "ig": ""},
+  {"day": "MON 14", "title": "XMAS HOT CHOCOLATE RUN", "sub": "DJAM x BAYA · Rambla del Poblenou", "time": "19:00", "free": true, "book": "luma", "ig": "we.are.djam"},
+  {"day": "MON 14", "title": "MONDAY FOR CHAMPIONS", "sub": "Running Club Barcelona · Barceloneta", "time": "19:00", "free": true, "book": "luma", "ig": "runningclub_bcn"},
+  {"day": "SAT 19", "title": "RUN & COFFEE 5K", "sub": "Ginga Run Club · Arc de Triomf", "time": "09:30", "free": true, "book": "luma", "ig": "ginga_runclub"},
+  {"day": "SUN 20", "title": "SOCIAL HIKE CALDES", "sub": "Barcelona Social Hikers · all levels · €12", "time": "09:30", "book": "meetup", "ig": "barcelonasocialhikers"},
+  {"day": "SUN 20", "title": "SANTA CLAUS RUN 5K", "sub": "Cursa Pare Noel · Parc del Fòrum", "time": "10:30", "book": "deporticket", "ig": "cursapapanoel"}
+ ]
+}
