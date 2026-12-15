@@ -1,0 +1,14 @@
+{
+ "id": "R-1",
+ "city": "Tarragona",
+ "area": "Centro",
+ "type": "room",
+ "rent": 380,
+ "bills": "included",
+ "bills_amount": "",
+ "available_from": "2026-12-15",
+ "min_stay": "5 months",
+ "handle": "erasmus_tarragona",
+ "photo_url": "https://storage.tally.so/private/a2fed561-d056-4c78-a752-8259f3fb1281.jpeg?id=jR9jPQ&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImpSOWpQUSIsImZvcm1JZCI6IlZwSmsybCIsImlhdCI6MTc5NzI0ODExMX0.nXEbpU39GD__ab1ho6NguuNrH4JmEzquZKXJO0YDksE&signature=46fec677350e8934dfe8069c862feacbab72b7a09cf5069351168e84f1d30bfb",
+ "photo": "photo.jpg"
+}
