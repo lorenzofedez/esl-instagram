@@ -1,0 +1,14 @@
+{
+ "id": "R-3",
+ "city": "Barcelona",
+ "area": "La Marina de Port",
+ "type": "room",
+ "rent": 670,
+ "bills": "included",
+ "bills_amount": "",
+ "available_from": "2027-01-16",
+ "min_stay": "3 months",
+ "handle": "barcelonarentroom",
+ "photo_url": "https://storage.tally.so/private/92082847-6BDD-4C48-A67D-BA44DABCCF19.png?id=LrkaBO&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Ikxya2FCTyIsImZvcm1JZCI6IlZwSmsybCIsImlhdCI6MTc5NzQyMDUyN30.LbKCA25u0Habf8U4llVwi7Wc1R7C1CTYkK-Brs6fo34&signature=f13ef86be928bdfeb6528e472cefa3c71c7cfc6f895265cf837c1643d073402d",
+ "photo": "photo.jpg"
+}
