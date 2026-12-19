@@ -19,6 +19,7 @@ bills_amount, available_from (YYYY-MM-DD), min_stay, handle, photo_url (first la
 2. Team does a short WhatsApp video call with the landlord and checks the room.
 3. If OK: set **Stato = Approvata**. Make sure **Foto principale** (or Foto) has a photo link.
 4. Within 2 hours the Story goes out on the city account with the "✅ Verified" badge, and **Pubblicato su IG** is filled in by itself.
+   Girona (@erasmus_girona) and Barcelona (@barcelonarentroom) also get a feed post (4:5 image + caption).
 - Only rooms with OK social = "Sì" are posted. Address, name, phone and email are never posted.
 - Nothing posted? Check: Stato is exactly "Approvata", OK social is "Sì", there is a photo link, the city is Barcelona/Girona/Tarragona/Rome.
 - Logs: GitHub → Actions → "Publish room stories".
