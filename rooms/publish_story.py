@@ -9,9 +9,10 @@ ACCOUNTS = {"barcelona": "17841455394281651",   # @barcelonarentroom
             "girona": "17841451065138248",      # @erasmus_girona
             "tarragona": "17841447855297769",   # @erasmus_tarragona
             "rome": "17841427166512284"}        # @erasmusexchangerome
-FEED_CITIES = {"girona", "barcelona"}   # these cities also get a feed post, not only a Story
+FEED_CITIES = {"girona", "barcelona", "tarragona"}   # these cities also get a feed post, not only a Story
 TYPES = {"room": "Private room", "apartment": "Entire apartment", "residence": "Student residence"}
 TAGS = {"girona": "#girona #erasmusgirona #udg #gironastudents #roomgirona #habitaciongirona #erasmus",
+        "tarragona": "#tarragona #erasmustarragona #urv #tarragonastudents #roomtarragona #habitaciontarragona #erasmus",
         "barcelona": "#barcelona #roombarcelona #habitacionbarcelona #erasmusbarcelona #studentroom #pisocompartido #erasmus"}
 def call(m, path, **p):
     p["access_token"] = T; d = urllib.parse.urlencode(p).encode()
