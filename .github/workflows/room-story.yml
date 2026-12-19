@@ -1,7 +1,8 @@
 name: Publish room stories
 
 # Every 2 hours: read approved rooms from the Housing panel (Stato = Approvata, OK social = Sì),
-# render a Story from the landlord's main photo and publish it on the city's account,
+# render a Story from the landlord's main photo and publish it on the city's account
+# (Girona and Barcelona: also a feed post with caption),
 # then mark "Pubblicato su IG" in the panel. Never posts the same room twice (rooms/<id>/posted.json).
 on:
   schedule: [{cron: "17 */2 * * *"}]
@@ -36,7 +37,10 @@ jobs:
             URL=$(python -c "import json;print(json.load(open('$f/room.json'))['photo_url'])")
             curl -fsSL --retry 3 "$URL" -o "$f/photo.jpg" || { echo "::warning::photo download failed for $f"; rm -rf "$f"; continue; }
             python -c "import json,sys;p='$f/room.json';r=json.load(open(p));r['photo']='photo.jpg';json.dump(r,open(p,'w'),indent=1,ensure_ascii=False)"
-            python rooms/render_story.py "$f/room.json"
+            # Girona and Barcelona also get a feed post (see FEED_CITIES in rooms/publish_story.py)
+            CITY=$(python -c "import json;print(json.load(open('$f/room.json'))['city'].strip().lower())")
+            POST=""; case "$CITY" in girona|barcelona) POST="--post";; esac
+            python rooms/render_story.py "$f/room.json" $POST
             git add "$f"; git commit -qm "Room story ready: $f"; git pull -q --rebase; git push -q
             SHA=$(git rev-parse HEAD)
             IMAGE_BASE_URL="https://raw.githubusercontent.com/${{ github.repository }}/$SHA" python rooms/publish_story.py "$f" $PUB || continue
