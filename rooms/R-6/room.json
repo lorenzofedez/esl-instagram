@@ -1,0 +1,14 @@
+{
+ "id": "R-6",
+ "city": "Barcelona",
+ "area": "Parallel",
+ "type": "residence",
+ "rent": 1445,
+ "bills": "included",
+ "bills_amount": "",
+ "available_from": "2027-01-01",
+ "min_stay": "5 months",
+ "handle": "barcelonarentroom",
+ "photo_url": "https://storage.tally.so/private/IMG_0278.jpeg?id=yQA4eX&accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InlRQTRlWCIsImZvcm1JZCI6IlZwSmsybCIsImlhdCI6MTc5Nzc4Nzc3NH0.5TM2dwTJdVVhrC-dSpGnUeitKP2pPJdz8yctcG5SnuA&signature=8366e23c41ac7265e2d9d8115082a6da2b9e4ba73836873c16928641348b3219",
+ "photo": "photo.jpg"
+}
