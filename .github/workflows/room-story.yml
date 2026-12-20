@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       publish: {description: "Really publish? (false = render only)", type: boolean, default: true}
+      rooms: {description: "Backfill: room folders already in the repo, e.g. 'rooms/R-3 rooms/R-4'. Publishes only what posted.json lacks (e.g. the feed post).", type: string, default: ""}
 
 concurrency: {group: instagram-publish, cancel-in-progress: false}
 permissions: {contents: write}
@@ -24,7 +25,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Read approved rooms
-        run: python rooms/poll_feed.py
+        run: |
+          if [ -n "${{ inputs.rooms }}" ]; then echo "${{ inputs.rooms }}" | tr ' ' '\n' > /tmp/new_rooms.txt; echo "backfill: ${{ inputs.rooms }}"
+          else python rooms/poll_feed.py; fi
       - name: Render and publish
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -34,6 +37,12 @@ jobs:
           git config user.name "esl-bot"; git config user.email "esl-bot@users.noreply.github.com"
           PUB="--publish"; [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.publish }}" != "true" ] && PUB=""
           for f in $(cat /tmp/new_rooms.txt); do
+            if [ -f "$f/posted.json" ] && [ -f "$f/post.jpg" ]; then
+              # Backfill of a room already in the repo: images exist, publish only what is missing.
+              IMAGE_BASE_URL="https://raw.githubusercontent.com/${{ github.repository }}/$(git rev-parse HEAD)" python rooms/publish_story.py "$f" $PUB || continue
+              git add "$f/posted.json"; git commit -qm "Room feed post: $f" || true; git pull -q --rebase; git push -q
+              continue
+            fi
             URL=$(python -c "import json;print(json.load(open('$f/room.json'))['photo_url'])")
             curl -fsSL --retry 3 "$URL" -o "$f/photo.jpg" || { echo "::warning::photo download failed for $f"; rm -rf "$f"; continue; }
             python -c "import json,sys;p='$f/room.json';r=json.load(open(p));r['photo']='photo.jpg';json.dump(r,open(p,'w'),indent=1,ensure_ascii=False)"
