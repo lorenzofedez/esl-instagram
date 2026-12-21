@@ -1,0 +1,60 @@
+{
+ "week_label": "21 — 27 December",
+ "handle": "@exchangestudentlife_bcn",
+ "cover_photo": "f3dez/photos/cover2.jpg",
+ "end_photo": "f3dez/photos/cover5.jpg",
+ "sections": [
+  {
+   "club": "social",
+   "kicker": "meet new people",
+   "color": "#FFD84D",
+   "photo": "photos/social.jpg",
+   "items": [
+    {"day": "MON 21", "time": "19:00", "title": "Language exchange + games", "where": "La Pecera, Calàbria 171", "price": "free entry", "what": "languages → pool & darts → disco", "book": "meetup", "ig": "barcelonainternationalsocial"},
+    {"day": "TUE 22", "time": "20:00", "title": "Language exchange + salsa", "where": "Sabor Cubano, Gràcia", "price": "free entry", "what": "languages → free salsa class", "book": "meetup", "ig": "barcelonainternationalsocial"},
+    {"day": "THU 24", "time": "19:00", "title": "Christmas Eve social", "where": "Rei de Copes, Pl. Reial", "price": "free entry", "what": "come alone → drinks → new friends", "book": "meetup", "ig": "barcelonainternationalsocial"},
+    {"day": "FRI 25", "time": "20:00", "title": "Christmas dinner + DJ", "where": "Ajoblanco, Tuset 20", "price": "€55", "what": "shared dinner → wine → DJ", "book": "luma", "ig": "thedinnersocietybarcelona"},
+    {"day": "SUN 27", "time": "19:00", "title": "Happy hour + stand-up comedy", "where": "Ogham, Gran Via 604", "price": "free entry", "what": "happy hour → comedy → live music", "book": "meetup", "ig": "barcelonainternationalsocial"}
+   ]
+  },
+  {
+   "club": "sport",
+   "kicker": "move with others",
+   "color": "#B8F25A",
+   "photo": "f3dez/photos/cover6.jpg",
+   "items": [
+    {"day": "DAILY", "time": "11:00", "title": "Ice rink at Port Vell", "where": "Moll de la Fusta", "price": "€8.50", "what": "12-min skate → christmas market", "book": "walk in"},
+    {"day": "TUE 22", "time": "07:45", "title": "Sunrise sea swim", "where": "Nova Icària beach", "what": "sunrise → open-water swim", "book": "meetup"},
+    {"day": "FRI 25", "time": "morning", "title": "Copa Nadal: Christmas swim", "where": "Port, Portal de la Pau", "what": "watch the 200 m sea race", "book": "walk in"},
+    {"day": "SAT 26", "time": "07:30", "title": "Hike up Puig de Bassegoda", "where": "Alta Garrotxa", "what": "day hike → summit", "book": "meetup"},
+    {"day": "SUN 27", "time": "09:00", "title": "Waterfall hike + living nativity", "where": "Rupit & Joanetes", "price": "€35", "what": "11.5 km hike → village → nativity", "book": "meetup", "ig": "mamut_hiking"}
+   ]
+  },
+  {
+   "club": "creative",
+   "kicker": "make something",
+   "color": "#FF9AAE",
+   "photo": "photos/creative.jpg",
+   "items": [
+    {"day": "MON 21", "time": "10:00", "title": "Fira de Santa Llúcia", "where": "Cathedral square, Gòtic", "what": "last days until Wed 23 → gifts", "book": "walk in"},
+    {"day": "MON 21", "time": "17:15", "title": "Christmas festival · Pl. Catalunya", "where": "Plaça de Catalunya", "price": "free", "what": "circus → jazz → finale show", "book": "walk in"},
+    {"day": "DAILY", "time": "18:30", "title": "Christmas postcards light show", "where": "Plaça Sant Jaume", "price": "free", "what": "projection on façades → music", "book": "walk in"},
+    {"day": "SUN 27", "time": "15:00", "title": "Free museum Sunday afternoon", "where": "CCCB · Disseny · Marítim", "price": "free", "what": "every Sunday from 15:00 → free", "book": "walk in"},
+    {"day": "SUN 27", "time": "19:00", "title": "Clara Peya live on piano", "where": "Plaça de Catalunya", "price": "free", "what": "piano concert → open air", "book": "walk in"}
+   ]
+  },
+  {
+   "club": "nightclubs",
+   "kicker": "dance till late",
+   "color": "#B9A2FF",
+   "photo": "photos/night.jpg",
+   "items": [
+    {"day": "DAILY", "time": "23:00", "title": "F3DEZ guestlist", "where": "top Barcelona clubs", "price": "free", "mine": true, "what": "best clubs → free before 1:00", "book": "LINK IN BIO", "ig": "barcelonanightlife_f3dez"},
+    {"day": "WED 23", "time": "23:45", "title": "End of Exams party · Sutton", "where": "Sutton club", "price": "free before 1:30", "mine": true, "what": "guestlist → exams are over", "book": "LINK IN BIO", "ig": "barcelonanightlife_f3dez"},
+    {"day": "WED 23", "time": "23:59", "title": "Uni Xmas party · Downtown", "where": "Downtown Barcelona", "price": "free before 1:00", "mine": true, "what": "guestlist → student party", "book": "LINK IN BIO", "ig": "barcelonanightlife_f3dez"},
+    {"day": "WED 23", "time": "00:30", "title": "El Dirty · Fake New Year's Eve", "where": "Razzmatazz", "price": "from €15", "what": "NYE a week early → 3 rooms", "book": "razzmatazz", "ig": "eldirtyderazzmatazz"},
+    {"day": "SAT 26", "time": "23:59", "title": "Marco Faraone all night long", "where": "Nitsa, Sala Apolo", "what": "house set → till 6:00", "book": "RA"}
+   ]
+  }
+ ]
+}
