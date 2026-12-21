@@ -1,0 +1,324 @@
+{
+ "range": "22 — 27 December",
+ "range_short": "22 — 27 DEC",
+ "cover_kicker": "christmas week guestlist",
+ "cover_photos": [
+  "_DSC5588.jpg",
+  "_DSC5566.jpg",
+  "_DSC5595.jpg"
+ ],
+ "days": [
+  {
+   "day": "Tuesday",
+   "date": "22 DECEMBER",
+   "photo": "_DSC5551.jpg",
+   "venues": [
+    {
+     "name": "Opium",
+     "party": "Ladies Night",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Shôko",
+     "party": "Kiss Kiss Bang Bang",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Twenties",
+     "party": "Liv",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Sutton",
+     "party": "La Casita en Sutton",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": false,
+     "age": "18+"
+    },
+    {
+     "name": "W Hotel · Noxe",
+     "party": "Moods",
+     "entry": "FREE",
+     "until": "till 1:30 · sign up link in bio",
+     "top": false,
+     "vip": false,
+     "age": "21+"
+    }
+   ]
+  },
+  {
+   "day": "Wednesday",
+   "date": "23 DECEMBER",
+   "photo": "_DSC5603.jpg",
+   "venues": [
+    {
+     "name": "Sutton",
+     "party": "Polaris · End of Exams",
+     "entry": "FREE",
+     "until": "till 1:30",
+     "top": true,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Downtown",
+     "party": "La Gran Farra Universitaria de Nadal",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Shôko",
+     "party": "Pop That Party",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Opium",
+     "party": "Full Party",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "W Hotel · Noxe",
+     "party": "Housy",
+     "entry": "FREE",
+     "until": "till 1:30 · sign up link in bio",
+     "top": false,
+     "vip": false,
+     "age": "21+"
+    }
+   ]
+  },
+  {
+   "day": "Thursday",
+   "date": "24 DECEMBER · CHRISTMAS EVE",
+   "photo": "_DSC5578.jpg",
+   "venues": [
+    {
+     "name": "Shôko",
+     "party": "La Residencia",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Sutton",
+     "party": "Santas Barcelona",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Downtown",
+     "party": "Christmas Night",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Twenties",
+     "party": "Nochebuena en Lonuestro",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Opium",
+     "party": "Xmas Eve",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": false,
+     "age": "18+"
+    }
+   ]
+  },
+  {
+   "day": "Friday",
+   "date": "25 DECEMBER · CHRISTMAS DAY",
+   "photo": "_DSC5560.jpg",
+   "venues": [
+    {
+     "name": "Downtown",
+     "party": "Merry Christmas",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Sutton",
+     "party": "Freed · Xmas Edition",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "23+"
+    },
+    {
+     "name": "Twenties",
+     "party": "Playful · XX'Mas",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "KU",
+     "party": "Sight w/ La Guasa · from 19:00",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Shôko",
+     "party": "Merry Christmas · The Room",
+     "entry": "FROM €15",
+     "until": "ticket + drink · link in bio",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    }
+   ]
+  },
+  {
+   "day": "Saturday",
+   "date": "26 DECEMBER",
+   "photo": "_DSC5623.jpg",
+   "venues": [
+    {
+     "name": "Downtown",
+     "party": "The Vibe Saturday",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": true,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Sutton",
+     "party": "Korolova",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "23+"
+    },
+    {
+     "name": "Twenties",
+     "party": "Twenties Saturdays",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "KU",
+     "party": "Ku Saturdays",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Shôko",
+     "party": "Pure Shôko",
+     "entry": "FROM €15",
+     "until": "ticket + drink · link in bio",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    }
+   ]
+  },
+  {
+   "day": "Sunday",
+   "date": "27 DECEMBER",
+   "photo": "_DSC0175.jpg",
+   "venues": [
+    {
+     "name": "Opium dinner",
+     "party": "Be in line at the door 21:30–21:45",
+     "entry": "DINNER",
+     "until": "free with the list",
+     "top": true,
+     "vip": false,
+     "age": "18+"
+    },
+    {
+     "name": "Opium",
+     "party": "Off Duty",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "Shôko",
+     "party": "Level Up",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+"
+    },
+    {
+     "name": "KU",
+     "party": "Sight · Mason Collective & more",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": false,
+     "age": "18+"
+    },
+    {
+     "name": "W Hotel · Noxe",
+     "party": "Carry On",
+     "entry": "FREE",
+     "until": "till 1:30 · sign up link in bio",
+     "top": false,
+     "vip": false,
+     "age": "21+"
+    }
+   ]
+  }
+ ]
+}

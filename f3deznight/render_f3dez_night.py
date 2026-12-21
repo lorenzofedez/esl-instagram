@@ -177,7 +177,7 @@ def main(src, out):
         slides.append(page(f"""<div class="fl"><div class="y">You are on the</div>
         <img class="logo" src="{LOGO}" style="width:780px;margin-top:20px">
         <div class="b">Just show this screenshot at the door and say “I'm on F3DEZ guestlist”</div>
-        <div class="m">Valid for you and your friends · no need to sign up</div>
+        <div class="m">Valid for you and your friends</div>
         <div class="c">Every night, new free entries →<br><span>Join our channel F3DEZ GUESTLIST</span><br>link in bio</div></div>""", "iri"))
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
