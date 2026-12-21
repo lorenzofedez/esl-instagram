@@ -1,0 +1,36 @@
+{
+ "week_label": "21 — 27 dicembre",
+ "week_num": 52,
+ "hook": "17 piani per la settimana di Natale + 5 pizzerie napoletane",
+ "events": [
+  {"course": "sport", "day": "Ogni dì", "time": "11–23", "title": "Pista di ghiaccio", "sub": "Nadal al Port · Moll de la Fusta · €8,50", "book": "barcelona.cat"},
+  {"course": "sport", "day": "Mar 22", "time": "07:45", "title": "Nuoto all'alba", "sub": "Sea-swimming in BCN · Bogatell · in mare", "book": "meetup"},
+  {"course": "sport", "day": "Ven 25", "time": "", "title": "Copa Nadal", "sub": "117ª ed. · 200 m a nuoto · Port", "book": "barcelona.cat"},
+  {"course": "sport", "day": "Dom 27", "time": "09:00", "title": "Sant Silvestre 5K", "sub": "Badalona · Rambla del Gorg · €15", "book": "xipgroc"},
+  {"course": "sport", "day": "Dom 27", "time": "16:45", "title": "Queens of the Pitch", "sub": "Calcio di strada per ragazze · €6,50", "book": "eventbrite"},
+
+  {"course": "nightlife", "day": "Mer 23", "time": "23:45", "title": "Polaris Wednesdays", "sub": "Sutton · fine esami · gratis prima dell'1:30", "book": "F3DEZ list", "mine": true},
+  {"course": "nightlife", "day": "Mer 23", "time": "00:30", "title": "El Dirty Fake NYE", "sub": "Capodanno finto · Razzmatazz · €15–22", "book": "razzmatazz", "ig": "eldirtyderazzmatazz"},
+  {"course": "nightlife", "day": "Sab 26", "time": "23:59", "title": "Marco Faraone", "sub": "House all night long · Jackies · Nitsa", "book": "ra.co"},
+  {"course": "nightlife", "day": "Dom 27", "time": "tardeo", "title": "Tardeo all'italiana", "sub": "Velissima · il predrink della domenica", "book": "F3DEZ list", "mine": true},
+  {"course": "nightlife", "day": "Dom 27", "time": "cena", "title": "Cena gratis · Opium", "sub": "Per tutti con la lista F3DEZ", "book": "F3DEZ list", "mine": true},
+
+  {"course": "creative", "day": "Ogni dì", "time": "18:30", "title": "Postals de Nadal", "sub": "Proiezione in Plaça Sant Jaume · gratis", "book": "gratis"},
+  {"course": "creative", "day": "Lun 21", "time": "17:15", "title": "Festival de Nadal", "sub": "Circo e jazz · Plaça Catalunya · gratis", "book": "gratis"},
+  {"course": "creative", "day": "Fino 23", "time": "10–21", "title": "Fira de Santa Llúcia", "sub": "Ultimi giorni del mercatino di Natale", "book": "gratis"},
+  {"course": "creative", "day": "Dom 27", "time": "19:00", "title": "Clara Peya", "sub": "Piano · Plaça Catalunya · gratis", "book": "gratis"},
+
+  {"course": "social", "day": "Mar 22", "time": "20:00", "title": "Lingue + salsa", "sub": "El Sabor Cubano de Gràcia · lezione gratis", "book": "online", "ig": "barcelonainternationalsocial"},
+  {"course": "social", "day": "Gio 24", "time": "19:00", "title": "Vigilia di Natale", "sub": "Rei de Copes, Plaça Reial · gratis", "book": "online", "ig": "barcelonainternationalsocial"},
+  {"course": "social", "day": "Ven 25", "time": "20:00", "title": "The Christmas Table", "sub": "Cena di Natale · Ajoblanco · €55, 2 vini, DJ", "book": "luma", "ig": "thedinnersocietybarcelona"}
+ ],
+ "food_title": "Mangia come a casa",
+ "food_sub": "Pizza napoletana, come a Napoli",
+ "food": [
+  {"day": "pizza", "title": "Da Michele", "sub": "Eixample · la margherita dell'Antica Pizzeria", "ig": "damichelebcn"},
+  {"day": "pizza", "title": "NAP", "sub": "Born, Barceloneta, Paral·lel · napoletana", "ig": "nap_official"},
+  {"day": "pizza", "title": "Grosso Napoletano", "sub": "Casanova 209 · forno a legna, San Marzano", "ig": "grosso_napoletano"},
+  {"day": "pizza", "title": "Pummarola", "sub": "Sant Antoni · napoletana, panuozzo e spritz", "ig": "pummarolabarcelona"},
+  {"day": "pizza", "title": "Makekosa", "sub": "Sant Antoni · pizza gourmet e spritz", "ig": "makekosa"}
+ ]
+}
