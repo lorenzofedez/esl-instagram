@@ -1,0 +1,19 @@
+{
+ "week_label": "21 — 27 December",
+ "week_num": 52,
+ "range": "21 — 27 DEC 2026",
+ "cover_photo": "photos/cover5.jpg",
+ "sports": ["RUN", "SURF", "SWIM", "YOGA", "FOOTBALL"],
+ "f3dez": [
+  {"day": "SAT–SUN", "title": "SURF WEEKEND", "sub": "All info in our community · link in bio", "time": "INFO", "ig": "f3dezbarcelona"},
+  {"day": "DAILY", "title": "SUNRISE PADDLE SURF", "sub": "Almirall Aixada 32 · Barceloneta · €15", "time": "06:00", "ig": "f3dezbarcelona"}
+ ],
+ "others": [
+  {"day": "MON 21", "title": "AFTER-WORK SOCIAL RUN", "sub": "Club Rodeo · Eixample · waitlist", "time": "19:00", "free": true, "book": "luma", "ig": "club__rodeo"},
+  {"day": "TUE 22", "title": "SUNRISE SEA SWIM", "sub": "Sea-swimming in BCN · Bogatell · 1 km+", "time": "07:45", "book": "meetup", "ig": ""},
+  {"day": "SAT 26", "title": "EASY 5K + COFFEE", "sub": "TCK Run Club · SIP Coffee, Sant Gervasi", "time": "09:00", "book": "stridee", "ig": ""},
+  {"day": "SAT 26", "title": "ROOFTOP VINYASA YOGA", "sub": "Hotel ME Barcelona · Eixample · €30", "time": "10:30", "book": "fever", "ig": ""},
+  {"day": "SUN 27", "title": "SANT SILVESTRE 5K", "sub": "RACC Badalona · Rambla del Gorg · €15", "time": "09:00", "book": "xipgroc", "ig": ""},
+  {"day": "SUN 27", "title": "WOMEN'S STREET FOOTBALL", "sub": "Girlz FC · Barceloneta · €6.50", "time": "16:45", "book": "eventbrite", "ig": "girlzfc_"}
+ ]
+}
