@@ -26,7 +26,7 @@ Fully automatic (founder decision, 5 Dec 2026): every Monday research the sport 
 ## week.json (see templates/week_example.json)
 `week_label` "7 — 13 December", `week_num` ISO week, `range` "7 — 13 DEC 2026", `cover_photo` rotate photos/cover1..6.jpg (use cover number = ISO week % 6 + 1), `sports` (≤7 words), `f3dez` [{day "TUE 8", title UPPERCASE ≤ 22 chars, sub "Venue · area · €X" ≤ 42 chars, time "18:00", free true/false, ig "f3dezbarcelona"}], `others` [{… plus book "meetup|luma|fever|eventbrite", ig organiser handle only if shown on their own page/profile (Luma host profiles count), else ""}].
 
-## Caption (caption.txt), English, short — see "Must not look AI-made" below for tone and emojis
+## Caption (caption.txt), English, short
 ```
 This week in SPORTS Barcelona 🗓️ 7–13 December
 
@@ -48,8 +48,3 @@ No @handles in the caption (organisers are tagged on slide 3 automatically via t
 
 ## Cover = top priority (founder, 6 Dec 2026)
 The cover slide and the first line of the caption are the most important part of the post: they decide whether people stop scrolling. Before pushing, open slide_01 and check: correct week dates and week number, title fully visible and big, photo clean (no cut faces, text readable). The caption's first line must be a short, strong hook naming the week (e.g. "Your week in Barcelona 🗓️ 7–13 Dec — 20 plans, 6 free").
-
-## Must not look AI-made (founder, 23 Dec 2026) — overrides the caption example above
-- Photos: only real F3DEZ photos (photos/cover*.jpg) or properly licensed real photos. Never AI-generated photos or AI groups of people. Before pushing, open slide_01: the photo must be sharp and the people in it must look good (no blur, no closed eyes, no awkward faces, no cut heads). If the rotation photo fails this, use another cover*.jpg; if none works, do not publish and report it.
-- Caption: write it like a real person from the club. Natural, simple English, no marketing phrases ("ultimate", "don't miss", "level up"…). Max 2–3 emojis in the whole caption; section headers in plain text ("Our sessions (link in bio to join)", "More sport in BCN"). The first line is a short, specific hook about this week (e.g. "Christmas week: the sea is cold, the run club is on break, the paddle surf isn't."), different every week, not a template.
-- Variety: don't repeat last week's hook, cover photo or sports order. Look at the previous week's folder before writing.
