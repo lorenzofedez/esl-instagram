@@ -13,3 +13,6 @@
 - Piazza Navona: https://images.unsplash.com/photo-1573070917719-cb3768c42634
 - street with bus: https://images.unsplash.com/photo-1752607118161-ae362186682b
 - Trevi: https://images.unsplash.com/photo-1565854713475-6e297773a53f
+
+## Before publishing
+- Recheck on 28 Dec that the ministry / colosseo.it confirm free entry on Sunday 3 January 2027. If not confirmed, do not publish slide 1 as it is.
