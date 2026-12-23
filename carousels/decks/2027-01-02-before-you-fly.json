@@ -1,0 +1,124 @@
+{
+ "line": "arrive",
+ "cover": {
+  "photo": "carousels/photos/boat-w-hotel.jpg",
+  "pos": "50% 0%",
+  "title": "moving to\nbarcelona?",
+  "highlight": "5 things to do\nbefore you fly",
+  "size": 112,
+  "sub": "For everyone landing in January or February.",
+  "up": 225
+ },
+ "stops": [
+  {
+   "title": "never pay for a\nroom you haven’t seen",
+   "short": "see the room before you pay",
+   "size": 78,
+   "visual": {
+    "kind": "chat",
+    "messages": [
+     [
+      "them",
+      "Hi! I’m abroad, but the room is yours 🙂",
+      760
+     ],
+     [
+      "them",
+      "Just send one month today to reserve it",
+      740
+     ],
+     [
+      "me",
+      "Can we do a video call first?",
+      560
+     ],
+     [
+      "them",
+      "Other people want it, pay now",
+      590
+     ]
+    ]
+   },
+   "body": "Ask for a live video call. Check the\naddress on a map. If they rush you, stop.",
+   "tip_label": "not sure about a room?",
+   "tip": "Send it to us before you send any money."
+  },
+  {
+   "title": "ask this before\nyou sign",
+   "short": "ask if you can register there",
+   "visual": {
+    "kind": "chat",
+    "messages": [
+     [
+      "me",
+      "Can I do my empadronament\nat this address?",
+      600
+     ],
+     [
+      "them",
+      "Yes, no problem ✅",
+      400
+     ],
+     [
+      "me",
+      "Great, can you confirm it by email?",
+      670
+     ]
+    ]
+   },
+   "body": "You must register your address with\nthe city. It’s called empadronament.",
+   "tip_label": "it’s free",
+   "tip": "Only a room? The owner can authorise you."
+  },
+  {
+   "title": "under 30?\nget the T-jove",
+   "short": "under 30? get the T-jove",
+   "visual": {
+    "kind": "price",
+    "big": "€47.35",
+    "label": "90 days, all zones, airport metro too",
+    "note": "A single ticket is €3. After 16 rides,\nthe T-jove is already cheaper.",
+    "photo": "carousels/photos/harbour.jpg",
+    "pos": "50% 40%"
+   },
+   "body": "Public transport for people under 30.\nThe 90 days start on your first ride.",
+   "tip_label": "do it from home",
+   "tip": "Create your T-mobilitat profile online first."
+  },
+  {
+   "title": "check your papers\nnow, not in the queue",
+   "short": "check your papers now",
+   "size": 78,
+   "visual": {
+    "kind": "cards",
+    "cards": [
+     [
+      "EU\npassport?",
+      "Bring your ID and your European health card. Staying over 3 months? You need to register."
+     ],
+     [
+      "non-EU\npassport?",
+      "Get your visa first. Staying over 6 months? Ask for your TIE card within 1 month."
+     ]
+    ]
+   },
+   "body": "Some papers have a deadline after you\nland. Know yours before you pack.",
+   "tip_label": "ask first",
+   "tip": "Your international office can help."
+  },
+  {
+   "title": "find your people\nbefore you land",
+   "short": "join the group chat",
+   "photo": "carousels/photos/terrace-trio.jpg",
+   "pos": "50% 45%",
+   "body": "Join the student group chat now, so you\nalready have a plan for day one.",
+   "tip_label": "it’s free",
+   "tip": "Tell us your arrival date. Link in bio."
+  }
+ ],
+ "summary": {
+  "title": "save this\nbefore you fly",
+  "cta": "send this to someone\nmoving to barcelona",
+  "cta_small": "Prices from 1 January 2027. Join us free, link in bio."
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "line": "together",
+ "cover": {
+  "photo": "carousels/photos/taberna-four-friends.jpg",
+  "pos": "50% 0%",
+  "title": "you know nobody\nin barcelona.",
+  "highlight": "yet.",
+  "size": 112,
+  "sub": "Five plans this week. Coming alone is normal.",
+  "up": 330
+ },
+ "stops": [
+  {
+   "when": "tuesday 18:00",
+   "title": "run a little,\ntalk a lot",
+   "short": "tue: run club, free",
+   "photo": "carousels/photos/run-two-friends.jpg",
+   "pos": "50% 70%",
+   "body": "Run Club + HIIT at Makamaka,\nBarceloneta. Any pace is fine.",
+   "tip_label": "free",
+   "tip": "Stay after. That’s when people talk."
+  },
+  {
+   "when": "wednesday 21:00",
+   "title": "dance bachata\nbadly",
+   "short": "wed: bachata class",
+   "photo": "carousels/photos/bachata-couple-dancing.jpg",
+   "pos": "50% 63%",
+   "body": "A basic class at La Previa Bar,\nthen everybody dances.",
+   "tip_label": "€4 class + €3 entry",
+   "tip": "Everyone is counting their steps too."
+  },
+  {
+   "when": "thursday night",
+   "title": "lose at\nbeer pong",
+   "short": "thu: beer pong",
+   "photo": "carousels/photos/beerpong-table.jpg",
+   "pos": "50% 72%",
+   "body": "A tournament in pairs\nat La Taberna del Espit.",
+   "tip_label": "€5, beers included",
+   "tip": "Come alone and we find you a partner."
+  },
+  {
+   "when": "saturday 15:00",
+   "title": "survive hyrox\ntogether",
+   "short": "sat: hyrox class",
+   "photo": "carousels/photos/hyrox-group.jpg",
+   "pos": "50% 72%",
+   "body": "One hour of group training\nat PrepNation.",
+   "tip_label": "from €10",
+   "tip": "Nothing bonds people like shared pain."
+  },
+  {
+   "when": "sunday 21:15",
+   "title": "free dinner\nby the beach",
+   "short": "sun: free dinner at opium",
+   "photo": "carousels/photos/opium-friends.jpg",
+   "pos": "50% 56%",
+   "body": "Burger or sushi and a drink\nat Opium. 18+.",
+   "tip_label": "free with our list",
+   "tip": "Say F3DEZ list and show our flyer."
+  }
+ ],
+ "summary": {
+  "title": "your first week,\nsorted",
+  "cta": "comment the day\nyou are coming",
+  "cta_small": "Daily plans: our broadcast channel. Sign up: link in bio."
+ }
+}
