@@ -1,0 +1,69 @@
+{
+ "line": "together",
+ "cover": {
+  "photo": "carousels/photos/beerpong-three-friends.jpg",
+  "pos": "50% 50%",
+  "title": "arrived in\nbarcelona alone?",
+  "highlight": "fix it this week",
+  "size": 118,
+  "sub": "5 days, 5 ways to meet people. No small talk skills needed.",
+  "up": 170
+ },
+ "stops": [
+  {
+   "when": "tuesday 18:00",
+   "title": "run a little,\ntalk a lot",
+   "short": "tue: run club, free",
+   "photo": "carousels/photos/run-side.jpg",
+   "pos": "50% 75%",
+   "body": "Run Club + HIIT at Makamaka, Barceloneta.",
+   "tip_label": "free",
+   "tip": "Stay ten minutes after. That’s when people talk."
+  },
+  {
+   "when": "wednesday 21:00",
+   "title": "dance bachata\nbadly",
+   "short": "wed: bachata class",
+   "photo": "carousels/photos/bachata-smile.jpg",
+   "pos": "50% 62%",
+   "body": "Basic class at La Previa Bar, then social dancing.",
+   "tip_label": "€4 class + €3 entry",
+   "tip": "Everyone counts their steps. Nobody looks at you."
+  },
+  {
+   "when": "thursday night",
+   "title": "lose at\nbeer pong",
+   "short": "thu: beer pong",
+   "photo": "carousels/photos/beerpong-two-friends.jpg",
+   "pos": "50% 52%",
+   "body": "Tournament at La Taberna del Espit. You play in pairs.",
+   "tip_label": "€5, beers included",
+   "tip": "Come alone and we find you a partner."
+  },
+  {
+   "when": "saturday 15:00",
+   "title": "survive hyrox\ntogether",
+   "short": "sat: hyrox class",
+   "photo": "carousels/photos/hyrox-group-stretch.jpg",
+   "pos": "50% 92%",
+   "body": "One hour of group training at PrepNation.",
+   "tip_label": "from €10",
+   "tip": "Shared pain is the fastest way to make friends."
+  },
+  {
+   "when": "sunday 21:15",
+   "title": "free dinner\nby the beach",
+   "short": "sun: free dinner at opium",
+   "photo": "carousels/photos/opium-three-friends.jpg",
+   "pos": "50% 60%",
+   "body": "Burger or sushi and a drink at Opium. 18+.",
+   "tip_label": "free with our list",
+   "tip": "Say you are on the F3DEZ list, show our flyer."
+  }
+ ],
+ "summary": {
+  "title": "your first week,\nsorted",
+  "cta": "comment the day\nyou are coming",
+  "cta_small": "Check this week’s times and sign up, link in bio."
+ }
+}
