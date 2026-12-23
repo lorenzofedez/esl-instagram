@@ -95,11 +95,11 @@ mark{{background:none;color:{TERRA}}}
 .bubble .num{{left:56px;top:170px}}
 .bubble h2{{position:absolute;left:230px;right:56px;top:170px;height:200px;display:flex;align-items:center;color:#fff;font-size:88px;line-height:.96}}
 .bubble h2 mark{{color:{SKY}}}
-.bubble .say{{position:absolute;left:120px;top:440px;background:#fff;border-radius:40px;padding:30px 44px;font-family:B;font-weight:800;
+.bubble .say{{position:absolute;left:120px;top:var(--say-top,440px);background:#fff;border-radius:40px;padding:30px 44px;font-family:B;font-weight:800;
   font-size:64px;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:rotate(-2deg)}}
 .bubble .say:after{{content:"";position:absolute;left:70px;bottom:-34px;border:22px solid transparent;border-top:24px solid #fff;border-left:26px solid #fff}}
 .bubble .say small{{display:block;font-family:H;font-weight:700;font-size:40px;color:{TERRA};margin-bottom:2px}}
-.bubble .body{{position:absolute;left:56px;right:56px;top:1080px;height:200px;color:#fff;font-size:38px;line-height:1.35}}
+.bubble .body{{position:absolute;left:56px;right:56px;top:1196px;height:110px;color:#fff;font-size:38px;line-height:1.35}}
 /* split */
 .split .ph{{position:absolute;left:0;right:0;top:0;height:760px;background-size:cover}}
 .split .num{{left:56px;top:800px}}
@@ -155,7 +155,7 @@ def slide_html(s):
     elif k == "bubble":
         inner = (f'<div class="bg" style="{bg(s)}"></div><div class="shade"></div>{top()}'
                  f'<div class="num">{s["n"]}</div><h2 class="t fit"><span>{rich(s["title"])}</span></h2>'
-                 f'<div class="say"><small>{e(s.get("say_label", "say this"))}</small>{e(s["say"])}</div>'
+                 f'<div class="say" style="--say-top:{s.get("say_top", 440)}px"><small>{e(s.get("say_label", "say this"))}</small>{e(s["say"])}</div>'
                  f'<div class="body fit">{rich(s["body"])}</div>')
     elif k == "split":
         inner = (f'<div class="ph" style="{bg(s)}"></div>{top()}<div class="panel">'

@@ -13,6 +13,6 @@
 - night street: https://images.unsplash.com/photo-1647953815782-647b79f68bba (Yoav Aziz)
 - bus in the centre: https://images.unsplash.com/photo-1752607118161-ae362186682b
 - green door: https://images.unsplash.com/photo-1627601971721-2c95b8b6cf5d
-- cappuccino: https://images.unsplash.com/photo-1601371881742-c5949270af17
+- espresso: https://images.unsplash.com/photo-1579992357154-faf4bde95b3d
 - pizza al taglio: https://images.unsplash.com/photo-1732349933293-85933f7e2e58
 - Castel Sant'Angelo: https://images.unsplash.com/photo-1605003890266-b47f911eb8ca

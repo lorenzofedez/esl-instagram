@@ -13,7 +13,7 @@
    "title": "get your *codice fiscale* early",
    "caption": "you need it to sign a rental contract or open a bank account",
    "small": "Ask for it at an Agenzia delle Entrate office. Book an appointment first."},
-  {"kind": "bubble", "photo": "rome/relaunch/photos/cappuccino-bar.jpg", "pos": "50% 60%",
+  {"kind": "bubble", "photo": "rome/relaunch/photos/espresso-cup.jpg", "pos": "50% 35%", "say_top": 930,
    "n": 3, "title": "coffee? *at the counter*",
    "say": "un caffè, per favore",
    "body": "Romans drink it standing at the bar. Sitting at a table often costs more."},
