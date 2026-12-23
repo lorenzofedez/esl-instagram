@@ -1,12 +1,13 @@
 {
  "line": "life",
  "cover": {
-  "photo": "f3deznight/photos/_DSC0175.jpg",
-  "pos": "50% 60%",
+  "photo": "carousels/photos/five-friends-terrace.jpg",
+  "pos": "50% 0%",
   "title": "the 5 stages",
   "highlight": "of erasmus",
   "size": 150,
-  "sub": "Be honest. Which one are you in?"
+  "sub": "Be honest. Which one are you in?",
+  "up": 290
  },
  "stops": [
   {
@@ -41,8 +42,8 @@
   {
    "title": "“ok, just\none drink”",
    "short": "“ok, just one drink”",
-   "photo": "f3deznight/photos/_DSC5595.jpg",
-   "pos": "50% 38%",
+   "photo": "carousels/photos/two-friends-drink.jpg",
+   "pos": "50% 30%",
    "body": "Week 2. You know 40 first names\nand not one surname.",
    "tip_label": "translation",
    "tip": "You will get home when the metro opens."
@@ -50,27 +51,27 @@
   {
    "title": "“i’m a sporty\nperson now”",
    "short": "“i’m a sporty person now”",
-   "photo": "carousels/photos/run-crowd-palms.jpg",
-   "pos": "50% 95%",
-   "body": "Month 2. You joined a run club.\nA bit for the running. Mostly for the people.",
+   "photo": "carousels/photos/run-club-group.jpg",
+   "pos": "50% 52%",
+   "body": "Month 2. You joined a run club.\nMostly for the people.",
    "tip_label": "good news",
    "tip": "Ours is free, and slow is a real pace."
   },
   {
    "title": "“i basically\nlive here”",
    "short": "“i basically live here”",
-   "photo": "carousels/photos/montserrat-seven-friends.jpg",
-   "pos": "50% 72%",
-   "body": "Month 4. You say “vale” to your parents on the phone. Dinner at 7 pm now feels illegal.",
+   "photo": "carousels/photos/boat-sunset-skyline.jpg",
+   "pos": "50% 52%",
+   "body": "Month 4. You say “vale” to your parents.\nDinner at 7 pm feels illegal.",
    "tip_label": "final proof",
    "tip": "You plan the day trips for everyone else."
   },
   {
    "title": "“i’m not crying,\nyou are”",
    "short": "“i’m not crying, you are”",
-   "photo": "carousels/photos/beerpong-friends-outside.jpg",
-   "pos": "50% 78%",
-   "body": "Last week. One suitcase, nine goodbye dinners and a group chat that will never die.",
+   "photo": "carousels/photos/three-friends-hug.jpg",
+   "pos": "50% 70%",
+   "body": "Last week. One suitcase, nine goodbye\ndinners and a group chat for life.",
    "tip_label": "do it now",
    "tip": "Tag the person you will miss the most."
   }

@@ -9,35 +9,36 @@ import html, json, pathlib, re, sys, tempfile
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).parent.parent.resolve()
-INK, PAPER = "#14120F", "#FFFFFF"
-# One colour per content line. The keys are used in the deck JSON ("line").
+INK, PAPER, YELLOW = "#14120F", "#F7F3EA", "#FFD84D"
+# One palette for the whole brand. A line only changes the topic label. The keys are used in the deck JSON ("line").
 LINES = {
-    "arrive": ("#FFD84D", "moving to bcn"),
-    "life": ("#B9A2FF", "student life"),
-    "together": ("#B8F25A", "do it together"),
+    "arrive": (YELLOW, "moving to bcn"),
+    "life": (YELLOW, "student life"),
+    "together": (YELLOW, "do it together"),
 }
 STOP_X = [130, 335, 540, 745, 950]
 F = "file:///usr/share/fonts/opentype/inter/InterDisplay-"
 CSS = "".join(f"@font-face{{font-family:ID;src:url('{F}{n}.otf');font-weight:{w}}}"
               for n, w in (("Black", 900), ("Bold", 700), ("Medium", 500))) + f"""
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:ID;color:{INK};background:var(--c)}}
+body{{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:ID;color:{INK};background:var(--bg)}}
 .a{{position:absolute}} .ph{{position:absolute;object-fit:cover}}
 .rail{{position:absolute;height:18px;background:{INK}}}
 .dot{{position:absolute;border-radius:50%;border:10px solid {INK};background:#fff;width:46px;height:46px}}
 .dot.done{{background:var(--c)}}
-.num{{position:absolute;width:190px;height:190px;border-radius:50%;background:{INK};border:12px solid var(--c);color:var(--c);
- font-weight:900;font-size:118px;letter-spacing:-.05em;line-height:166px;text-align:center}}
+.num{{position:absolute;width:170px;height:170px;border-radius:50%;background:{INK};border:12px solid var(--bg);color:var(--c);
+ font-weight:900;font-size:106px;letter-spacing:-.05em;line-height:146px;text-align:center}}
 .h{{font-weight:900;letter-spacing:-.045em;word-spacing:.13em;line-height:.96}}
-.b{{font-weight:500;font-size:37px;line-height:1.28;letter-spacing:-.01em}}
-.tip{{position:absolute;left:70px;right:70px;bottom:104px;background:{INK};border-radius:30px;padding:26px 36px 30px}}
-.tl{{font-weight:700;font-size:27px;color:var(--c);margin-bottom:6px}}
-.tt{{font-weight:700;font-size:38px;line-height:1.14;letter-spacing:-.02em;color:#fff}}
-.foot{{position:absolute;bottom:42px;font-weight:700;font-size:25px}}
+.b{{font-weight:500;font-size:42px;line-height:1.24;letter-spacing:-.01em}}
+.tip{{position:absolute;left:70px;right:70px;bottom:94px;background:{INK};border-radius:30px;padding:20px 36px 26px}}
+.tl{{font-weight:700;font-size:30px;color:var(--c);margin-bottom:4px}}
+.tt{{font-weight:700;font-size:43px;line-height:1.14;letter-spacing:-.025em;color:#fff}}
+.foot{{position:absolute;bottom:36px;font-weight:700;font-size:25px}}
 .pill{{position:absolute;background:var(--c);border-radius:99px;font-weight:700;font-size:30px;padding:14px 28px}}
 .hl{{background:var(--c);color:{INK};display:table;padding:4px 22px 18px;margin-left:-6px;border-radius:14px}}
 .bub{{position:absolute;border-radius:34px;padding:22px 32px;font-weight:500;font-size:36px;line-height:1.2;background:#fff}}
 """
+PHOTO = 720  # height of the picture on the numbered slides
 e = html.escape
 
 
@@ -56,29 +57,31 @@ def box(cls, style="", inner=""):
 
 def visual(v, c):
     """Drawn pictures for facts. Never use these for people or activities: those need our own photos."""
-    out = box("a", f"left:0;top:0;width:1080px;height:660px;background:{INK}")
+    out = box("a", f"left:0;top:0;width:1080px;height:{PHOTO}px;background:{INK}")
+    if "photo" in v:  # a dark photo behind the fact
+        out += img(v["photo"], 0, 0, 1080, PHOTO, v.get("pos", "50% 50%"))
     if v["kind"] == "chat":
-        y = 60
+        y = 80
         for who, t, w in v["messages"]:
             side = "right:70px" if who == "me" else "left:70px"
             n = t.count("\n") + 1
             out += txt("bub", t, f"{side};top:{y}px;width:{w}px;" + (f"background:{c}" if who == "me" else ""))
             y += 44 + 43 * n + 22
     elif v["kind"] == "price":
-        out += txt("a h", v["big"], f"left:66px;top:95px;font-size:230px;color:{c}")
-        out += txt("a tt", v["label"], "left:76px;top:335px;font-size:44px")
-        out += txt("a b", v["note"], "left:76px;top:415px;color:#fff;font-size:36px;width:900px")
+        out += txt("a h", v["big"], f"left:66px;top:125px;font-size:230px;color:{c}")
+        out += txt("a tt", v["label"], "left:76px;top:365px;font-size:44px")
+        out += txt("a b", v["note"], "left:76px;top:445px;color:#fff;font-size:36px;width:900px")
     elif v["kind"] == "cards":
         for k, (t, b) in enumerate(v["cards"]):
             x = 70 + k * 482
-            out += box("a", f"left:{x}px;top:70px;width:458px;height:440px;border-radius:34px;background:{c if k else '#fff'}")
-            out += txt("a h", t, f"left:{x + 34}px;top:104px;width:400px;font-size:58px;line-height:1")
-            out += txt("a b", b, f"left:{x + 34}px;top:242px;width:400px;font-size:34px")
+            out += box("a", f"left:{x}px;top:95px;width:458px;height:440px;border-radius:34px;background:{c if k else '#fff'}")
+            out += txt("a h", t, f"left:{x + 34}px;top:129px;width:400px;font-size:58px;line-height:1")
+            out += txt("a b", b, f"left:{x + 34}px;top:267px;width:400px;font-size:34px")
     elif v["kind"] == "list":
-        out += box("a", "left:150px;top:55px;width:780px;height:470px;border-radius:34px;background:#fff")
-        out += txt("a h", v["title"], "left:200px;top:92px;font-size:54px")
+        out += box("a", "left:150px;top:80px;width:780px;height:470px;border-radius:34px;background:#fff")
+        out += txt("a h", v["title"], "left:200px;top:117px;font-size:54px")
         for k, (done, t) in enumerate(v["items"]):
-            y = 188 + k * 78
+            y = 213 + k * 78
             out += box("a", f"left:200px;top:{y}px;width:44px;height:44px;border:5px solid {INK};border-radius:10px;"
                             f"background:{c if done else '#fff'}")
             out += txt("a b", t, f"left:270px;top:{y - 3}px;width:640px;font-size:38px")
@@ -95,7 +98,7 @@ def cover(d):
     h += ('<div class="a" data-x="shade" style="left:0;top:0;width:1080px;height:1350px;background:'
           'linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 22%,rgba(0,0,0,.05) 40%,rgba(0,0,0,.86) 78%,rgba(0,0,0,.92))"></div>')
     h += txt("pill", label, "left:70px;top:70px")
-    h += img("carousels/brand/logo-white.png", 760, 58, 250, 93)
+    h += img("carousels/brand/logo-white.png", 690, 52, 320, 114)
     h += '<div class="a" style="left:70px;right:50px;bottom:250px;color:#fff">'
     h += txt("h", s["title"], f"font-size:{size}px;margin-bottom:14px")
     h += txt("h hl", s["highlight"], f"font-size:{size}px")
@@ -114,18 +117,17 @@ def stop(d, k):
     if "visual" in s:
         h = visual(s["visual"], c)
     else:
-        h = img(s["photo"], 0, 0, 1080, 660, s.get("pos", "50% 40%"))
+        h = img(s["photo"], 0, 0, 1080, PHOTO, s.get("pos", "50% 40%"))
     n = len(d["stops"])
-    h += box("rail", "left:0;top:651px;width:1080px")
+    h += box("rail", f"left:0;top:{PHOTO - 9}px;width:1080px")
     for j in range(n):
         if j != k:
-            h += box("dot" + (" done" if j < k else ""), f"left:{STOP_X[j] - 23}px;top:637px")
-    h += txt("num", str(k + 1), f"left:{STOP_X[k] - 95}px;top:565px")
-    h += '<div class="a" style="left:70px;right:60px;top:782px">'
+            h += box("dot" + (" done" if j < k else ""), f"left:{STOP_X[j] - 23}px;top:{PHOTO - 23}px")
+    h += txt("num", str(k + 1), f"left:{STOP_X[k] - 85}px;top:{PHOTO - 85}px")
     if s.get("when"):
-        h += txt("a", s["when"], f"position:relative;display:table;background:{INK};color:{c};border-radius:99px;"
-                 "padding:8px 24px 10px;font-weight:700;font-size:31px;margin-bottom:16px")
-    h += txt("h", s["title"], f"font-size:{s.get('size', 82)}px;margin-bottom:20px")
+        h += txt("pill", s["when"], "left:70px;top:60px;font-size:36px")
+    h += f'<div class="a" style="left:70px;right:50px;top:{PHOTO + 102}px">'
+    h += txt("h", s["title"], f"font-size:{s.get('size', 84)}px;margin-bottom:14px")
     h += txt("b", s["body"]) + "</div>"
     h += box("tip", "", txt("tl", s.get("tip_label", "tip")) + txt("tt", s["tip"]))
     h += txt("foot", "@exchangestudentlife_bcn", "left:70px") + txt("foot", label, "right:70px")
@@ -149,7 +151,7 @@ def summary(d):
     h += txt("a h", s["cta"], f"left:112px;top:{top + step * n + 20}px;width:860px;font-size:62px;color:{c}")
     h += txt("a b", s["cta_small"], f"left:112px;top:{top + step * n + 154}px;width:860px;font-size:32px;color:#fff")
     h += txt("foot", "@exchangestudentlife_bcn", "left:70px")
-    h += img("carousels/brand/logo-ink.png", 800, 1238, 210, 78)
+    h += img("carousels/brand/logo-ink.png", 730, 1218, 280, 99)
     return h
 
 
@@ -157,7 +159,10 @@ def pages(path):
     d = json.loads(pathlib.Path(path).read_text())
     c = LINES[d["line"]][0]
     bodies = [cover(d)] + [stop(d, k) for k in range(len(d["stops"]))] + [summary(d)]
-    return [f'<!doctype html><meta charset="utf-8"><style>:root{{--c:{c}}}{CSS}</style><body>{b}</body>' for b in bodies]
+    # calm paper for the information, full yellow only on the last slide
+    grounds = [INK] + [PAPER] * len(d["stops"]) + [c]
+    return [f'<!doctype html><meta charset="utf-8"><style>:root{{--c:{c};--bg:{g}}}{CSS}</style><body>{b}</body>'
+            for b, g in zip(bodies, grounds)]
 
 
 MEASURE = """() => [...document.querySelectorAll('[data-x]')].map(n => {

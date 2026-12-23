@@ -15,17 +15,15 @@ Educational and community carousels for @exchangestudentlife_bcn. They run next 
 - Never add `caption.txt` by hand: on main it publishes at once.
 
 ## The system
-| Line (`line`) | Colour | Use it for |
-|---|---|---|
-| `arrive` | yellow #FFD84D | moving, rooms, papers, transport, money |
-| `life` | lilac #B9A2FF | relatable and funny posts |
-| `together` | green #B8F25A | activities and ways to meet people |
+One palette for every post: yellow #FFD84D, black #14120F, off-white #F7F3EA. Information sits on off-white, the last slide is yellow. Lilac belongs to F3DEZ, so do not use it here.
+`line` in the deck sets only the topic label: `arrive` (moving to bcn), `life` (student life), `together` (do it together).
 
 Seven slides: cover, five stops, summary. The metro line runs through all of them and the number moves right on each swipe.
 Slide types: photo, photo with day and time (`when`), and drawn facts (`visual`: `chat`, `price`, `cards`, `list`).
 
 ## Rules
 - Photos of people and activities are always real photos from our own events. Drawn visuals are only for facts.
+- Only sharp, well-lit photos where people look good. Start with the "F3DEZ BEST FOTOS" folder. If a photo is blurred, do not publish it.
 - Crop out other brands' logos. On a cover, `up` moves the photo up so that no face sits under the title.
 - Do not repeat a cover photo.
 - Check prices, times and rules on the official page every time. One clear action per carousel, usually link in bio.

@@ -5,4 +5,5 @@
 - T-jove rules (under 30, 90 days from first use, all zones, airport metro, personal T-mobilitat): https://tmb.cat/en/barcelona-fares-metro-bus/t-jove
 - EU registration over 3 months, TIE for stays over 6 months within one month: https://www.upf.edu/en/web/barcelona/visats and https://www.barcelona.cat/internationalwelcome/en/identity-card-foreign-nationals-tie
 - The chats on slides 2 and 3 are invented examples, not real messages.
+- Photos: our own events. F3DEZ BEST FOTOS 6335, 6036, 1147.
 - To confirm: the link in bio must lead to the arrival form.

@@ -1,13 +1,13 @@
 {
  "line": "arrive",
  "cover": {
-  "photo": "carousels/photos/boat-sunset-w-hotel.jpg",
-  "pos": "50% 50%",
+  "photo": "carousels/photos/boat-w-hotel.jpg",
+  "pos": "50% 0%",
   "title": "moving to\nbarcelona?",
   "highlight": "5 things to do\nbefore you fly",
-  "size": 118,
+  "size": 112,
   "sub": "For everyone landing in January or February.",
-  "up": 265
+  "up": 225
  },
  "stops": [
   {
@@ -39,7 +39,7 @@
      ]
     ]
    },
-   "body": "Ask for a live video call and check the address on a map. If they rush you, walk away.",
+   "body": "Ask for a live video call. Check the\naddress on a map. If they rush you, stop.",
    "tip_label": "not sure about a room?",
    "tip": "Send it to us before you send any money."
   },
@@ -66,9 +66,9 @@
      ]
     ]
    },
-   "body": "Empadronament = registering your address with the city. It’s free, and everyone who lives here must do it.",
-   "tip_label": "renting only a room?",
-   "tip": "The owner or main tenant can authorise you."
+   "body": "You must register your address with\nthe city. It’s called empadronament.",
+   "tip_label": "it’s free",
+   "tip": "Only a room? The owner can authorise you."
   },
   {
    "title": "under 30?\nget the T-jove",
@@ -77,9 +77,11 @@
     "kind": "price",
     "big": "€47.35",
     "label": "90 days, all zones, airport metro too",
-    "note": "A single ticket is €3. After 16 rides,\nthe T-jove is already cheaper."
+    "note": "A single ticket is €3. After 16 rides,\nthe T-jove is already cheaper.",
+    "photo": "carousels/photos/harbour.jpg",
+    "pos": "50% 40%"
    },
-   "body": "It’s the transport pass for people under 30. The 90 days start the first time you use it.",
+   "body": "Public transport for people under 30.\nThe 90 days start on your first ride.",
    "tip_label": "do it from home",
    "tip": "Create your T-mobilitat profile online first."
   },
@@ -100,16 +102,16 @@
      ]
     ]
    },
-   "body": "Some papers have a deadline after you land. Know yours before you pack.",
+   "body": "Some papers have a deadline after you\nland. Know yours before you pack.",
    "tip_label": "ask first",
-   "tip": "Your university’s international office can help."
+   "tip": "Your international office can help."
   },
   {
    "title": "find your people\nbefore you land",
    "short": "join the group chat",
-   "photo": "carousels/photos/montserrat-big-group.jpg",
-   "pos": "50% 100%",
-   "body": "Join the student group chat now. On day one you already have people to ask and something to do.",
+   "photo": "carousels/photos/terrace-trio.jpg",
+   "pos": "50% 45%",
+   "body": "Join the student group chat now, so you\nalready have a plan for day one.",
    "tip_label": "it’s free",
    "tip": "Tell us your arrival date. Link in bio."
   }

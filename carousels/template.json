@@ -1,19 +1,20 @@
 {
  "line": "arrive",
  "cover": {
-  "photo": "carousels/photos/boat-three-friends.jpg",
-  "up": 170,
+  "photo": "carousels/photos/five-friends-terrace.jpg",
+  "up": 290,
   "title": "cover title,\ntwo lines",
   "highlight": "the promise",
   "size": 118,
-  "sub": "One short line that says who it is for."
+  "sub": "One short line that says who it is for.",
+  "pos": "50% 0%"
  },
  "stops": [
   {
    "title": "short headline,\ntwo lines max",
    "short": "point one",
-   "photo": "carousels/photos/run-crowd-palms.jpg",
-   "pos": "50% 95%",
+   "photo": "carousels/photos/run-club-group.jpg",
+   "pos": "50% 64%",
    "body": "One or two short sentences.\nSay why, and give one practical detail.",
    "tip_label": "tip",
    "tip": "One useful tip or one funny line."
@@ -22,7 +23,7 @@
    "when": "day + time",
    "title": "activity slide,\nwith a time",
    "short": "point two",
-   "photo": "carousels/photos/montserrat-seven-friends.jpg",
+   "photo": "carousels/photos/hyrox-group.jpg",
    "pos": "50% 72%",
    "body": "What it is and where. One line only.",
    "tip_label": "price",
