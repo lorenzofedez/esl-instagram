@@ -7,6 +7,8 @@ Venue tags: add "ig": "<handle>" to a venue in week.json (only verified handles)
 import sys, json, pathlib, tempfile, subprocess
 from PIL import Image
 
+from check_prices import check
+
 ROOT = pathlib.Path(__file__).parent.resolve()
 OWN = "barcelonanightlife_f3dez"
 
@@ -15,6 +17,9 @@ def main(week_json):
     src = pathlib.Path(week_json).resolve(); folder = src.parent
     if not ((folder / "caption.txt").exists() or (folder / "caption.ready").exists()):
         sys.exit(f"missing {folder}/caption.txt")
+    problems = check(folder)
+    if problems:
+        sys.exit("prices not verified:\n- " + "\n- ".join(problems))
     week = json.loads(src.read_text())
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run([sys.executable, str(ROOT / "render_f3dez_night.py"), str(src), tmp], check=True, cwd=ROOT)
