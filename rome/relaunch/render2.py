@@ -91,7 +91,7 @@ mark{{background:none;color:{TERRA}}}
 .polaroid .frame .cap{{font-size:50px;line-height:1.08;padding:18px 6px 0;height:160px}}
 .polaroid .small{{position:absolute;left:56px;right:56px;top:1296px;font-size:26px;opacity:.7}}
 /* bubble */
-.bubble .shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 60%,rgba(0,0,0,.75) 100%)}}
+.bubble .shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.45) 22%,rgba(0,0,0,0) 38%,rgba(0,0,0,0) 60%,rgba(0,0,0,.75) 100%)}}
 .bubble .num{{left:56px;top:170px}}
 .bubble h2{{position:absolute;left:230px;right:56px;top:170px;height:200px;display:flex;align-items:center;color:#fff;font-size:88px;line-height:.96}}
 .bubble h2 mark{{color:{SKY}}}

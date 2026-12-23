@@ -1,0 +1,32 @@
+{
+ "look": "v2",
+ "slides": [
+  {"kind": "cover", "photo": "rome/relaunch/photos/tiber-night-stpeters.jpg", "pos": "45% 50%",
+   "sticker": "rome in january",
+   "title": "4 dates to *save* this month",
+   "note": "back from the holidays? →"},
+  {"kind": "full", "n": 1, "photo": "rome/relaunch/photos/colosseum-dusk.jpg", "pos": "40% 50%",
+   "title": "Sun 3 Jan: *free* Colosseum",
+   "body": "First Sunday of the month: state museums are free. No booking, tickets at the office in Piazza del Colosseo.",
+   "note": "first come, first served: check colosseo.it before"},
+  {"kind": "polaroid", "n": 2, "photo": "rome/relaunch/photos/piazza-navona.jpg", "pos": "50% 55%",
+   "title": "Wed 6 Jan: *Befana*",
+   "caption": "public holiday in Italy. plan your food shopping the day before",
+   "small": "The Christmas fair in Piazza Navona runs until 6 January."},
+  {"kind": "split", "n": 3, "photo": "rome/relaunch/photos/street-bus-crossing.jpg", "pos": "50% 55%",
+   "title": "Tue 5 Jan: *sales* start",
+   "body": "Winter sales in Lazio run from 5 January to 1 March.",
+   "tip": "go on a weekday morning, it's calmer"},
+  {"kind": "bubble", "n": 4, "photo": "rome/relaunch/photos/trevi-close.jpg", "pos": "50% 30%", "say_top": 520,
+   "say_label": "free if you go",
+   "title": "Trevi *without the €2*",
+   "say": "before 9 or after 22",
+   "body": "Non-residents pay €2 to get close to the fountain, from 9:00 to 22:00."},
+  {"kind": "summary",
+   "title": "January in Rome",
+   "items": ["Sun 3 Jan: free state museums", "Tue 5 Jan: winter sales start", "Wed 6 Jan: Befana, public holiday", "Trevi: free before 9 or after 22"],
+   "cta_title": "moving in February?",
+   "cta": "Rooms and our Rome student community: link in bio.",
+   "note": "send it to your erasmus group"}
+ ]
+}
