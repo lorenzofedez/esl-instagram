@@ -1,6 +1,0 @@
-borghese-lake-boat.jpg https://images.unsplash.com/photo-1718845643799-9a44658c7a90?w=1600&q=85&fm=jpg
-borghese-lawn.jpg https://images.unsplash.com/photo-1753844146574-cb8bb5aec0d1?w=1600&q=85&fm=jpg
-trattoria-checkered.jpg https://images.unsplash.com/photo-1569230516306-5a8cb5586399?w=1600&q=85&fm=jpg
-trastevere-piazza-people.jpg https://images.unsplash.com/photo-1657566638711-e71f4959ecab?w=1600&q=85&fm=jpg
-trastevere-alley.jpg https://images.unsplash.com/photo-1685562249871-8948aeda70a9?w=1600&q=85&fm=jpg
-cornetto-cappuccino.jpg https://images.unsplash.com/photo-1648141294401-ede697a33c02?w=1600&q=85&fm=jpg
