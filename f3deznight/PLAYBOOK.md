@@ -27,6 +27,7 @@ Cover: light iridescent, chrome F3DEZ logo, date pill, 3 polaroids. Day slides: 
 Folder: f3deznight/posts/<today YYYY-MM-DD>/ with week.json, caption.txt, sources.md. If it already has caption.txt, stop.
 - Mon, guide of the week, "layout": "paper": one slide per night, Monday to Sunday (max 8 content slides).
 - Thu, real photos of the nights, "layout": "album": cover, 3-4 full photos ("album": [{"photo": ...}]), then Fri, Sat, Sun.
+  The weekend always starts from Friday (Lorenzo, 24 Dec 2026). If that Friday is an important night, ask him about it by the Saturday before and remind him on Monday, so it does not drop out. Still no answer on Thursday: leave Friday out, and say so in the first line of the report.
 - Sat, one single night, "layout": "spot": one slide per club, each venue with its own "photo". Pick the next important night of the coming 10 days (New Year's Eve, Reyes, Carnival, Sant Joan, bank-holiday eves...), or the strongest normal night of the coming week. If Lorenzo has not answered about an important night, use a normal night.
 - Spare styles: "photo" (black agenda) and "pass" (the old ticket): use one now and then instead of the usual style, at most once every two weeks.
 
