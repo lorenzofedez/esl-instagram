@@ -50,7 +50,8 @@ ExecuteWixAPI, siteId 62e36de2-d950-4707-a658-a76ce466795a, POST https://www.wix
 - The founder's weekly rules never prove that a night is free. Lorenzo's own message about a night wins over every page.
 - Sutton, Downtown, Twenties and KU are normally free with the F3DEZ flyer, weekdays and weekends, by internal agreement (Lorenzo, 24 Dec 2026). Fourvenues is sometimes wrong about them. If it shows a free list for the night: use it, do not ask. If it shows tickets only, sold out or anything odd: ask Lorenzo about that night ("Fourvenues says €20: really paid, or free with us?"), all odd nights in one short message, days ahead. Save the reply in f3deznight/answers.json with the exact words; it wins over the page. No reply by publishing time: leave that club out of that night and publish the rest.
 - New Year's Eve, Halloween and similar big parties count as paid. 31 December 2026: he said there are no exceptions, every club is paid.
-- When Sutton is free, it is until 1:00 (Lorenzo, 23 Dec 2026), Wednesdays included.
+- Free hours: Sutton until 1:00, Wednesdays included (Lorenzo, 23 Dec 2026). KU until 00:30 with the flyer (Lorenzo, 24 Dec 2026), even when Fourvenues shows a later time.
+- KU is almost always free with the flyer. On a normal KU night without a free list on Fourvenues, do not ask: add it to answers.json with his words of 24 Dec. Ask only about big guest nights (e.g. Marco Carola, €50) or special dates.
 - Special nights (24, 25 Dec, 1 and 5 Jan, 23 Jun...) follow the same rules. Never ask about a night where the link already matches what Lorenzo said.
 - For each day write "iso"; for each venue "source", "source_says", "checked" and "free_list" (true/false). check_prices.py stops the build and the publishing when something is missing or does not match. Never weaken or skip it to get a post out.
 - Skip cancelled or sold-out nights, +16 nights, and paid nights with no price shown (Shôko excepted, see above).

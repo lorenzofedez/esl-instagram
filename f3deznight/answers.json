@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "club": "KU",
+    "date": "2026-12-27",
+    "free": true,
+    "until": "0:30",
+    "conditions": "with the flyer",
+    "words": "normalmente è gratis fino a mezzanotte e mezza con i flyer. Q è quasi sempre gratis, quindi farlo entrare col flyer sempre",
+    "said": "2026-12-24"
+  },
+  {
+    "club": "KU",
+    "date": "2026-12-29",
+    "free": true,
+    "until": "0:30",
+    "conditions": "with the flyer",
+    "words": "normalmente è gratis fino a mezzanotte e mezza con i flyer. Q è quasi sempre gratis, quindi farlo entrare col flyer sempre",
+    "said": "2026-12-24"
+  },
+  {
+    "club": "Sutton",
+    "date": "2026-12-30",
+    "free": true,
+    "until": "1:00",
+    "conditions": "F3DEZ list; time from his rule of 23 Dec: free sempre fino all'1",
+    "words": "mercoledì entrata gratis per Fedez, sempre in Sutton",
+    "said": "2026-12-24"
+  },
+  {
+    "club": "Sutton",
+    "date": "2027-01-02",
+    "free": true,
+    "until": "1:00",
+    "conditions": "F3DEZ list",
+    "words": "2 gennaio gratis fino a luna come sempre",
+    "said": "2026-12-24"
+  }
+]

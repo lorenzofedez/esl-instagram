@@ -28,6 +28,8 @@ FOURVENUES = "fourvenues.com"
 NOTIKUMI = "notikumi.com"
 ANSWERS = pathlib.Path(__file__).parent / "answers.json"
 USUALLY_FREE = ("sutton", "downtown", "twenties", "ku")
+# Free until this hour with the flyer, whatever the page says (Lorenzo, 23 and 24 Dec 2026).
+FREE_UNTIL = {"ku": "0:30", "sutton": "1:00"}
 PAID_PARTIES = {(12, 31), (10, 31)}
 NOT_FREE = re.compile(r"\b(no|not|non è|non e|without|senza|sin|niente)\s+(a\s+)?(free|gratis|gratuit[ao])\b", re.I)
 FREE_WORDS = re.compile(r"\b(free|gratis|gratuita?)\b|(?<!\d)0\s?€|€\s?0(?!\d)", re.I)
@@ -69,6 +71,12 @@ def check_venue(venue, night, answers, today):
     answer = find_answer(name, night, answers)
     known = f"{says} {answer['until']} {answer['conditions']}" if answer else says
     entry, until = venue["entry"], venue.get("until", "")
+    post_free = "free" in f"{entry} {until}".lower()
+    house_time = FREE_UNTIL.get(name.split()[0])
+    if post_free and house_time and not answer:
+        known += f" {house_time}"
+        if times(until) != {house_time}:
+            problems.append(f"free until {house_time} is the rule for this club")
     if not says:
         problems.append("no entry conditions copied from the source")
     for price in re.findall(r"\d+(?:[.,]\d+)?", entry):
@@ -76,7 +84,6 @@ def check_venue(venue, night, answers, today):
             problems.append(f"price {price} is not in the source text")
     for time in times(until) - times(known):
         problems.append(f"time {time} is not in the source text")
-    post_free = "free" in f"{entry} {until}".lower()
     paid_party = (night.month, night.day) in PAID_PARTIES
     free_list = venue.get("free_list") is True and says_free(says) and not paid_party
     if answer:
