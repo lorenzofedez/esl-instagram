@@ -44,14 +44,16 @@ ExecuteWixAPI, siteId 62e36de2-d950-4707-a658-a76ce466795a, POST https://www.wix
 
 ### Prices: two links only (Lorenzo, 23 and 24 Dec 2026)
 - Open the club page on Fourvenues, then the page of that exact night, one page at a time (the fetch limit is low; retry once): https://site.fourvenues.com/es/fedez@sutton-barcelona , @downtown-barcelona , @twenties-barcelona , @ku-barcelona , @opium-barcelona. Read every ticket and every list: price, hours, age, sold out.
-- Write FREE only when that night has a free list on Fourvenues or Lorenzo said so for that night. Use its hour and its age (e.g. Downtown Fri/Sat list is 21+). Ticket only: "FROM €X". Sold out, unclear or unreadable: leave the night out and tell Lorenzo.
+- Write FREE only when that night has a free list on Fourvenues or the night is in exceptions.json. Use its hour and its age (e.g. Downtown Fri/Sat list is 21+). Ticket only: "FROM €X". Sold out, unclear or unreadable: leave the night out and tell Lorenzo.
 - Shôko: only https://www.notikumi.com/channel/lorenzo-fedez-list-shoko-barcelona and its event pages. If the price cannot be read there, write "TICKETS" / "price at the link in bio", never a price or "free" from another page.
 - Clubs on neither link (W Hotel · Noxe, Velissima): leave them out. Where friendsinbarcelona.com says something else, the two links win.
 - The founder's weekly rules never prove that a night is free. Lorenzo's own message about a night wins over every page.
-- Sutton: the guest list is free until 1:00 (Lorenzo, 23 Dec 2026), Wednesdays included.
+- F3DEZ list exceptions (Lorenzo, 24 Dec 2026): some nights that Fourvenues shows as paid are free for the F3DEZ list by internal agreement. When he tells you one, add it to f3deznight/exceptions.json with his exact words; the check reads it. Never add one from a guess, and do not ask for them: without an entry the link's price stands and the post goes out.
+- New Year's Eve, Halloween and similar big parties count as paid. New Year 2026/27 has no exceptions (his answer): every club on 31 December is paid.
+- Sutton: the guest list is free until 1:00 (Lorenzo, 23 Dec 2026), Wednesdays included, except special nights and sold-out nights.
 - Special nights (24, 25, 31 Dec, 1 and 5 Jan, 23 Jun, 31 Oct...) follow the same rule: read the two links, do NOT ask Lorenzo for prices he can already see there. The usual weekly offers do not count on those nights: only what the page of that night shows.
-- For each day write "iso"; for each venue "source", "source_says", "checked", "free_list" (true/false) and, only if he wrote about that night, "confirmed" with his exact words. Never write "confirmed" yourself from a guess. check_prices.py stops the build and the publishing when something is missing or does not match. Never weaken or skip it to get a post out.
-- Skip cancelled or sold-out nights, +16 nights, and paid nights with no price shown.
+- For each day write "iso"; for each venue "source", "source_says", "checked" and "free_list" (true/false). check_prices.py stops the build and the publishing when something is missing or does not match. Never weaken or skip it to get a post out.
+- Skip cancelled or sold-out nights, +16 nights, and paid nights with no price shown (Shôko excepted, see above).
 
 ### Building
 - Max 5 venues per slide. With 5 venues only one "top": true, or the bottom bar is cut.
