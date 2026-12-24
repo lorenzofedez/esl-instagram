@@ -27,8 +27,8 @@ Cover: light iridescent, chrome F3DEZ logo, date pill, 3 polaroids. Day slides: 
 Folder: f3deznight/posts/<today YYYY-MM-DD>/ with week.json, caption.txt, sources.md. If it already has caption.txt, stop.
 - Mon, guide of the week, "layout": "paper": one slide per night, Monday to Sunday (max 8 content slides).
 - Thu, real photos of the nights, "layout": "album": cover, 3-4 full photos ("album": [{"photo": ...}]), then Fri, Sat, Sun.
-  The weekend always starts from Friday (Lorenzo, 24 Dec 2026). If that Friday is an important night, ask him about it by the Saturday before and remind him on Monday, so it does not drop out. Still no answer on Thursday: leave Friday out, and say so in the first line of the report.
-- Sat, one single night, "layout": "spot": one slide per club, each venue with its own "photo". Pick the next important night of the coming 10 days (New Year's Eve, Reyes, Carnival, Sant Joan, bank-holiday eves...), or the strongest normal night of the coming week. If Lorenzo has not answered about an important night, use a normal night.
+  The weekend always starts from Friday (Lorenzo, 24 Dec 2026), special nights included.
+- Sat, one single night, "layout": "spot": one slide per club, each venue with its own "photo". Pick the next important night of the coming 10 days (New Year's Eve, Reyes, Carnival, Sant Joan, bank-holiday eves...), or the strongest normal night of the coming week.
 - Spare styles: "photo" (black agenda) and "pass" (the old ticket): use one now and then instead of the usual style, at most once every two weeks.
 
 ### Every post must look different (Lorenzo, 24 Dec 2026)
@@ -42,14 +42,15 @@ friendsinbarcelona.com/nightlife shows only the first 18 events, so read them al
 ExecuteWixAPI, siteId 62e36de2-d950-4707-a658-a76ce466795a, POST https://www.wixapis.com/events/v3/events/query, body {"query":{"paging":{"limit":100,"offset":N}},"fields":["DETAILS","TEXTS"]}. Page until fewer than 100 come back, then filter by dateAndTimeSettings.startDate in code (UTC). shortDescription holds the entry rule; description says "Girls: free VIP" when it applies (it can come back empty: then use the founder's rules). Without the connector, open the event pages with WebFetch.
 - This site gives names, times and links, NOT prices: its "Free entry before 1:00" text is the same on almost every page and was wrong for Christmas 2026.
 
-### Prices: Fourvenues first (Lorenzo, 23 Dec 2026, after free nights were posted that were not free)
+### Prices: two links only (Lorenzo, 23 and 24 Dec 2026)
 - Open the club page on Fourvenues, then the page of that exact night, one page at a time (the fetch limit is low; retry once): https://site.fourvenues.com/es/fedez@sutton-barcelona , @downtown-barcelona , @twenties-barcelona , @ku-barcelona , @opium-barcelona. Read every ticket and every list: price, hours, age, sold out.
 - Write FREE only when that night has a free list on Fourvenues or Lorenzo said so for that night. Use its hour and its age (e.g. Downtown Fri/Sat list is 21+). Ticket only: "FROM €X". Sold out, unclear or unreadable: leave the night out and tell Lorenzo.
-- Shôko and W Hotel are not on Fourvenues: use the pages listed in f3deznight/check_prices.py.
+- Shôko: only https://www.notikumi.com/channel/lorenzo-fedez-list-shoko-barcelona and its event pages. If the price cannot be read there, write "TICKETS" / "price at the link in bio", never a price or "free" from another page.
+- Clubs on neither link (W Hotel · Noxe, Velissima): leave them out. Where friendsinbarcelona.com says something else, the two links win.
 - The founder's weekly rules never prove that a night is free. Lorenzo's own message about a night wins over every page.
 - Sutton: the guest list is free until 1:00 (Lorenzo, 23 Dec 2026), Wednesdays included.
-- Important nights (24, 25, 31 Dec, 1 and 5 Jan, 23 Jun, 31 Oct, plus Carnival and similar: set "important": true): ask Lorenzo free or paid for each club before publishing. On every run look 8 days ahead; if there is an important night he has not answered about, send one short list (date, club, what Fourvenues says, free or paid?). No answer: that night is not published.
-- For each day write "iso"; for each venue "source", "source_says", "checked", "free_list" (true/false) and, when he answered, "confirmed" with his exact words. Never write "confirmed" yourself from a guess. check_prices.py stops the build and the publishing when something is missing or does not match. Never weaken or skip it to get a post out.
+- Special nights (24, 25, 31 Dec, 1 and 5 Jan, 23 Jun, 31 Oct...) follow the same rule: read the two links, do NOT ask Lorenzo for prices he can already see there. The usual weekly offers do not count on those nights: only what the page of that night shows.
+- For each day write "iso"; for each venue "source", "source_says", "checked", "free_list" (true/false) and, only if he wrote about that night, "confirmed" with his exact words. Never write "confirmed" yourself from a guess. check_prices.py stops the build and the publishing when something is missing or does not match. Never weaken or skip it to get a post out.
 - Skip cancelled or sold-out nights, +16 nights, and paid nights with no price shown.
 
 ### Building
