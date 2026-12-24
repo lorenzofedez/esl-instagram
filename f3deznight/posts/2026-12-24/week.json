@@ -1,166 +1,19 @@
 {
- "range": "24 — 27 December",
- "range_short": "24 — 27 DEC",
- "cover_kicker": "christmas guestlist",
- "cover_footer": "4 nights · free entries and tickets →",
+ "range": "26 — 27 December",
+ "range_short": "26 — 27 DEC",
+ "cover_kicker": "weekend guestlist",
+ "cover_footer": "saturday & sunday · free entries and tickets →",
  "cover_photos": [
-  "_DSC5588.jpg",
-  "_DSC5566.jpg",
-  "_DSC5595.jpg"
+  "_DSC0772.jpg",
+  "_DSC0300.jpg",
+  "_DSC0345.jpg"
  ],
  "days": [
-  {
-   "day": "Thursday",
-   "date": "24 DECEMBER · CHRISTMAS EVE",
-   "iso": "2026-12-24",
-   "photo": "_DSC5578.jpg",
-   "venues": [
-    {
-     "name": "Sutton",
-     "party": "Santas Barcelona · girls VIP till 1:30",
-     "entry": "FREE",
-     "until": "till 1:00",
-     "top": true,
-     "vip": true,
-     "age": "20+",
-     "source": "https://site.fourvenues.com/es/fedez@sutton-barcelona/events/7PX9",
-     "source_says": "Acceso Club + 1 copa: €20, últimas entradas. No list shown. +20",
-     "checked": "2026-12-23",
-     "free_list": false,
-     "confirmed": "Thursday - 24th december: Guest list, VIP girls until 1:30 AM / Sisi è free sempre fino all'1 (free until 1:00)"
-    },
-    {
-     "name": "Downtown",
-     "party": "Christmas Night",
-     "entry": "FREE",
-     "until": "till 1:00",
-     "top": false,
-     "vip": false,
-     "age": "18+",
-     "source": "https://site.fourvenues.com/es/fedez@downtown-barcelona/events/KH4Q",
-     "source_says": "Entrada gratis hasta la 1:00h, valid 00:00 to 01:00, 18+. Tickets €15 / €20 + 1 drink",
-     "checked": "2026-12-23",
-     "free_list": true
-    },
-    {
-     "name": "Opium",
-     "party": "Xmas Eve",
-     "entry": "FREE",
-     "until": "till 1:00",
-     "top": false,
-     "vip": false,
-     "age": "18+",
-     "source": "https://site.fourvenues.com/es/fedez@opium-barcelona/events/76F4",
-     "source_says": "Lista free hasta la 1 (until 01:00), 18+. List 01:00-01:30 €10. Tickets from €15",
-     "checked": "2026-12-23",
-     "free_list": true
-    },
-    {
-     "name": "Shôko",
-     "party": "La Residencia",
-     "entry": "FREE",
-     "until": "till 1:00",
-     "top": false,
-     "vip": false,
-     "age": "18+",
-     "source": "https://www.friendsinbarcelona.com/event-details/la-residencia-at-shoko-2026-12-24-23-45",
-     "source_says": "Free entry before 1:00 with the F3DEZ list",
-     "checked": "2026-12-23",
-     "free_list": true
-    },
-    {
-     "name": "Twenties",
-     "party": "Nochebuena en Lonuestro",
-     "entry": "FROM €10",
-     "until": "ticket + drink · link in bio",
-     "top": false,
-     "vip": false,
-     "age": "18+",
-     "source": "https://site.fourvenues.com/es/fedez@twenties-barcelona/events/X5FK",
-     "source_says": "No free list. Early Bird €10 (últimas entradas), then €12, €15, €18, 1 drink",
-     "checked": "2026-12-23",
-     "free_list": false
-    }
-   ]
-  },
-  {
-   "day": "Friday",
-   "date": "25 DECEMBER · CHRISTMAS DAY",
-   "iso": "2026-12-25",
-   "photo": "_DSC5560.jpg",
-   "venues": [
-    {
-     "name": "Downtown",
-     "party": "Merry Christmas",
-     "entry": "FREE",
-     "until": "till 1:00",
-     "top": true,
-     "vip": false,
-     "age": "21+",
-     "source": "https://site.fourvenues.com/es/fedez@downtown-barcelona/events/8I35",
-     "source_says": "Entrada gratis hasta la 1:00h, valid 00:00 to 01:00, list 21+. Tickets €15 / €20",
-     "checked": "2026-12-23",
-     "free_list": true
-    },
-    {
-     "name": "Twenties",
-     "party": "Playful · XX'Mas",
-     "entry": "FREE",
-     "until": "till 1:00",
-     "top": false,
-     "vip": false,
-     "age": "18+",
-     "source": "https://site.fourvenues.com/es/fedez@twenties-barcelona/events/E263",
-     "source_says": "Guestlist €0, entrada gratis hasta la 1:00. Tickets from €18",
-     "checked": "2026-12-23",
-     "free_list": true
-    },
-    {
-     "name": "Opium",
-     "party": "Merry Xmas",
-     "entry": "FREE",
-     "until": "till 1:00",
-     "top": false,
-     "vip": false,
-     "age": "18+",
-     "source": "https://site.fourvenues.com/es/fedez@opium-barcelona/events/3ME4",
-     "source_says": "Lista free hasta la 1 (until 01:00), 18+. List 01:00-01:30 €15. Tickets from €20",
-     "checked": "2026-12-23",
-     "free_list": true
-    },
-    {
-     "name": "KU",
-     "party": "Sight w/ La Guasa · doors 21:00",
-     "entry": "FREE",
-     "until": "till 23:00",
-     "top": false,
-     "vip": false,
-     "age": "18+",
-     "source": "https://site.fourvenues.com/es/fedez@ku-barcelona/events/J8Z9",
-     "source_says": "Lista Sight gratis, start of the event until 23:00; text also says general entry or €15 + 2 drinks. Ticket €15",
-     "checked": "2026-12-23",
-     "free_list": true
-    },
-    {
-     "name": "Shôko",
-     "party": "Merry Christmas · The Room",
-     "entry": "FROM €15",
-     "until": "ticket + drink · link in bio",
-     "top": false,
-     "vip": false,
-     "age": "18+",
-     "source": "https://www.friendsinbarcelona.com/event-details/the-room-at-shoko-2026-12-25-23-45",
-     "source_says": "Tonight entry is paid, from €15, 1 drink included",
-     "checked": "2026-12-23",
-     "free_list": false
-    }
-   ]
-  },
   {
    "day": "Saturday",
    "date": "26 DECEMBER",
    "iso": "2026-12-26",
-   "photo": "_DSC5623.jpg",
+   "photo": "_DSC5500.jpg",
    "venues": [
     {
      "name": "Sutton",
@@ -171,8 +24,8 @@
      "vip": true,
      "age": "23+",
      "source": "https://site.fourvenues.com/es/fedez@sutton-barcelona/events/ZCEC",
-     "source_says": "Acceso al club €25, últimas entradas. No list shown. 23+",
-     "checked": "2026-12-23",
+     "source_says": "Acceso al club €25, últimas entradas. No list shown on the page. +23",
+     "checked": "2026-12-24",
      "free_list": false,
      "confirmed": "Saturday - 26th december - special artist: Guest list, VIP girls until 1:00 AM / Sisi è free sempre fino all'1 (free until 1:00)"
     },
@@ -185,8 +38,8 @@
      "vip": false,
      "age": "21+",
      "source": "https://site.fourvenues.com/es/fedez@downtown-barcelona/events/VO8B",
-     "source_says": "Free entry until 01:00, list 21+. Tickets €15 / €20",
-     "checked": "2026-12-23",
+     "source_says": "Entrada gratis hasta la 1:00h (exclusivo +21), valid 00:00 to 01:00. Tickets €15 / €20 + 1 drink",
+     "checked": "2026-12-24",
      "free_list": true
     },
     {
@@ -198,21 +51,8 @@
      "vip": false,
      "age": "18+",
      "source": "https://site.fourvenues.com/es/fedez@twenties-barcelona/events/HBYG",
-     "source_says": "Entrada gratis 1h, €0 (site: before 1:00). Tickets from €18",
-     "checked": "2026-12-23",
-     "free_list": true
-    },
-    {
-     "name": "KU",
-     "party": "Ku Saturdays",
-     "entry": "FREE",
-     "until": "till 1:00",
-     "top": false,
-     "vip": false,
-     "age": "18+",
-     "source": "https://site.fourvenues.com/es/fedez@ku-barcelona/events/4DZE",
-     "source_says": "Lista Pegao gratis, 00:00 to 01:00, 18+. Early access €15, general €20",
-     "checked": "2026-12-23",
+     "source_says": "Entrada gratis 1h, €0 (event starts 00:00, so until 1:00). Tickets from €18, 1 drink. +18",
+     "checked": "2026-12-24",
      "free_list": true
     },
     {
@@ -225,7 +65,7 @@
      "age": "18+",
      "source": "https://www.friendsinbarcelona.com/event-details/pure-shoko-2026-12-26-23-45",
      "source_says": "Tonight entry is paid, from €15, 1 drink included",
-     "checked": "2026-12-23",
+     "checked": "2026-12-24",
      "free_list": false
     }
    ]
@@ -234,7 +74,7 @@
    "day": "Sunday",
    "date": "27 DECEMBER",
    "iso": "2026-12-27",
-   "photo": "_DSC0175.jpg",
+   "photo": "_DSC8681.jpg",
    "venues": [
     {
      "name": "Opium dinner",
@@ -245,8 +85,8 @@
      "vip": false,
      "age": "18+",
      "source": "https://site.fourvenues.com/es/fedez@opium-barcelona/events/0DMD",
-     "source_says": "Free dinner + club access list, gratis, 18+, arrive from 21:30, sushi dinner + 1 drink",
-     "checked": "2026-12-23",
+     "source_says": "Free dinner + club access list: gratis, +18, sushi dinner + 1 drink, recommended arrival 21:30-22:00, latest 22:30",
+     "checked": "2026-12-24",
      "free_list": true
     },
     {
@@ -259,7 +99,7 @@
      "age": "18+",
      "source": "https://site.fourvenues.com/es/fedez@opium-barcelona/events/T5HB",
      "source_says": "Lista free hasta la 1 (until 01:00), 18+. Ticket €15",
-     "checked": "2026-12-23",
+     "checked": "2026-12-24",
      "free_list": true
     },
     {
@@ -272,7 +112,7 @@
      "age": "18+",
      "source": "https://www.friendsinbarcelona.com/event-details/level-up-at-shoko-2026-12-27-23-45",
      "source_says": "Free entry before 1:00 with the F3DEZ list",
-     "checked": "2026-12-23",
+     "checked": "2026-12-24",
      "free_list": true
     },
     {
@@ -285,7 +125,7 @@
      "age": "18+",
      "source": "https://site.fourvenues.com/es/fedez@ku-barcelona/events/5HGT",
      "source_says": "General admission €15, valid until 02:30. No free list",
-     "checked": "2026-12-23",
+     "checked": "2026-12-24",
      "free_list": false
     },
     {
@@ -298,7 +138,7 @@
      "age": "21+",
      "source": "https://www.friendsinbarcelona.com/event-details/carry-on-at-w-hotel-noxe-free-entry-2026-12-27-23-30",
      "source_says": "Free entry before 1:30 with the F3DEZ list. 21+ only",
-     "checked": "2026-12-23",
+     "checked": "2026-12-24",
      "free_list": true
     }
    ]
