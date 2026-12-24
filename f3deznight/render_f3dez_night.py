@@ -1,5 +1,7 @@
 """F3DEZ GUESTLIST weekly nightlife carousel (@barcelonanightlife_f3dez).
 Usage: python3 render_f3dez_night.py week.json out_dir/
+Styles, "layout" in week.json: pass (default, ticket), photo (black agenda), paper (off-white agenda),
+spot (one club per slide), album (full photos from "album", then the nights). All but pass need "cover_title".
 Slides: cover (iridescent, chrome logo) · one slide per day (B/W photo + violet) · guestlist flyer.
 """
 import json, sys, html, pathlib
@@ -132,6 +134,109 @@ def daytime_slide(items):
       <div class="bar" style="color:#E59BFF;flex-direction:column;align-items:flex-start;gap:10px;margin-top:22px"><span>FOLLOW FOR ALL DAY PLANS</span><span style="font-family:I;font-weight:800;font-size:30px;letter-spacing:.02em;color:#fff;line-height:1.45">@f3dezbarcelona<br>@erasmusexchangebarcelona</span></div></div></div>""", "drk")
 
 
+# --- photo, paper, spot, album: styles that keep consecutive posts from looking the same ---
+PAPER = "#F4F1EA"
+
+
+def bg(name, focus):
+    return f"background:url('{(ROOT / 'photos' / name).as_uri()}') center {focus}/cover no-repeat"
+
+
+def venue_meta(v):
+    return " · ".join(x for x in [v.get("party", ""), v.get("age", "18+"), "girls VIP" if v.get("vip") else ""] if x)
+
+
+def venue_rows(d, size, fg, sub, line):
+    return "".join(
+        f'<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:13px 0;border-top:2px solid {line}">'
+        f'<div style="min-width:0"><div style="font-family:A;font-size:{size}px;line-height:1.08;color:{fg}">{e(v["name"])}</div>'
+        f'<div style="font-weight:600;font-size:23px;color:{sub};margin-top:4px">{e(venue_meta(v))}</div></div>'
+        f'<div style="text-align:right;flex-shrink:0;max-width:430px"><div style="font-family:A;font-size:{size - 8}px;line-height:1.08;color:{fg}">{e(v["entry"].capitalize())}</div>'
+        f'<div style="font-weight:600;font-size:23px;color:{sub};margin-top:4px">{e(v.get("until", ""))}</div></div></div>' for v in d["venues"])
+
+
+def photo_cover(w):
+    return page(f"""<div style="position:absolute;inset:0;{bg(w['cover_photos'][0], w.get('cover_focus', '10%'))}"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,#0005 0%,transparent 25%,transparent 45%,#000c 100%)"></div>
+      <img src="{LOGO}" style="position:absolute;left:56px;top:56px;width:210px">
+      <div style="position:absolute;left:60px;right:60px;bottom:70px;color:#fff">
+      <div style="font-family:A;font-size:128px;line-height:1.02">{e(w['cover_title'])}</div>
+      <div style="font-weight:600;font-size:36px;margin-top:26px">{e(w.get('cover_sub', w['range_short']))}</div></div>""")
+
+
+def photo_day(d):
+    h = {1: 960, 2: 850, 3: 740, 4: 630}.get(len(d["venues"]), 520)
+    return page(f"""<div style="position:absolute;left:0;right:0;top:0;height:{h}px;{bg(d['photo'], d.get('focus', '50%'))}"></div>
+      <div style="position:absolute;left:0;right:0;top:{h}px;bottom:0;background:{INK};padding:30px 60px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;color:#fff;margin-bottom:22px">
+      <span style="font-family:A;font-size:92px;line-height:1">{e(d['day'])}</span><span style="font-weight:600;font-size:30px;color:{LILAC}">{e(d['date'])}</span></div>
+      {venue_rows(d, 48, '#fff', '#ffffffb0', '#ffffff2a')}</div>""")
+
+
+def paper_cover(w):
+    return page(f"""<div style="position:absolute;inset:0;background:{PAPER};color:{INK};padding:60px;display:flex;flex-direction:column">
+      <div style="font-family:A;font-size:136px;line-height:1.02">{e(w['cover_title'])}</div>
+      <div style="font-weight:600;font-size:34px;margin-top:22px">{e(w.get('cover_sub', w['range_short']))}</div>
+      <div style="flex:1;margin-top:40px;{bg(w['cover_photos'][0], w.get('cover_focus', '50%'))}"></div>
+      <img src="{LOGO}" style="position:absolute;right:84px;bottom:84px;width:200px"></div>""")
+
+
+def paper_day(d):
+    return page(f"""<div style="position:absolute;inset:0;background:{PAPER};color:{INK};padding:60px">
+      <div style="display:flex;justify-content:space-between;height:{640 if len(d['venues']) < 5 else 520}px">
+      <div style="width:470px"><div style="font-family:A;font-size:112px;line-height:1">{e(d['day'])}</div>
+      <div style="font-weight:800;font-size:30px;margin-top:16px;color:{VIOLET}">{e(d['date'])}</div>
+      <div style="font-weight:600;font-size:32px;line-height:1.4;margin-top:28px;padding-right:20px">{e(d.get('note', ''))}</div></div>
+      <div style="width:450px;height:100%;{bg(d['photo'], d.get('focus', '30%'))}"></div></div>
+      <div style="margin-top:36px">{venue_rows(d, 52, INK, '#0C0B10b0', '#0C0B1030')}</div></div>""")
+
+
+def spot_cover(w):
+    """Lilac block with a very big headline, photo strip below."""
+    strip = "".join(f'<div style="flex:1;{bg(n, "35%")}"></div>' for n in w["cover_photos"][:3])
+    return page(f"""<div style="position:absolute;inset:0;background:{LILAC};color:{INK};display:flex;flex-direction:column">
+      <div style="padding:56px 60px 44px"><img src="{LOGO}" style="width:190px;display:block;margin-bottom:34px">
+      <div style="font-family:A;font-size:158px;line-height:1">{e(w['cover_title'])}</div>
+      <div style="font-weight:800;font-size:34px;margin-top:24px">{e(w.get('cover_sub', w['range_short']))}</div></div>
+      <div style="flex:1;display:flex">{strip}</div></div>""")
+
+
+def spot_venue(d, v):
+    """One club: photo on top, club name, price on a lilac band."""
+    return page(f"""<div style="position:absolute;inset:0;background:{INK};color:#fff">
+      <div style="position:absolute;left:0;right:0;top:0;height:760px;{bg(v['photo'], v.get('focus', '35%'))}"></div>
+      <div style="position:absolute;left:0;top:0;background:{LILAC};color:{INK};font-weight:800;font-size:34px;padding:22px 34px">{e(d['day'])} {e(d['date'])}</div>
+      <div style="position:absolute;left:60px;right:60px;top:800px">
+      <div style="font-family:A;font-size:150px;line-height:1">{e(v['name'])}</div>
+      <div style="font-weight:600;font-size:36px;margin-top:14px;color:#ffffffc0">{e(venue_meta(v))}</div></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;background:{LILAC};color:{INK};padding:26px 60px 32px;display:flex;justify-content:space-between;align-items:center;gap:30px">
+      <span style="font-family:A;font-size:100px;line-height:1.05">{e(v['entry'].capitalize())}</span>
+      <span style="font-weight:800;font-size:36px;text-align:right">{e(v.get('until', ''))}</span></div></div>""")
+
+
+def album_photo(p):
+    """One real photo, nothing over it but a short line if there is one."""
+    line = (f'<div style="position:absolute;left:0;bottom:70px;background:{PAPER};color:{INK};font-weight:800;font-size:36px;padding:20px 34px">{e(p["text"])}</div>'
+            if p.get("text") else "")
+    return page(f"""<div style="position:absolute;inset:0;{bg(p['photo'], p.get('focus', '10%'))}"></div>{line}""")
+
+
+def styled_slides(w):
+    """Cover and content slides of the chosen style, or None for the pass style."""
+    layout = w.get("layout", "pass")
+    if layout == "photo":
+        return [photo_cover(w)] + [photo_day(d) for d in w["days"]]
+    if layout == "paper":
+        return [paper_cover(w)] + [paper_day(d) for d in w["days"]]
+    if layout == "spot":
+        return [spot_cover(w)] + [spot_venue(d, v) for d in w["days"] for v in d["venues"]]
+    if layout == "album":
+        return [photo_cover(w)] + [album_photo(p) for p in w["album"]] + [photo_day(d) for d in w["days"]]
+    if layout != "pass":
+        sys.exit(f"unknown layout: {layout}")
+    return None
+
+
 def main(src, out):
     w = json.loads(pathlib.Path(src).read_text())
     out = pathlib.Path(out).resolve(); out.mkdir(parents=True, exist_ok=True)
@@ -150,7 +255,11 @@ def main(src, out):
         <div style="margin-top:40px;background:{pillbg};color:{pillfg};border-radius:60px;padding:22px 44px;font-family:U;font-weight:800;font-size:40px">{e(w['range_short'])}</div>
         <div style="display:flex;gap:28px;margin-top:80px">{pols}</div>
         <div class="sp" style="font-size:22px;margin-top:70px">{e(foot)}</div></div>""", "drk" if dark else "iri")]
-    slides += [day_slide(d, i, nd) for i, d in enumerate(w["days"], 1)]
+    styled = styled_slides(w)
+    if styled:
+        slides = styled
+    else:
+        slides += [day_slide(d, i, nd) for i, d in enumerate(w["days"], 1)]
     if w.get("daytime"):
         slides.append(daytime_slide(w["daytime"]))
     steps = [("01", "Join our channel", "F3DEZ GUESTLIST · tap our profile, it's right under the bio"),
@@ -163,7 +272,7 @@ def main(src, out):
       <div class="rows dk" style="margin-top:40px">{st}</div>
       <div class="bar" style="color:#E59BFF"><span>ALL INFO IN THE CHANNEL · LINK IN BIO</span><img src="{LOGO}" style="width:200px"></div></div></div>""", "drk")
     # Instagram API carousels max 10 slides: if the separate how-to slide doesn't fit, its 3 steps go on the flyer.
-    merged = len(slides) + 2 > 10
+    merged = bool(styled) or len(slides) + 2 > 10
     if not merged:
         slides.append(howto)
     mini = "".join(f'<div style="display:flex;gap:22px;align-items:baseline;text-align:left"><span style="font-family:A;font-size:44px;color:{VIOLET};min-width:60px">{a}</span><span style="font-weight:800;font-size:26px;line-height:1.3;text-transform:uppercase">{e(b)}<br><span style="font-weight:600;text-transform:none;font-size:22px;color:{DEEP}cc">{e(c)}</span></span></div>' for a, b, c in steps[:2] + [("03", "At the door", "Show this screenshot and arrive before the free-entry time")])

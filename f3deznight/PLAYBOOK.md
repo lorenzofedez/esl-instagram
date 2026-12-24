@@ -25,9 +25,16 @@ Cover: light iridescent, chrome F3DEZ logo, date pill, 3 polaroids. Day slides: 
 
 ## Automatic posts (Mon, Thu, Sat, start 18:11 Madrid, no approval step)
 Folder: f3deznight/posts/<today YYYY-MM-DD>/ with week.json, caption.txt, sources.md. If it already has caption.txt, stop.
-- Mon "This week": one slide per night, Monday to Sunday.
-- Thu "Weekend": Fri, Sat, Sun in more depth (cover_kicker "weekend guestlist"). Different photos and hook from Monday's post.
-- Sat: the next holiday or special nights in the coming 10 days (New Year's Eve, Reyes, Carnival, Sant Joan, bank-holiday eves...), one slide per night. No special nights: a guide with 3–4 themed slides for the coming week (e.g. DINNERS, GIRLS VIP, 21+, TARDEO), one theme per slide in "day" (max 9 letters) and "date" as subtitle.
+- Mon, guide of the week, "layout": "paper": one slide per night, Monday to Sunday (max 8 content slides).
+- Thu, real photos of the nights, "layout": "album": cover, 3-4 full photos ("album": [{"photo": ...}]), then Fri, Sat, Sun.
+- Sat, one single night, "layout": "spot": one slide per club, each venue with its own "photo". Pick the next important night of the coming 10 days (New Year's Eve, Reyes, Carnival, Sant Joan, bank-holiday eves...), or the strongest normal night of the coming week. If Lorenzo has not answered about an important night, use a normal night.
+- Spare styles: "photo" (black agenda) and "pass" (the old ticket): use one now and then instead of the usual style, at most once every two weeks.
+
+### Every post must look different (Lorenzo, 24 Dec 2026)
+- build.py stops a post with the same layout or cover photo as the previous one. Change the post, not the check.
+- paper, album, spot and photo need "cover_title": max 7 words, said like a person, true for that post. Optional "cover_sub", "cover_focus"/"focus" (vertical crop, "0%" top to "100%" bottom), "note" per night (paper) with a real fact.
+- Photos: real event photos only, sharp, faces visible, people looking good. Best: 0175 0511 0623 0698 0772 0808 2383 2403 2954 5551 5560 5566 5578 5623 8321 8681. Avoid 0090 0300 0345 5470 5500 5530 5588 5595. Never put a photo that shows one club's name under another club, and never say a photo is from a date or club you do not know. No cut-off F3DEZ watermark at the edge.
+- Captions: change the opening, the order and the length each time. Do not reuse the last caption as a form. Always say how to get in.
 
 ### Reading the events
 friendsinbarcelona.com/nightlife shows only the first 18 events, so read them all with the Wix connector (read only, never change the site):
@@ -47,7 +54,7 @@ ExecuteWixAPI, siteId 62e36de2-d950-4707-a658-a76ce466795a, POST https://www.wix
 ### Building
 - Max 5 venues per slide. With 5 venues only one "top": true, or the bottom bar is cut.
 - Prices: "FROM €15" when the page says "from".
-- 2 to 10 slides. Rotate photos: not the same cover or day photos as the last two posts.
+- 2 to 10 slides. Prefer photos not used in the previous post.
 - "daytime" slide only with sessions confirmed for that week (see the latest f3dez/posts/*/sources.md).
 - In a new container: pip install playwright pillow. Look at every slide before pushing.
 - Push to main publishes the post. Check the "Publish weekly carousel" run log for "PUBLISHED: <link>". After a failure, do not push again blindly.

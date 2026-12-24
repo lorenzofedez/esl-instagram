@@ -13,6 +13,29 @@ ROOT = pathlib.Path(__file__).parent.resolve()
 OWN = "barcelonanightlife_f3dez"
 
 
+def photos_of(week):
+    names = list(week["cover_photos"]) + [p["photo"] for p in week.get("album", [])]
+    names += [d["photo"] for d in week["days"] if "photo" in d]
+    return names + [v["photo"] for d in week["days"] for v in d["venues"] if "photo" in v]
+
+
+def check_variety(folder, week):
+    """The post must not repeat the previous post's style or cover, nor use a photo twice."""
+    problems = []
+    names = photos_of(week)
+    twice = sorted({n for n in names if names.count(n) > 1})
+    if week.get("layout") != "spot" and twice:
+        problems.append(f"photos used twice: {', '.join(twice)}")
+    earlier = sorted(p for p in folder.parent.glob("*/week.json") if p.parent.name < folder.name and (p.parent / "caption.txt").exists())
+    if earlier:
+        last = json.loads(earlier[-1].read_text())
+        if week.get("layout", "pass") == last.get("layout", "pass"):
+            problems.append(f"same layout as the previous post ({earlier[-1].parent.name})")
+        if set(week["cover_photos"]) & set(last["cover_photos"]):
+            problems.append("cover photo already on the previous post's cover")
+    return problems
+
+
 def main(week_json):
     src = pathlib.Path(week_json).resolve(); folder = src.parent
     if not ((folder / "caption.txt").exists() or (folder / "caption.ready").exists()):
@@ -21,6 +44,9 @@ def main(week_json):
     if problems:
         sys.exit("prices not verified:\n- " + "\n- ".join(problems))
     week = json.loads(src.read_text())
+    problems = check_variety(folder, week)
+    if problems:
+        sys.exit("too similar to the last post:\n- " + "\n- ".join(problems))
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run([sys.executable, str(ROOT / "render_f3dez_night.py"), str(src), tmp], check=True, cwd=ROOT)
         pngs = sorted(pathlib.Path(tmp).glob("slide_*.png"))
@@ -31,9 +57,12 @@ def main(week_json):
         for p in pngs:
             Image.open(p).convert("RGB").save(folder / (p.stem + ".jpg"), quality=92)
     tags = {}
-    for n, d in enumerate(week["days"], 2):  # slide 1 = cover, then one slide per day
+    # slide 1 = cover, then the album photos, then one slide per day (spot: one per club)
+    groups = [[v] for d in week["days"] for v in d["venues"]] if week.get("layout") == "spot" else [d["venues"] for d in week["days"]]
+    first = 2 + (len(week["album"]) if week.get("layout") == "album" else 0)
+    for n, venues in enumerate(groups, first):
         hs = []
-        for v in d["venues"]:
+        for v in venues:
             h = (v.get("ig") or "").strip().lstrip("@").lower()
             if h and h != OWN and h not in hs:
                 hs.append(h)
