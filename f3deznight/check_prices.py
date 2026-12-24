@@ -9,10 +9,11 @@ Every day in week.json needs "iso" (YYYY-MM-DD, the evening the night starts), a
   "free_list"    true only when that page has a free list for that night
 Write times as 1:00 or 01:00.
 
-exceptions.json holds the nights that are free with the F3DEZ list by internal agreement, even when the
-page shows tickets only. Only Lorenzo's own words go there. An entry has "date" (one night), "weekday"
-(e.g. "Friday") or neither (every night). On special nights only an entry with that exact date counts,
-and New Year's Eve and Halloween are always paid without one.
+Sutton, Downtown, Twenties and KU are normally free with the F3DEZ flyer (Lorenzo, 24 Dec 2026), even when
+Fourvenues shows tickets only. If the page has no free list for one of them, Lorenzo must be asked about
+that night. answers.json holds what he replied, in his own words, one entry per club and night:
+  {"club", "date": "YYYY-MM-DD", "free": true/false, "until": "1:00", "conditions", "words", "said"}
+His answer wins over the page. New Year's Eve and Halloween are always paid unless he says otherwise.
 """
 import datetime
 import json
@@ -25,10 +26,9 @@ from zoneinfo import ZoneInfo
 # The two links Lorenzo gave for prices (24 Dec 2026), on special nights too.
 FOURVENUES = "fourvenues.com"
 NOTIKUMI = "notikumi.com"
-EXCEPTIONS = pathlib.Path(__file__).parent / "exceptions.json"
+ANSWERS = pathlib.Path(__file__).parent / "answers.json"
+USUALLY_FREE = ("sutton", "downtown", "twenties", "ku")
 PAID_PARTIES = {(12, 31), (10, 31)}
-SPECIAL = PAID_PARTIES | {(12, 24), (12, 25), (1, 1), (1, 5), (6, 23)}
-SOLD_OUT = re.compile(r"sold\s*out|agotad[oa]", re.I)
 NOT_FREE = re.compile(r"\b(no|not|non è|non e|without|senza|sin|niente)\s+(a\s+)?(free|gratis|gratuit[ao])\b", re.I)
 FREE_WORDS = re.compile(r"\b(free|gratis|gratuita?)\b|(?<!\d)0\s?€|€\s?0(?!\d)", re.I)
 
@@ -46,20 +46,14 @@ def times(text):
     return {f"{int(h)}:{m}" for h, m in re.findall(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)", text)}
 
 
-def find_exception(name, night, exceptions):
-    ours = [e for e in exceptions if name.lower().startswith(e["club"].lower())]
-    for e in ours:
-        if e["date"] == night.isoformat():
-            return e
-    if (night.month, night.day) in SPECIAL:
-        return None
-    for e in ours:
-        if not e["date"] and e["weekday"] in ("", night.strftime("%A")):
-            return e
+def find_answer(name, night, answers):
+    for a in answers:
+        if name.startswith(a["club"].lower()) and a["date"] == night.isoformat():
+            return a
     return None
 
 
-def check_venue(venue, night, exceptions, today):
+def check_venue(venue, night, answers, today):
     problems = []
     name = venue["name"].lower()
     allowed = NOTIKUMI if name.startswith("shôko") else FOURVENUES
@@ -72,8 +66,8 @@ def check_venue(venue, night, exceptions, today):
     except ValueError:
         problems.append("no check date")
     says = venue.get("source_says", "").strip()
-    exception = find_exception(name, night, exceptions)
-    known = f"{says} {exception['free_until']} {exception['conditions']}" if exception else says
+    answer = find_answer(name, night, answers)
+    known = f"{says} {answer['until']} {answer['conditions']}" if answer else says
     entry, until = venue["entry"], venue.get("until", "")
     if not says:
         problems.append("no entry conditions copied from the source")
@@ -82,20 +76,23 @@ def check_venue(venue, night, exceptions, today):
             problems.append(f"price {price} is not in the source text")
     for time in times(until) - times(known):
         problems.append(f"time {time} is not in the source text")
-    if "free" in f"{entry} {until}".lower():
-        paid_party = (night.month, night.day) in PAID_PARTIES
-        free_list = venue.get("free_list") is True and says_free(says) and not paid_party
-        if not (exception or free_list):
-            problems.append("post says free, but the source has no free list and Lorenzo gave no exception")
-        elif not free_list and not exception["date"] and SOLD_OUT.search(says):
-            problems.append("post says free, but the source says sold out")
+    post_free = "free" in f"{entry} {until}".lower()
+    paid_party = (night.month, night.day) in PAID_PARTIES
+    free_list = venue.get("free_list") is True and says_free(says) and not paid_party
+    if answer:
+        if post_free != answer["free"]:
+            problems.append(f"post does not match Lorenzo's answer: {answer['words']}")
+    elif post_free and not free_list:
+        problems.append("post says free, but the source has no free list and Lorenzo has not confirmed it")
+    elif not post_free and not paid_party and name.split()[0] in USUALLY_FREE:
+        problems.append("normally free with the flyer, but shown as paid: ask Lorenzo about this night")
     return problems
 
 
 def check(folder, today=None):
     today = today or datetime.datetime.now(ZoneInfo("Europe/Madrid")).date()
     week = json.loads((pathlib.Path(folder) / "week.json").read_text(encoding="utf-8"))
-    exceptions = json.loads(EXCEPTIONS.read_text(encoding="utf-8"))
+    answers = json.loads(ANSWERS.read_text(encoding="utf-8"))
     problems = []
     for day in week["days"]:
         try:
@@ -106,7 +103,7 @@ def check(folder, today=None):
         if not re.search(rf"(?<!\d){night.day}(?!\d)", day["date"]):
             problems.append(f"{day['day']}: slide says {day['date']}, iso says {night}")
         for venue in day["venues"]:
-            problems += [f"{night} {venue['name']}: {p}" for p in check_venue(venue, night, exceptions, today)]
+            problems += [f"{night} {venue['name']}: {p}" for p in check_venue(venue, night, answers, today)]
     return problems
 
 
