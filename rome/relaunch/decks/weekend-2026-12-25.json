@@ -1,0 +1,28 @@
+{
+ "look": "v2",
+ "slides": [
+  {"kind": "cover", "photo": "rome/relaunch/photos/via-conciliazione.jpg", "pos": "50% 55%",
+   "sticker": "25 – 27 december",
+   "title": "this weekend in Rome: *3 things to know*",
+   "note": "staying in Rome for Christmas? →"},
+  {"kind": "full", "n": 1, "photo": "rome/relaunch/photos/stpeters-christmas-tree.jpg", "pos": "55% 50%",
+   "title": "100 nativity scenes, *free*",
+   "body": "Under Bernini's colonnade in St Peter's Square, from 10:00 every day, until 8 January.",
+   "note": "the big tree and nativity are right next to it"},
+  {"kind": "split", "n": 2, "photo": "rome/relaunch/photos/street-bus-crossing.jpg", "pos": "50% 55%",
+   "title": "free *Christmas buses*",
+   "body": "Free1: Termini to Largo Chigi. Free2: Ostiense to Largo Chigi. Every day, 9:00 to 21:00, until 6 January.",
+   "tip": "perfect for the shops on Via del Corso"},
+  {"kind": "bubble", "n": 3, "photo": "rome/relaunch/photos/metro-station-people.jpg", "pos": "50% 50%", "say_top": 900,
+   "say_label": "sat 26 december",
+   "title": "check the *holiday timetable*",
+   "say": "metro open until 1:30",
+   "body": "Santo Stefano is a public holiday. Today (25th) buses and metro stop at 21:00."},
+  {"kind": "summary",
+   "title": "your Christmas weekend",
+   "items": ["100 nativity scenes at St Peter's: free", "Free1 + Free2 buses: free, 9:00 to 21:00", "Sat 26: metro until 1:30"],
+   "cta_title": "spending the holidays in Rome?",
+   "cta": "Find other students who stayed too: our Rome community is in the link in bio.",
+   "note": "buon Natale from Erasmus Roma"}
+ ]
+}
