@@ -221,6 +221,19 @@ def album_photo(p):
     return page(f"""<div style="position:absolute;inset:0;{bg(p['photo'], p.get('focus', '10%'))}"></div>{line}""")
 
 
+def tickets_slide(w):
+    """Last slide for a night with no free entry ("last_slide": "tickets"): the flyer would be wrong at the door."""
+    rows = "".join(
+        f'<div style="display:flex;gap:30px;align-items:baseline;padding:30px 0;border-top:3px solid {INK}">'
+        f'<span style="font-family:A;font-size:70px;min-width:60px">{i}</span>'
+        f'<span style="font-weight:800;font-size:38px;line-height:1.3">{e(t)}</span></div>' for i, t in enumerate(w["ticket_steps"], 1))
+    return page(f"""<div style="position:absolute;inset:0;background:{LILAC};color:{INK};padding:70px 60px">
+      <img src="{LOGO}" style="width:190px;display:block;margin-bottom:40px">
+      <div style="font-family:A;font-size:128px;line-height:1.02">{e(w['ticket_title'])}</div>
+      <div style="margin-top:56px">{rows}</div>
+      <div style="position:absolute;left:60px;right:60px;bottom:70px;font-weight:600;font-size:32px;line-height:1.35">{e(w['ticket_note'])}</div></div>""")
+
+
 def styled_slides(w):
     """Cover and content slides of the chosen style, or None for the pass style."""
     layout = w.get("layout", "pass")
@@ -276,7 +289,9 @@ def main(src, out):
     if not merged:
         slides.append(howto)
     mini = "".join(f'<div style="display:flex;gap:22px;align-items:baseline;text-align:left"><span style="font-family:A;font-size:44px;color:{VIOLET};min-width:60px">{a}</span><span style="font-weight:800;font-size:26px;line-height:1.3;text-transform:uppercase">{e(b)}<br><span style="font-weight:600;text-transform:none;font-size:22px;color:{DEEP}cc">{e(c)}</span></span></div>' for a, b, c in steps[:2] + [("03", "At the door", "Show this screenshot and arrive before the free-entry time")])
-    if merged:
+    if w.get("last_slide") == "tickets":
+        slides.append(tickets_slide(w))
+    elif merged:
         slides.append(page(f"""<div class="fl" style="padding-top:130px"><div class="y">You are on the</div>
         <img class="logo" src="{LOGO}" style="width:700px;margin-top:16px">
         <div class="b" style="margin-top:34px;font-size:36px">Show this screenshot at the door and say “I'm on F3DEZ guestlist”</div>

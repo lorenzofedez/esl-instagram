@@ -57,6 +57,7 @@ ExecuteWixAPI, siteId 62e36de2-d950-4707-a658-a76ce466795a, POST https://www.wix
 - Skip cancelled or sold-out nights, +16 nights, and paid nights with no price shown (Shôko excepted, see above).
 
 ### Building
+- Night with no free entry at all: "last_slide": "tickets" with "ticket_title", "ticket_steps", "ticket_note". The flyer slide would send people to the door without a ticket.
 - Max 5 venues per slide. With 5 venues only one "top": true, or the bottom bar is cut.
 - Prices: "FROM €15" when the page says "from".
 - 2 to 10 slides. Prefer photos not used in the previous post.
