@@ -1,0 +1,6 @@
+fireworks-a.jpg https://images.unsplash.com/photo-1656059806989-cb8308d9030b?w=1600&q=85&fm=jpg
+fireworks-b.jpg https://images.unsplash.com/photo-1635794743632-f023e5740c6a?w=1600&q=85&fm=jpg
+fireworks-c.jpg https://images.unsplash.com/photo-1635796568669-a854e29703d8?w=1600&q=85&fm=jpg
+mnac-fountain.jpg https://images.unsplash.com/photo-1578853031105-8025ec148ce8?w=1600&q=85&fm=jpg
+grapes-bowl.jpg https://images.unsplash.com/photo-1599819177626-b50f9dd21c9b?w=1600&q=85&fm=jpg
+grapes-table.jpg https://images.unsplash.com/photo-1637715924886-cbe4485f90b9?w=1600&q=85&fm=jpg
