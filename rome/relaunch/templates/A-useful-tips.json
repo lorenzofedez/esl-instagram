@@ -1,0 +1,13 @@
+{
+ "_how": "Template A, useful list (tips, money, transport). Copy, fill every field, keep texts short. *word* = highlight. Photos from rome/relaunch/photos/. Render: python3 rome/relaunch/render2.py <deck> <outdir>",
+ "look": "v2",
+ "slides": [
+  {"kind": "cover", "photo": "rome/relaunch/photos/PHOTO.jpg", "pos": "50% 50%", "sticker": "moving to rome?", "title": "5 things *about X*", "note": "save it for later →"},
+  {"kind": "full", "n": 1, "photo": "rome/relaunch/photos/PHOTO.jpg", "pos": "50% 50%", "title": "short *headline*", "body": "One or two short sentences with the real fact.", "note": "handwritten tip"},
+  {"kind": "polaroid", "n": 2, "photo": "rome/relaunch/photos/PHOTO.jpg", "pos": "50% 50%", "title": "short *headline*", "caption": "handwritten caption under the photo", "small": "One practical line."},
+  {"kind": "bubble", "n": 3, "photo": "rome/relaunch/photos/PHOTO.jpg", "pos": "50% 50%", "say_top": 930, "say_label": "say this", "title": "short *headline*", "say": "Italian phrase", "body": "One short sentence."},
+  {"kind": "split", "n": 4, "photo": "rome/relaunch/photos/PHOTO.jpg", "pos": "50% 50%", "title": "short *headline*", "body": "One short sentence.", "tip": "pro move: ..."},
+  {"kind": "full", "n": 5, "photo": "rome/relaunch/photos/PHOTO.jpg", "pos": "50% 50%", "title": "short *headline*", "body": "One or two short sentences.", "note": "handwritten tip"},
+  {"kind": "summary", "title": "your cheat sheet", "items": ["point 1", "point 2", "point 3", "point 4", "point 5"], "cta_title": "new in Rome?", "cta": "Our Rome student community is in the link in bio.", "note": "send it to your future flatmate"}
+ ]
+}
