@@ -45,7 +45,9 @@ jobs:
                 if [ -z "$F3DEZ_IG_USER_ID" ]; then echo "::error::F3DEZ_IG_USER_ID not set yet, cannot publish $1"; return 1; fi
                 IG_USER_ID="$F3DEZ_IG_USER_ID" python publish.py "$1" $2 ;;
               mammamia/*) IG_USER_ID="$MAMMAMIA_IG_USER_ID" python publish.py "$1" $2 ;;
-              f3deznight/*) IG_USER_ID="$NIGHT_IG_USER_ID" python publish.py "$1" $2 ;;
+              f3deznight/*)
+                if [ "$2" = "--publish" ]; then python f3deznight/check_prices.py "$1" || return 1; fi
+                IG_USER_ID="$NIGHT_IG_USER_ID" python publish.py "$1" $2 ;;
               rome/*) IG_USER_ID="$ROME_IG_USER_ID" python publish.py "$1" $2 ;;
               *) python publish.py "$1" $2 ;;
             esac

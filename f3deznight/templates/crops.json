@@ -1,0 +1,99 @@
+{
+ "night (photo on top of the slide)": {
+  "_DSC5560.jpg": {
+   "file": "_DSC5560.jpg",
+   "cx": 0.5,
+   "top": 0.29,
+   "h": 0.5
+  },
+  "_DSC0808.jpg": {
+   "file": "_DSC0808.jpg",
+   "cx": 0.5,
+   "top": 0.36,
+   "h": 0.5
+  },
+  "_DSC0511.jpg": {
+   "file": "_DSC0511.jpg",
+   "cx": 0.5,
+   "top": 0.27,
+   "h": 0.5
+  },
+  "_DSC2383.jpg": {
+   "file": "_DSC2383.jpg",
+   "cx": 0.5,
+   "top": 0.36,
+   "h": 0.5
+  },
+  "_DSC0772.jpg": {
+   "file": "_DSC0772.jpg",
+   "cx": 0.5,
+   "top": 0.4,
+   "h": 0.48
+  },
+  "_DSC2954.jpg": {
+   "file": "_DSC2954.jpg",
+   "cx": 0.5,
+   "top": 0.38,
+   "h": 0.5
+  },
+  "_DSC0175.jpg": {
+   "file": "_DSC0175.jpg",
+   "cx": 0.5,
+   "top": 0.18,
+   "h": 0.5
+  }
+ },
+ "club, album (full slide)": {
+  "_DSC8321.jpg": {
+   "file": "_DSC8321.jpg",
+   "cx": 0.5,
+   "top": 0.05,
+   "h": 0.82
+  },
+  "_DSC5551.jpg": {
+   "file": "_DSC5551.jpg",
+   "cx": 0.5,
+   "top": 0.12,
+   "h": 0.84
+  },
+  "_DSC5595.jpg": {
+   "file": "_DSC5595.jpg",
+   "cx": 0.5,
+   "top": 0.02,
+   "h": 0.84
+  },
+  "_DSC5603.jpg": {
+   "file": "_DSC5603.jpg",
+   "cx": 0.5,
+   "top": 0.1,
+   "h": 0.84
+  },
+  "_DSC8681.jpg": {
+   "file": "_DSC8681.jpg",
+   "cx": 0.5,
+   "top": 0.05,
+   "h": 0.82
+  },
+  "_DSC0698.jpg": {
+   "file": "_DSC0698.jpg",
+   "cx": 0.5,
+   "top": 0.05,
+   "h": 0.82
+  }
+ },
+ "cover": {
+  "_DSC2403.jpg": {
+   "file": "_DSC2403.jpg",
+   "cx": 0.5,
+   "top": 0,
+   "h": 0.83
+  },
+  "_DSC5623.jpg": {
+   "file": "_DSC5623.jpg",
+   "cx": 0.5,
+   "top": 0.06,
+   "h": 0.82,
+   "light": 1.0
+  }
+ }
+}

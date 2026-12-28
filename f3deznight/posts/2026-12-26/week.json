@@ -1,0 +1,119 @@
+{
+ "layout": "spot",
+ "range": "31 December",
+ "range_short": "THURSDAY 31 DECEMBER",
+ "cover_title": "Still no plan for New Year's Eve?",
+ "cover_sub": "Thursday 31 December. 6 clubs, real prices.",
+ "cover_photos": [
+  "_DSC0808.jpg",
+  "_DSC5566.jpg",
+  "_DSC2383.jpg"
+ ],
+ "last_slide": "tickets",
+ "ticket_title": "The 31st is tickets only",
+ "ticket_steps": [
+  "Tap the link in our bio",
+  "Pick your club and buy your ticket there",
+  "Bring your ticket and your ID to the door"
+ ],
+ "ticket_note": "No free list that night, in any of these clubs. Prices checked on 26 December. They go up when a release sells out.",
+ "days": [
+  {
+   "day": "Thursday",
+   "date": "31 December",
+   "iso": "2026-12-31",
+   "venues": [
+    {
+     "name": "Shôko",
+     "party": "Doors 00:30",
+     "entry": "FROM €80",
+     "until": "1 drink included",
+     "top": false,
+     "vip": false,
+     "age": "18+",
+     "photo": "_DSC0698.jpg",
+     "focus": "55%",
+     "source": "https://www.notikumi.com/2026/12/31/new-years-eve?cs=lorenzo-fedez-list-shoko-barcelona",
+     "source_says": "Entrada Anticipada + 1 Consumición €80 (almost sold out, only 34 left), then €90, €100. Cocktail + Countdown + Club Ticket (starts 10PM) €150. Opening doors 00:30",
+     "checked": "2026-12-26",
+     "free_list": false
+    },
+    {
+     "name": "Sutton",
+     "party": "00:00 to 07:00",
+     "entry": "FROM €70",
+     "until": "1 drink included",
+     "top": false,
+     "vip": false,
+     "age": "21+",
+     "photo": "_DSC2403.jpg",
+     "focus": "35%",
+     "source": "https://site.fourvenues.com/es/fedez@sutton-barcelona/events/V657",
+     "source_says": "00:00 to 07:00, +21. Releases €50 and €60 sold out, 3rd €70 last tickets, last €80. 1 drink",
+     "checked": "2026-12-26",
+     "free_list": false
+    },
+    {
+     "name": "Opium",
+     "party": "00:30 to 06:00",
+     "entry": "FROM €70",
+     "until": "drinks not included",
+     "top": false,
+     "vip": false,
+     "age": "18+",
+     "photo": "_DSC8681.jpg",
+     "focus": "45%",
+     "source": "https://site.fourvenues.com/es/fedez@opium-barcelona/events/P2LT",
+     "source_says": "00:30 to 06:00, 18+. General: €50 and €60 sold out, then €70, €80, €90, drinks not included. Early access from 23:00 €150, 12 grapes + 200 ml Moët",
+     "checked": "2026-12-26",
+     "free_list": false
+    },
+    {
+     "name": "Twenties",
+     "party": "00:00 to 07:00",
+     "entry": "FROM €45",
+     "until": "1 drink included",
+     "top": false,
+     "vip": false,
+     "age": "18+",
+     "photo": "_DSC5578.jpg",
+     "focus": "55%",
+     "source": "https://site.fourvenues.com/es/fedez@twenties-barcelona/events/ZVOJ",
+     "source_says": "00:00 to 07:00, 18+. €40 sold out, then €45, €50, 1 drink",
+     "checked": "2026-12-26",
+     "free_list": false
+    },
+    {
+     "name": "Downtown",
+     "party": "00:30 to 07:00",
+     "entry": "€40",
+     "until": "1 drink included",
+     "top": false,
+     "vip": false,
+     "age": "18+",
+     "photo": "_DSC5551.jpg",
+     "focus": "46%",
+     "source": "https://site.fourvenues.com/es/fedez@downtown-barcelona/events/5FOX",
+     "source_says": "00:30 to 07:00, +18. Entrada general 1a fase €40, 1 copa",
+     "checked": "2026-12-26",
+     "free_list": false
+    },
+    {
+     "name": "KU",
+     "party": "23:00 to 07:00",
+     "entry": "FROM €40",
+     "until": "get in before 02:30",
+     "top": false,
+     "vip": false,
+     "age": "18+",
+     "photo": "_DSC8321.jpg",
+     "focus": "46%",
+     "source": "https://site.fourvenues.com/es/fedez@ku-barcelona/events/78KX",
+     "source_says": "23:00 to 07:00, +18. Entrance €40, valid until 02:30. Early access €100 with 20 cl Moët, goodie bag, 12 grapes, almost sold out",
+     "checked": "2026-12-26",
+     "free_list": false
+    }
+   ]
+  }
+ ]
+}
