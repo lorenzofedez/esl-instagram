@@ -6,4 +6,4 @@
 - EU registration over 3 months, TIE for stays over 6 months within one month: https://www.upf.edu/en/web/barcelona/visats and https://www.barcelona.cat/internationalwelcome/en/identity-card-foreign-nationals-tie
 - The chats on slides 2 and 3 are invented examples, not real messages.
 - Photos: our own events. F3DEZ BEST FOTOS 6335, 6036, 1147.
-- To confirm: the link in bio must lead to the arrival form.
+- Checked again 28 Dec 2026: fares, T-jove rules, TIE. T-mobilitat sign-up is online: https://www.tmb.cat/en/fares-metro-bus-barcelona/t-mobilitat/how-it-works/register . The text says only "link in bio", so it is true whichever page the bio opens.
