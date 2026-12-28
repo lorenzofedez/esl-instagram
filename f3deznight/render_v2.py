@@ -3,7 +3,8 @@
 python f3deznight/render_v2.py f3deznight/posts/<date>/week.json <out_dir>
 
 cover.style: full photo with a stacked headline ("low" = photo stays bright on top, "full" = photo dimmed all over).
-Slides: one per club when there is one day, otherwise one per night.
+Slides: cover, optional "album" photos, then one per club when there is one day, otherwise one per night, then "last".
+Size and photo height adapt to the number of clubs. Examples and tested photo crops: f3deznight/templates/.
 Photo crop: {"file","cx","top","h"}: centre x and top/height as a share of the photo.
 Keep top+h at 0.87 or less on photos that carry the old watermark.
 """
@@ -83,19 +84,29 @@ def club(v, i):
             f'<p style="font-size:38px;margin:18px 0 30px;font-weight:500">{esc(v["line"])}</p>'
             f'<div style="display:flex;border-top:2px solid #4a3d48;padding-top:26px">{facts}</div></div>')
 
+def short(v):
+    t = v["until"].replace("till", "until")
+    for a, b in ((" with our flyer", ""), (" with the F3DEZ list", ""), ("get in before", "before"), ("drinks not included", "no drink")):
+        t = t.replace(a, b)
+    return t
+
+def album(a):
+    """A real photo on its own, no text."""
+    return photo(a["crop"], 0, 0, W, HT, 0, shade([(.4, 0), (0, 18), (0, 100)])) + logo(60, 56, 250)
+
 def night(d, i):
     """Photo on top, the day over its lower edge, clubs and prices on black."""
     vs = d["venues"]
-    ph = d.get("photo_h", 700)
+    ph = d.get("photo_h", {1: 860, 2: 800, 3: 760, 4: 690}.get(len(vs), 620))
     r = ""
     for v in vs:
         pr = esc(v["entry"]).replace("FROM ", '<span style="font-family:DM;font-size:28px;font-weight:600;text-transform:none">from </span>')
         r += (f'<div class="row" style="flex:1"><div style="display:flex;align-items:center;gap:20px"><span class="t" style="font-size:72px">{esc(v["name"])}</span>'
               f'<span style="font-size:31px;font-weight:600;color:{SIL};margin-top:14px">{esc(v["age"])}</span></div>'
-              f'<div style="text-align:right"><div class="t" style="font-size:62px;line-height:1.1;color:{P}">{pr}</div><p style="font-size:31px;line-height:1.1;color:{SIL};font-weight:500">{esc(v["short"])}</p></div></div>')
+              f'<div style="text-align:right"><div class="t" style="font-size:62px;line-height:1.1;color:{P}">{pr}</div><p style="font-size:31px;line-height:1.1;color:{SIL};font-weight:500">{esc(short(v))}</p></div></div>')
     col = P if d.get("accent") else PAP
-    size = d.get("size", 200)
-    return (photo(d["crop"], 0, 0, W, ph, 0, shade([(.4, 0), (0, 22), (0, 48), (.7, 80), (1, 100)])) + logo(60, 52, 250)
+    size = d.get("size", {8: 184, 9: 152}.get(len(d["day"]), 200))
+    return (photo(d["crop"], 0, 0, W, ph, 0, shade([(.4, 0), (0, 22), (0, 48), (.7, 80), (1, 97), (1, 100)])) + logo(60, 52, 250)
             + f'<div class="a t" style="left:60px;top:{ph-int(size*1.02)}px;font-size:{size}px;color:{col};white-space:nowrap">{esc(d["day"])}</div>'
             f'<div class="a" style="right:64px;top:{ph-84}px;font-size:36px;font-weight:600;color:{PAP}">{esc(d["date"])}</div>'
             f'<div class="a" style="left:64px;right:64px;top:{ph+22}px;bottom:104px;display:flex;flex-direction:column;color:{PAP}">{r}</div>'
@@ -117,7 +128,7 @@ def halo(inner):
             f'<div class="a" style="left:0;top:0;width:1080px;height:1350px;transform:translate(54px,67.5px) scale(.9);transform-origin:0 0;border-radius:44px;overflow:hidden;background:#100b0d">{inner}</div>')
 
 def slides(w):
-    s = [cover(w)]
+    s = [cover(w)] + [album(a) for a in w.get("album", [])]
     if len(w["days"]) == 1:
         s += [club(v, i) for i, v in enumerate(w["days"][0]["venues"])]
     else:
