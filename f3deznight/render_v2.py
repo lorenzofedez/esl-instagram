@@ -1,8 +1,8 @@
-"""F3DEZ nightlife carousels, look of 28 Dec 2026 (black, F3DEZ purple, light panels, heavy condensed type).
+"""F3DEZ nightlife carousels, look of 28 Dec 2026 (black, F3DEZ purple, full warm photos, heavy condensed type, no light panels).
 
 python f3deznight/render_v2.py f3deznight/posts/<date>/week.json <out_dir>
 
-cover.style: "photo" (full photo, headline at the bottom) or "type" (black, stacked headline).
+cover.style: full photo with a stacked headline ("low" = photo stays bright on top, "full" = photo dimmed all over).
 Slides: one per club when there is one day, otherwise one per night.
 Photo crop: {"file","cx","top","h"}: centre x and top/height as a share of the photo.
 Keep top+h at 0.87 or less on photos that carry the old watermark.
@@ -28,10 +28,10 @@ body{width:1080px;height:1350px;background:#100b0d;color:#fff;font-family:DM;pos
 .ph{position:absolute;overflow:hidden;background:#000}
 .ph img{position:absolute;inset:0;width:100%;height:100%}
 .ph i{position:absolute;inset:0;mix-blend-mode:color;background:#8d63e6}
-.row{display:flex;justify-content:space-between;align-items:center;border-top:2px solid #1b1416}
+.row{display:flex;justify-content:space-between;align-items:center;border-top:2px solid #3a2f38}
 .row:first-child{border-top:0}
 """
-P, INK, SIL, PAP = "#b07be6", "#1b1416", "#f1e7db", "#f8f0e5"
+P, INK, SIL, PAP = "#b07be6", "#1b1416", "#cfc6bf", "#f7f3ee"
 LOGO = "data:image/png;base64," + b64((H / "logo_guestlist.png").read_bytes())
 
 def logo(x, y, w):
@@ -54,78 +54,67 @@ def photo(p, x, y, w, h, tint=0, extra=""):
     return (f'<div class="ph" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">'
             f'<img src="data:image/jpeg;base64,{b64(b.getvalue())}"><i style="opacity:{tint}"></i>{extra}</div>')
 
+def shade(stops):
+    g = ",".join(f"rgba(16,11,13,{a}) {y}%" for a, y in stops)
+    return f'<b style="position:absolute;inset:0;background:linear-gradient(180deg,{g})"></b>'
+
 def cover(w):
     c = w["cover"]
-    if c["style"] == "photo":
-        shade = '<b style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,13,.5) 0,rgba(16,11,13,.12) 28%,rgba(16,11,13,.25) 50%,rgba(16,11,13,.93) 84%)"></b>'
-        l1, l2 = c["title"]
-        return (photo(c["photo"], 0, 0, W, HT, c.get("tint", 0), shade) + logo(W - 64 - 370, 64, 370)
-                + f'<div class="a" style="left:64px;right:64px;bottom:88px"><div class="t" style="font-size:{c.get("size",196)}px">{esc(l1)}<br><span style="color:{P}">{esc(l2)}</span></div>'
-                f'<p style="font-size:38px;line-height:1.35;margin-top:30px;color:#fff;font-weight:500">{esc(c["sub"])}</p></div>')
-    out = ""
+    sh = {"low": [(.45, 0), (.05, 22), (.2, 42), (.9, 72), (1, 100)], "full": [(.62, 0), (.62, 70), (.95, 100)]}[c["style"]]
+    out = photo(c["photo"], 0, 0, W, HT, 0, shade(sh))
     for ln in c["lines"]:
-        st = f'font-size:{ln["size"]}px;left:{ln["x"]}px;top:{ln["y"]}px;white-space:nowrap;'
         k = ln["kind"]
-        st += {"silver": f"color:{SIL}", "purple": f"color:{P}", "outline": f"color:transparent;-webkit-text-stroke:5px {P}"}[k]
+        st = f'font-size:{ln["size"]}px;left:{ln["x"]}px;top:{ln["y"]}px;white-space:nowrap;'
+        st += {"white": f"color:{PAP}", "purple": f"color:{P}", "outline": f"color:transparent;-webkit-text-stroke:5px {P}"}[k]
         t = esc(ln["text"])
         out += f'<div class="a t" style="{st}">' + (f'<span class="it">{t}</span>' if ln.get("italic") else t) + "</div>"
-    return out + (f'<p class="a" style="left:72px;bottom:84px;width:560px;font-size:36px;line-height:1.35;color:{SIL}">{esc(c["sub"])}</p>') + logo(W - 72 - 370, 1130, 370)
+    lx, ly = c["logo"]
+    return out + f'<p class="a" style="left:68px;bottom:76px;width:{c.get("sub_w",560)}px;font-size:36px;line-height:1.35;font-weight:500;color:{PAP}">{esc(c["sub"])}</p>' + logo(lx, ly, 370)
 
 def club(v, i):
-    """Photo on one half, price block and light panel on the other."""
-    left = i % 2 == 0
-    px, tx = (0, 540) if left else (540, 0)
-    facts = "".join(f'<p style="font-size:33px;line-height:1.5"><b>{esc(k)}:</b> {esc(t)}</p>' for k, t in v["facts"])
-    pre = "from" if v["entry"].upper().startswith("FROM") else ""
+    """Full photo, club name and price over the dark lower part."""
+    pre = '<span style="font-family:DM;font-size:34px;font-weight:600;text-transform:none;letter-spacing:0">from </span>' if v["entry"].upper().startswith("FROM") else ""
     price = v["entry"].split()[-1]
-    return (photo(v["crop"], px, 0, 540, HT)
-            + f'<div class="a" style="left:{tx}px;top:0;width:540px;height:520px;background:{P};color:{INK}">'
-            f'<span class="a" style="left:48px;top:48px;font-size:36px;font-weight:600">{pre}</span>'
-            f'<span class="a t" style="left:44px;bottom:18px;font-size:290px;line-height:1.2">{esc(price)}</span></div>'
-            f'<div class="a" style="left:{tx}px;top:520px;width:540px;height:830px;background:{PAP};color:{INK};padding:48px 44px 0 48px">'
-            f'<div class="t" style="font-size:{132 if len(v["name"]) < 8 else 104}px">{esc(v["name"])}</div>'
-            f'<p style="font-size:36px;line-height:1.35;margin:26px 0 34px">{esc(v["line"])}</p>{facts}</div>'
-            + logo(tx + 48, 1216, 210))
-
-def rows(vs, name=62, small=30, pad=0):
-    r = ""
-    for v in vs:
-        free = v["entry"] == "FREE"
-        pr = esc(v["entry"]).replace("FROM ", '<span style="font-size:.5em;font-family:DM;font-weight:600;text-transform:none">from </span>')
-        tag = f'<span class="t" style="font-size:{name}px;white-space:nowrap;' + (f'background:{P};padding:0 16px' if free else '') + f'">{pr}</span>'
-        r += (f'<div class="row" style="flex:1"><div><div class="t" style="font-size:{name}px">{esc(v["name"])}</div>'
-              f'<p style="font-size:{small}px;line-height:1.25;margin-top:4px;font-weight:500">{esc(v["short"])}</p></div>{tag}</div>')
-    return r
+    facts = "".join(f'<div style="flex:1"><p style="font-size:32px;color:{SIL}">{esc(k)}</p><p style="font-size:35px;font-weight:600;margin-top:4px">{esc(t)}</p></div>' for k, t in v["facts"])
+    return (photo(v["crop"], 0, 0, W, HT, 0, shade([(.4, 0), (0, 18), (0, 45), (.88, 68), (1, 82), (1, 100)])) + logo(60, 56, 250)
+            + f'<div class="a" style="left:64px;right:64px;bottom:72px;color:{PAP}">'
+            f'<div style="display:flex;justify-content:space-between;align-items:flex-end"><div class="t" style="font-size:{190 if len(v["name"]) < 8 else 144}px">{esc(v["name"])}</div>'
+            f'<div class="t" style="font-size:190px;color:{P};white-space:nowrap">{pre}{esc(price)}</div></div>'
+            f'<p style="font-size:38px;margin:18px 0 30px;font-weight:500">{esc(v["line"])}</p>'
+            f'<div style="display:flex;border-top:2px solid #4a3d48;padding-top:26px">{facts}</div></div>')
 
 def night(d, i):
-    vs, day, num = d["venues"], d["day"], d["date"]
-    if d.get("shape", "split") == "top":  # wide photo above, day block and list below
-        ph = d.get("photo_h", 560)
-        return (photo(d["crop"], 0, 0, W, ph)
-                + f'<div class="a" style="left:0;top:{ph}px;width:400px;bottom:0;background:{P};color:{INK}">'
-                f'<div class="a t" style="left:44px;top:36px;font-size:{d.get("size",96)}px">{esc(day)}</div>'
-                f'<div class="a" style="left:46px;top:{36+int(d.get("size",96)*1.2)}px;font-size:36px;font-weight:600">{esc(num)}</div>'
-                f'<p class="a" style="left:46px;right:36px;bottom:44px;font-size:30px;line-height:1.32;font-weight:500">{esc(d["note"])}</p></div>'
-                f'<div class="a" style="left:400px;right:0;top:{ph}px;bottom:0;background:{PAP};color:{INK};padding:16px 48px 16px 44px;display:flex;flex-direction:column">{rows(vs)}</div>')
-    left = d.get("photo_side", "left") == "left"
-    pw = d.get("photo_w", 440)
-    px, tx = (0, pw) if left else (W - pw, 0)
-    dark = d.get("block") == "black"
-    bg, fg = (("#100b0d", P) if dark else (P, INK))
-    return (photo(d["crop"], px, 0, pw, HT)
-            + f'<div class="a" style="left:{tx}px;top:0;width:{W-pw}px;height:430px;background:{bg};color:{fg}">'
-            f'<div class="a t" style="left:46px;top:34px;font-size:{d.get("size",150)}px">{esc(day)}</div>'
-            f'<div class="a" style="left:50px;top:{34+int(d.get("size",150)*1.12)}px;font-size:36px;font-weight:600">{esc(num)}</div>'
-            f'<p class="a" style="left:50px;right:44px;bottom:36px;font-size:30px;line-height:1.32;font-weight:500;color:{"#fff" if dark else INK}">{esc(d["note"])}</p></div>'
-            f'<div class="a" style="left:{tx}px;top:430px;width:{W-pw}px;bottom:0;background:{PAP};color:{INK};padding:14px 48px 14px 50px;display:flex;flex-direction:column">{rows(vs, 70, 31)}</div>')
+    """Photo on top, the day over its lower edge, clubs and prices on black."""
+    vs = d["venues"]
+    ph = d.get("photo_h", 700)
+    r = ""
+    for v in vs:
+        pr = esc(v["entry"]).replace("FROM ", '<span style="font-family:DM;font-size:28px;font-weight:600;text-transform:none">from </span>')
+        r += (f'<div class="row" style="flex:1"><div style="display:flex;align-items:center;gap:20px"><span class="t" style="font-size:72px">{esc(v["name"])}</span>'
+              f'<span style="font-size:31px;font-weight:600;color:{SIL};margin-top:14px">{esc(v["age"])}</span></div>'
+              f'<div style="text-align:right"><div class="t" style="font-size:62px;line-height:1.1;color:{P}">{pr}</div><p style="font-size:31px;line-height:1.1;color:{SIL};font-weight:500">{esc(v["short"])}</p></div></div>')
+    col = P if d.get("accent") else PAP
+    size = d.get("size", 200)
+    return (photo(d["crop"], 0, 0, W, ph, 0, shade([(.4, 0), (0, 22), (0, 48), (.7, 80), (1, 100)])) + logo(60, 52, 250)
+            + f'<div class="a t" style="left:60px;top:{ph-int(size*1.02)}px;font-size:{size}px;color:{col};white-space:nowrap">{esc(d["day"])}</div>'
+            f'<div class="a" style="right:64px;top:{ph-84}px;font-size:36px;font-weight:600;color:{PAP}">{esc(d["date"])}</div>'
+            f'<div class="a" style="left:64px;right:64px;top:{ph+22}px;bottom:104px;display:flex;flex-direction:column;color:{PAP}">{r}</div>'
+            f'<p class="a" style="left:64px;right:64px;bottom:46px;font-size:34px;font-weight:500;color:{PAP}">{esc(d["note"])}</p>')
 
 def last(l):
     steps = "".join(f'<div style="display:flex;gap:34px;align-items:baseline;margin-top:26px"><span class="t" style="font-size:84px;color:{P};width:60px">{n}</span>'
                     f'<p style="font-size:40px;line-height:1.3;font-weight:500">{esc(s)}</p></div>' for n, s in enumerate(l["steps"], 1))
     a, b = l["title"]
     return (logo(190, 96, 700)
-            + f'<div class="a" style="left:72px;right:72px;top:492px"><div class="t" style="font-size:{l.get("size",128)}px;color:{SIL}">{esc(a)} <span style="color:{P}">{esc(b)}</span></div>{steps}</div>'
-            f'<p class="a" style="left:72px;right:72px;bottom:70px;font-size:31px;line-height:1.38;color:{SIL}">{esc(l["note"])}</p>')
+            + f'<div class="a" style="left:72px;right:72px;top:492px"><div class="t" style="font-size:{l.get("size",128)}px;color:{PAP}">{esc(a)} <span style="color:{P}">{esc(b)}</span></div>{steps}</div>'
+            f'<p class="a" style="left:72px;right:72px;bottom:70px;font-size:34px;line-height:1.38;color:{SIL}">{esc(l["note"])}</p>')
+
+def halo(inner):
+    """The slide as a rounded card on a soft purple halo (Lorenzo's pick, 28 Dec)."""
+    bg = ("radial-gradient(620px 560px at 100% 4%,#7a3fc4 0,rgba(122,63,196,0) 100%),radial-gradient(560px 760px at 0 46%,#5b2f9c 0,rgba(91,47,156,0) 100%),"
+          "radial-gradient(760px 520px at 78% 100%,#6d38b0 0,rgba(109,56,176,0) 100%),#150d1c")
+    return (f'<div class="a" style="inset:0;background:{bg}"></div>'
+            f'<div class="a" style="left:0;top:0;width:1080px;height:1350px;transform:translate(54px,67.5px) scale(.9);transform-origin:0 0;border-radius:44px;overflow:hidden;background:#100b0d">{inner}</div>')
 
 def slides(w):
     s = [cover(w)]
@@ -133,7 +122,7 @@ def slides(w):
         s += [club(v, i) for i, v in enumerate(w["days"][0]["venues"])]
     else:
         s += [night(d, i) for i, d in enumerate(w["days"])]
-    return s + [last(w["last"])]
+    return s[:1] + [halo(x) for x in s[1:] + [last(w["last"])]]
 
 def main(src, out):
     w = json.loads(pathlib.Path(src).read_text())
