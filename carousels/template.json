@@ -1,0 +1,90 @@
+{
+ "line": "arrive",
+ "cover": {
+  "photo": "carousels/photos/five-friends-terrace.jpg",
+  "up": 290,
+  "title": "cover title,\ntwo lines",
+  "highlight": "the promise",
+  "size": 118,
+  "sub": "One short line that says who it is for.",
+  "pos": "50% 0%"
+ },
+ "stops": [
+  {
+   "title": "short headline,\ntwo lines max",
+   "short": "point one",
+   "photo": "carousels/photos/run-club-group.jpg",
+   "pos": "50% 64%",
+   "body": "One or two short sentences.\nSay why, and give one practical detail.",
+   "tip_label": "tip",
+   "tip": "One useful tip or one funny line."
+  },
+  {
+   "when": "day + time",
+   "title": "activity slide,\nwith a time",
+   "short": "point two",
+   "photo": "carousels/photos/hyrox-group.jpg",
+   "pos": "50% 72%",
+   "body": "What it is and where. One line only.",
+   "tip_label": "price",
+   "tip": "Why it is easy to come alone."
+  },
+  {
+   "title": "number slide,\none big fact",
+   "short": "point three",
+   "visual": {
+    "kind": "price",
+    "big": "€00",
+    "label": "what you get for it",
+    "note": "One comparison that makes\nthe number easy to understand."
+   },
+   "body": "Use this one for prices. Check the official source first.",
+   "tip": "Say when the price is valid from."
+  },
+  {
+   "title": "message slide,\nfor real talk",
+   "short": "point four",
+   "visual": {
+    "kind": "chat",
+    "messages": [
+     [
+      "them",
+      "The message people get",
+      480
+     ],
+     [
+      "me",
+      "The answer they should send",
+      560
+     ]
+    ]
+   },
+   "body": "Good for rooms, mistakes and funny situations.",
+   "tip": "Never copy a real private chat."
+  },
+  {
+   "title": "two options,\nside by side",
+   "short": "point five",
+   "visual": {
+    "kind": "cards",
+    "cards": [
+     [
+      "option\none",
+      "Four short lines at most."
+     ],
+     [
+      "option\ntwo",
+      "Four short lines at most."
+     ]
+    ]
+   },
+   "body": "Use it when the answer depends on the person.",
+   "tip": "Keep both sides the same length."
+  }
+ ],
+ "summary": {
+  "title": "summary title,\nworth saving",
+  "cta": "one clear action,\nonly one",
+  "cta_small": "Link in bio."
+ }
+}
