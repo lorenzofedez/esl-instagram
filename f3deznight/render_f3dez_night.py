@@ -184,7 +184,7 @@ def paper_cover(w):
 def paper_day(d):
     return page(f"""<div style="position:absolute;inset:0;background:{PAPER};color:{INK};padding:60px">
       <div style="display:flex;justify-content:space-between;height:{640 if len(d['venues']) < 5 else 520}px">
-      <div style="width:470px"><div style="font-family:A;font-size:112px;line-height:1">{e(d['day'])}</div>
+      <div style="width:470px"><div style="font-family:A;font-size:{100 if len(d['day']) > 8 else 112}px;line-height:1">{e(d['day'])}</div>
       <div style="font-weight:800;font-size:30px;margin-top:16px;color:{VIOLET}">{e(d['date'])}</div>
       <div style="font-weight:600;font-size:32px;line-height:1.4;margin-top:28px;padding-right:20px">{e(d.get('note', ''))}</div></div>
       <div style="width:450px;height:100%;{bg(d['photo'], d.get('focus', '30%'))}"></div></div>
