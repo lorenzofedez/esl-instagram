@@ -1,0 +1,19 @@
+{
+ "week_label": "28 Dec — 3 Jan",
+ "week_num": 53,
+ "range": "28 DEC — 3 JAN 2027",
+ "cover_photo": "photos/cover2.jpg",
+ "sports": ["RUN", "SURF", "SWIM", "YOGA", "HIKE", "WORKOUT"],
+ "f3dez": [
+  {"day": "SAT–SUN", "title": "SURF WEEKEND", "sub": "All info in our community · link in bio", "time": "INFO", "ig": "f3dezbarcelona"},
+  {"day": "DAILY", "title": "SUNRISE PADDLE SURF", "sub": "Almirall Aixada 32 · Barceloneta · €15", "time": "06:00", "ig": "f3dezbarcelona"}
+ ],
+ "others": [
+  {"day": "TUE 29", "title": "ROOFTOP YOGA", "sub": "Casa Les Punxes · Diagonal · €19.08", "time": "08:00", "book": "eventbrite", "ig": ""},
+  {"day": "WED 30", "title": "INCLUSIVE SOCIAL RUN", "sub": "Iguality · El Tribut, Port Olímpic", "time": "19:00", "free": true, "book": "eventbrite", "ig": ""},
+  {"day": "THU 31", "title": "CURSA DELS NASSOS 10K", "sub": "New Year's Eve race · Poblenou · €18.50", "time": "17:15", "book": "xipgroc", "ig": ""},
+  {"day": "FRI 1", "title": "FIRST SWIM OF THE YEAR", "sub": "CNAB · Sant Sebastià beach · €4", "time": "12:00", "book": "cnab.cat", "ig": "cnab_oficial"},
+  {"day": "SAT 2", "title": "MONTNEGRE HIKE 20K", "sub": "Barcelona Aventurera · moderate · €15", "time": "08:50", "book": "meetup", "ig": "polepolehiking"},
+  {"day": "SAT 2", "title": "OUTDOOR WORKOUT + DRINKS", "sub": "Port Olímpic · €5", "time": "10:00", "book": "eventbrite", "ig": ""}
+ ]
+}
