@@ -1,6 +1,6 @@
 # F3DEZ GUESTLIST nightlife posts (@barcelonanightlife_f3dez)
 
-> ON HOLD since 28 Dec 2026. Lorenzo disliked the last two posts (New Year's Eve, 28 Dec guide) and asked for a new creative direction. Three directions were sent (Campagna, Copertina, Orario). Until Lorenzo picks one, scheduled runs publish NOTHING: check the thread for the choice, say in one line that the post waits for it, and stop. Never use the layouts pass, photo, paper, album or spot again. When a direction is chosen, build it, replace this note and the style sections below. Drafts: /mnt/project-files/nightlife/direzioni/ (sources in sorgenti/).
+> ON HOLD since 28 Dec 2026. Lorenzo disliked the last two posts (New Year's Eve, 28 Dec guide) and asked for a new creative direction. Three directions were sent (Campagna, Copertina, Orario) and Lorenzo rejected all three. Until Lorenzo approves a new one, scheduled runs publish NOTHING: check the thread for the choice, say in one line that the post waits for it, and stop. Never use the layouts pass, photo, paper, album or spot again. When a direction is chosen, build it, replace this note and the style sections below. Drafts: /mnt/project-files/nightlife/direzioni/ (sources in sorgenti/).
 
 Status (21 Dec 2026): style approved, account connected, automatic since 21 Dec 2026 (see "Automatic posts").
 
