@@ -1,0 +1,235 @@
+{
+ "week_label": "28 December — 3 January",
+ "handle": "@exchangestudentlife_bcn",
+ "cover_photo": "f3dez/photos/cover5.jpg",
+ "end_photo": "f3dez/photos/cover1.jpg",
+ "sections": [
+  {
+   "club": "social",
+   "kicker": "meet new people",
+   "color": "#FFD84D",
+   "photo": "photos/social.jpg",
+   "items": [
+    {
+     "day": "MON 28",
+     "time": "19:00",
+     "title": "Language exchange + games",
+     "where": "La Pecera, Calàbria 171",
+     "price": "free entry",
+     "what": "languages → pool & darts → disco",
+     "book": "meetup",
+     "ig": "barcelonainternationalsocial"
+    },
+    {
+     "day": "TUE 29",
+     "time": "21:30",
+     "title": "Free girls' dinner at Opium",
+     "where": "Opium, Barceloneta",
+     "price": "free",
+     "mine": true,
+     "what": "burger or sushi → wine → party",
+     "book": "LINK IN BIO",
+     "ig": "f3dezbarcelona"
+    },
+    {
+     "day": "WED 30",
+     "time": "19:00",
+     "title": "Music bingo + free tapas",
+     "where": "La Pecera, Calàbria 171",
+     "price": "free",
+     "what": "languages → bingo → disco",
+     "book": "meetup",
+     "ig": "barcelonainternationalsocial"
+    },
+    {
+     "day": "FRI 1",
+     "time": "20:00",
+     "title": "New Year's Day rooftop DJ",
+     "where": "Labtwentytwo, Perú 102",
+     "price": "free entry",
+     "what": "14th-floor DJ → meet people",
+     "book": "meetup",
+     "ig": "barcelonainternationalsocial"
+    },
+    {
+     "day": "SUN 3",
+     "time": "19:00",
+     "title": "Happy hour + stand-up comedy",
+     "where": "Ogham, Gran Via 604",
+     "price": "free entry",
+     "what": "happy hour → comedy → live music",
+     "book": "meetup",
+     "ig": "barcelonainternationalsocial"
+    }
+   ]
+  },
+  {
+   "club": "sport",
+   "kicker": "move with others",
+   "color": "#B8F25A",
+   "photo": "f3dez/photos/cover4.jpg",
+   "items": [
+    {
+     "day": "TUE 29",
+     "time": "08:00",
+     "title": "Rooftop yoga · Les Punxes",
+     "where": "Av. Diagonal 420",
+     "price": "€19",
+     "what": "yoga → modernist rooftop views",
+     "book": "eventbrite"
+    },
+    {
+     "day": "WED 30",
+     "time": "19:00",
+     "title": "Inclusive running group",
+     "where": "El Tribut, Moll de Gregal",
+     "price": "free",
+     "what": "sign up → easy run together",
+     "book": "eventbrite"
+    },
+    {
+     "day": "THU 31",
+     "time": "17:15",
+     "title": "Cursa dels Nassos 10K",
+     "where": "Selva de Mar, Poblenou",
+     "price": "from €18.50",
+     "what": "last 10K of the year",
+     "book": "xipgroc"
+    },
+    {
+     "day": "FRI 1",
+     "time": "12:00",
+     "title": "First swim of the year",
+     "where": "Sant Sebastià beach",
+     "price": "€4",
+     "what": "charity dip → into the sea",
+     "book": "cnab.cat",
+     "ig": "cnab_oficial"
+    },
+    {
+     "day": "SAT 2",
+     "time": "08:50",
+     "title": "20 km hike in Montnegre",
+     "where": "Pg. de Gràcia 49 (R2 train)",
+     "price": "€15",
+     "what": "train → forest hike → views",
+     "book": "meetup",
+     "ig": "polepolehiking"
+    }
+   ]
+  },
+  {
+   "club": "creative",
+   "kicker": "make something",
+   "color": "#FF9AAE",
+   "photo": "photos/creative.jpg",
+   "items": [
+    {
+     "day": "MON 28",
+     "time": "17:15",
+     "title": "Christmas festival · Pl. Catalunya",
+     "where": "Plaça de Catalunya",
+     "price": "free",
+     "what": "circus → live music → finale",
+     "book": "walk in"
+    },
+    {
+     "day": "DAILY",
+     "time": "10:00",
+     "title": "Fira de Reis Christmas market",
+     "where": "Gran Via, Rocafort–Muntaner",
+     "price": "free",
+     "what": "170 stalls → gifts → churros",
+     "book": "walk in"
+    },
+    {
+     "day": "DAILY",
+     "time": "18:30",
+     "title": "Christmas postcards light show",
+     "where": "Plaça Sant Jaume",
+     "price": "free",
+     "what": "projection on façades → music",
+     "book": "walk in"
+    },
+    {
+     "day": "SAT 2",
+     "time": "15:00",
+     "title": "Comedy writing workshop",
+     "where": "The Clubhouse, Via Laietana 6",
+     "price": "donation",
+     "what": "write jokes → share → laugh",
+     "book": "meetup",
+     "ig": "thecomedyschoolhouse"
+    },
+    {
+     "day": "SUN 3",
+     "time": "ALL DAY",
+     "title": "First Sunday: museums free",
+     "where": "Picasso · MNAC · MUHBA",
+     "price": "free",
+     "what": "free entry → Picasso needs booking",
+     "book": "walk in"
+    }
+   ]
+  },
+  {
+   "club": "nightclubs",
+   "kicker": "dance till late",
+   "color": "#B9A2FF",
+   "photo": "photos/underground.jpg",
+   "items": [
+    {
+     "day": "DAILY",
+     "time": "23:00",
+     "title": "F3DEZ guestlist",
+     "where": "top Barcelona clubs",
+     "price": "free",
+     "mine": true,
+     "what": "free before 1:00 → not on the 31st",
+     "book": "LINK IN BIO",
+     "ig": "barcelonanightlife_f3dez"
+    },
+    {
+     "day": "WED 30",
+     "time": "23:45",
+     "title": "Polaris Wednesdays · Sutton",
+     "where": "Sutton club",
+     "price": "free before 1:30",
+     "mine": true,
+     "what": "guestlist → last party of 2026",
+     "book": "LINK IN BIO",
+     "ig": "barcelonanightlife_f3dez"
+    },
+    {
+     "day": "THU 31",
+     "time": "20:30",
+     "title": "NYE party · Rei de Copes",
+     "where": "Plaça Reial 10",
+     "price": "free entry",
+     "what": "countdown → free entry to Karma",
+     "book": "meetup",
+     "ig": "barcelonainternationalsocial"
+    },
+    {
+     "day": "THU 31",
+     "time": "23:00",
+     "title": "New Year's Eve at KU",
+     "where": "KU Barcelona",
+     "price": "from €40",
+     "mine": true,
+     "what": "ticket → in before 02:30",
+     "book": "LINK IN BIO",
+     "ig": "barcelonanightlife_f3dez"
+    },
+    {
+     "day": "FRI 1",
+     "time": "01:00",
+     "title": "Nitsa New Year's Eve",
+     "where": "Sala Apolo",
+     "what": "2 rooms → electronic till 7:00",
+     "book": "RA"
+    }
+   ]
+  }
+ ]
+}
