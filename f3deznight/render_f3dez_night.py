@@ -107,6 +107,21 @@ html,body{{width:1080px;height:1350px;overflow:hidden;font-family:I}}
 """
 
 
+# "theme" in week.json: same PASS slides, another shade of the F3DEZ purple
+THEMES = {
+    "violet": {},
+    "orchid": {"#E59BFF": "#FFB3F1", "#6B3BFF": "#C22BD6", "#3B1C8C": "#7A1590", "#1d1538": "#331038", "#100c1f": "#190a1d"},
+    "black": {"#E59BFF": "#F3DCFF", "#6B3BFF": "#9A4FD6", "#3B1C8C": "#5A2A80", "#1d1538": "#1c151c", "#100c1f": "#100b0f"},
+}
+
+
+def themed(doc, theme):
+    if 'class="drk"' in doc:
+        for a, b in THEMES[theme].items():
+            doc = doc.replace(a, b)
+    return doc
+
+
 def page(inner, cls=""):
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body class="{cls}">{inner}</body></html>'
 
@@ -117,7 +132,7 @@ def day_slide(d, n, tot=7):
         f'<div class="t"><b>{e(v["entry"])}</b>{e(v.get("until",""))}</div></div>' for v in d["venues"])
     photo = (ROOT / "photos" / d["photo"]).as_uri()
     h = {1: 680, 2: 680, 3: 640, 4: 540, 5: 470}.get(len(d["venues"]), 470)
-    return page(f"""<div class="pass"><div class="img" style="background-image:url('{photo}');height:{h}px">
+    return page(f"""<div class="pass"><div class="img" style="background-image:url('{photo}');background-position:center {d.get('focus', '50%')};height:{h}px">
       <img class="stk2" src="{LOGO}"><div class="no">PASS {n:02d}/{tot:02d}</div>
       <div class="ov"><div class="ovd">{e(d['date'])}</div><h1 class="ovh">{e(d['day'])}</h1></div></div><div class="perf"></div>
       <div class="pb"><div class="rows" style="margin-top:6px">{rows}</div>
@@ -223,15 +238,13 @@ def album_photo(p):
 
 def tickets_slide(w):
     """Last slide for a night with no free entry ("last_slide": "tickets"): the flyer would be wrong at the door."""
-    rows = "".join(
-        f'<div style="display:flex;gap:30px;align-items:baseline;padding:30px 0;border-top:3px solid {INK}">'
-        f'<span style="font-family:A;font-size:70px;min-width:60px">{i}</span>'
-        f'<span style="font-weight:800;font-size:38px;line-height:1.3">{e(t)}</span></div>' for i, t in enumerate(w["ticket_steps"], 1))
-    return page(f"""<div style="position:absolute;inset:0;background:{LILAC};color:{INK};padding:70px 60px">
-      <img src="{LOGO}" style="width:190px;display:block;margin-bottom:40px">
-      <div style="font-family:A;font-size:128px;line-height:1.02">{e(w['ticket_title'])}</div>
-      <div style="margin-top:56px">{rows}</div>
-      <div style="position:absolute;left:60px;right:60px;bottom:70px;font-weight:600;font-size:32px;line-height:1.35">{e(w['ticket_note'])}</div></div>""")
+    rows = "".join(f'<div class="r"><div class="n" style="font-size:64px;color:#E59BFF;min-width:120px">{i:02d}</div>'
+                   f'<div class="n" style="flex:1;padding-left:10px">{e(t)}</div></div>' for i, t in enumerate(w["ticket_steps"], 1))
+    return page(f"""<div class="pass"><div class="pb">
+      <h1 style="font-family:A;font-weight:400;margin-top:20px;font-size:150px">{e(w['ticket_title'])}</h1>
+      <div class="rows dk" style="margin-top:40px">{rows}</div>
+      <p style="font-weight:600;font-size:28px;line-height:1.4;margin-top:40px">{e(w['ticket_note'])}</p>
+      <div class="bar"><span>TICKETS · LINK IN BIO</span><img src="{LOGO}" style="width:200px"></div></div></div>""", "drk")
 
 
 def styled_slides(w):
@@ -255,8 +268,8 @@ def main(src, out):
     out = pathlib.Path(out).resolve(); out.mkdir(parents=True, exist_ok=True)
     pols = "".join(
         f'<div class="pol" style="transform:{t}"><div style="background-image:url(\'{(ROOT / "photos" / n).as_uri()}\')"></div></div>'
-        for n, t in zip(w["cover_photos"], ["rotate(-6deg)", "translateY(-20px)", "rotate(6deg)"]))
-    dark = w.get("cover_style") == "dark"
+        for n, t in zip(w.get("cover_photos", []), ["rotate(-6deg)", "translateY(-20px)", "rotate(6deg)"]))
+    dark = w.get("cover_style") == "dark" or w.get("cover", {}).get("style") == "polaroid-dark"
     nd = len(w["days"])
     kick = w.get("cover_kicker", "this week's guestlist")
     foot = w.get("cover_footer", f"free entry · {nd} nights · best clubs in bcn →")
@@ -272,6 +285,7 @@ def main(src, out):
     if styled:
         slides = styled
     else:
+        slides += [album_photo(p) for p in w.get("photo_slides", [])]
         slides += [day_slide(d, i, nd) for i, d in enumerate(w["days"], 1)]
     if w.get("daytime"):
         slides.append(daytime_slide(w["daytime"]))
@@ -285,7 +299,7 @@ def main(src, out):
       <div class="rows dk" style="margin-top:40px">{st}</div>
       <div class="bar" style="color:#E59BFF"><span>ALL INFO IN THE CHANNEL · LINK IN BIO</span><img src="{LOGO}" style="width:200px"></div></div></div>""", "drk")
     # Instagram API carousels max 10 slides: if the separate how-to slide doesn't fit, its 3 steps go on the flyer.
-    merged = bool(styled) or len(slides) + 2 > 10
+    merged = bool(styled) or len(slides) + 2 > 10 or w.get("last_slide") == "tickets"
     if not merged:
         slides.append(howto)
     mini = "".join(f'<div style="display:flex;gap:22px;align-items:baseline;text-align:left"><span style="font-family:A;font-size:44px;color:{VIOLET};min-width:60px">{a}</span><span style="font-weight:800;font-size:26px;line-height:1.3;text-transform:uppercase">{e(b)}<br><span style="font-weight:600;text-transform:none;font-size:22px;color:{DEEP}cc">{e(c)}</span></span></div>' for a, b, c in steps[:2] + [("03", "At the door", "Show this screenshot and arrive before the free-entry time")])
@@ -307,7 +321,7 @@ def main(src, out):
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
         for k, h in enumerate(slides, 1):
-            f = out / f"slide_{k:02d}.html"; f.write_text(h)
+            f = out / f"slide_{k:02d}.html"; f.write_text(themed(h, w.get("theme", "violet")))
             pg.goto(f.as_uri()); pg.wait_for_timeout(500)
             pg.screenshot(path=str(out / f"slide_{k:02d}.png"))
         b.close()

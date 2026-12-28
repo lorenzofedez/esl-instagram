@@ -13,32 +13,36 @@ ROOT = pathlib.Path(__file__).parent.resolve()
 OWN = "barcelonanightlife_f3dez"
 
 
+def cover_files(week):
+    return [week["cover"]["photo"]["file"]] if "photo" in week.get("cover", {}) else list(week.get("cover_photos", []))
+
+
 def photos_of(week):
-    crops = [week["cover"]["photo"]] + [a["crop"] for a in week.get("album", [])]
-    crops += [d["crop"] for d in week["days"] if "crop" in d]
-    crops += [v["crop"] for d in week["days"] for v in d["venues"] if "crop" in v]
-    return [c["file"] for c in crops]
+    return cover_files(week) + [p["photo"] for p in week.get("photo_slides", [])] + [d["photo"] for d in week["days"]]
 
 
 def check_variety(folder, week):
-    """Same look, different post: new cover photo, title and cover style each time, no photo twice."""
+    """All the info stays, the look moves: other cover style, cover photo, title and theme than the last post."""
     problems = []
     names = photos_of(week)
     twice = sorted({n for n in names if names.count(n) > 1})
     if twice:
         problems.append(f"photos used twice: {', '.join(twice)}")
+    if week.get("cover", {}).get("style") not in ("low", "full", "polaroid", "polaroid-dark"):
+        problems.append('cover.style must be low, full, polaroid or polaroid-dark')
     earlier = sorted(p for p in folder.parent.glob("*/week.json") if p.parent.name < folder.name and (p.parent / "caption.txt").exists())
-    if earlier:
+    if earlier and not problems:
         last = json.loads(earlier[-1].read_text())
         old = last.get("cover", {})
-        old_photos = {old["photo"]["file"]} if old else set(last.get("cover_photos", []))
         title = lambda c: " ".join(ln["text"] for ln in c.get("lines", [])).lower()
-        if week["cover"]["photo"]["file"] in old_photos:
+        if set(cover_files(week)) & set(cover_files(last)):
             problems.append("cover photo already on the previous post's cover")
-        if old and title(week["cover"]) == title(old):
+        if title(week["cover"]) and title(week["cover"]) == title(old):
             problems.append("same cover title as the previous post")
-        if old and week["cover"]["style"] == old["style"]:
-            problems.append("same cover style as the previous post (use low or full, the other one)")
+        if week["cover"]["style"] == old.get("style"):
+            problems.append("same cover style as the previous post")
+        if old and week.get("theme", "violet") == last.get("theme", "violet"):
+            problems.append("same theme as the previous post (violet, orchid, black)")
     return problems
 
 
@@ -54,7 +58,10 @@ def main(week_json):
     if problems:
         sys.exit("too similar to the last post:\n- " + "\n- ".join(problems))
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run([sys.executable, str(ROOT / "render_v2.py"), str(src), tmp], check=True, cwd=ROOT)
+        # inside: the "pass" slides Lorenzo likes; outside: a new cover every time
+        subprocess.run([sys.executable, str(ROOT / "render_f3dez_night.py"), str(src), tmp], check=True, cwd=ROOT)
+        if week["cover"]["style"] in ("low", "full"):
+            subprocess.run([sys.executable, str(ROOT / "render_v2.py"), str(src), tmp, "cover"], check=True, cwd=ROOT)
         pngs = sorted(pathlib.Path(tmp).glob("slide_*.png"))
         if not 2 <= len(pngs) <= 10:
             sys.exit(f"Instagram carousel needs 2-10 slides, got {len(pngs)}")
@@ -63,9 +70,9 @@ def main(week_json):
         for p in pngs:
             Image.open(p).convert("RGB").save(folder / (p.stem + ".jpg"), quality=92)
     tags = {}
-    # slide 1 = cover, then the album photos, then one slide per club (one day) or per night
-    groups = [[v] for d in week["days"] for v in d["venues"]] if len(week["days"]) == 1 else [d["venues"] for d in week["days"]]
-    first = 2 + len(week.get("album", []))
+    # slide 1 = cover, then the photo slides, then one slide per night
+    groups = [d["venues"] for d in week["days"]]
+    first = 2 + len(week.get("photo_slides", []))
     for n, venues in enumerate(groups, first):
         hs = []
         for v in venues:

@@ -135,7 +135,8 @@ def slides(w):
         s += [night(d, i) for i, d in enumerate(w["days"])]
     return s[:1] + [halo(x) for x in s[1:] + [last(w["last"])]]
 
-def main(src, out):
+def main(src, out, only=None):
+    """only="cover": just slide_01 (build.py puts it in front of the pass slides)."""
     w = json.loads(pathlib.Path(src).read_text())
     out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
@@ -144,7 +145,7 @@ def main(src, out):
         except Exception:
             b = p.chromium.launch(args=["--no-sandbox"])
         pg = b.new_page(viewport={"width": W, "height": HT})
-        for i, s in enumerate(slides(w), 1):
+        for i, s in enumerate([cover(w)] if only == "cover" else slides(w), 1):
             pg.set_content(f"<style>{CSS}</style><body>{s}</body>")
             pg.evaluate("document.fonts.ready")
             over = pg.evaluate("""()=>[...document.querySelectorAll('.t,p,span')].filter(e=>{const r=e.getBoundingClientRect();return r.right>1080||r.bottom>1350||r.left<0}).map(e=>e.textContent)""")
@@ -153,4 +154,4 @@ def main(src, out):
         b.close()
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])
