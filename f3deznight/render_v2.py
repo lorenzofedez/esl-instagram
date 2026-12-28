@@ -8,7 +8,7 @@ Photo crop: {"file","cx","top","h"}: centre x and top/height as a share of the p
 Keep top+h at 0.87 or less on photos that carry the old watermark.
 """
 import base64, html, io, json, pathlib, sys
-from PIL import Image, ImageOps
+from PIL import Image, ImageEnhance, ImageOps
 from playwright.sync_api import sync_playwright
 
 H = pathlib.Path(__file__).parent
@@ -21,28 +21,27 @@ def font(name, file, weight="400"):
 
 CSS = font("Anton", "anton-latin-400-normal.woff2") + font("DM", "dm-sans-latin-wght-normal.woff2", "100 1000") + """
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1080px;height:1350px;background:#0b0a0d;color:#fff;font-family:DM;position:relative;overflow:hidden}
+body{width:1080px;height:1350px;background:#100b0d;color:#fff;font-family:DM;position:relative;overflow:hidden}
 .a{position:absolute}
 .t{font-family:Anton;text-transform:uppercase;line-height:1.06;letter-spacing:-.005em;font-weight:400}
 .it{transform:skewX(-9deg);display:inline-block;transform-origin:0 100%}
 .ph{position:absolute;overflow:hidden;background:#000}
 .ph img{position:absolute;inset:0;width:100%;height:100%}
 .ph i{position:absolute;inset:0;mix-blend-mode:color;background:#8d63e6}
-.row{display:flex;justify-content:space-between;align-items:center;border-top:2px solid #17141d}
+.row{display:flex;justify-content:space-between;align-items:center;border-top:2px solid #1b1416}
 .row:first-child{border-top:0}
 """
-P, INK, SIL, PAP = "#9b7be0", "#17141d", "#c9c7cf", "#f3f1f8"
+P, INK, SIL, PAP = "#b07be6", "#1b1416", "#f1e7db", "#f8f0e5"
 LOGO = "data:image/png;base64," + b64((H / "logo_guestlist.png").read_bytes())
 
 def logo(x, y, w):
     return f'<img class="a" src="{LOGO}" style="left:{x}px;top:{y}px;width:{w}px">'
 
-def tab(x, y, w=330, h=176):
-    """Logo on a light block, so the word GUESTLIST stays readable on dark slides."""
-    return f'<div class="a" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{PAP}"></div>' + logo(x + 40, y + (h - (w - 80) * .36) / 2, w - 80)
-
-def photo(p, x, y, w, h, tint=.55, extra=""):
+def photo(p, x, y, w, h, tint=0, extra=""):
     im = ImageOps.exif_transpose(Image.open(H / "photos" / p["file"])).convert("RGB")
+    im = ImageEnhance.Brightness(im).enhance(p.get("light", 1.08))
+    r_, g_, b_ = im.split()  # slightly warmer, natural skin
+    im = Image.merge("RGB", (r_.point(lambda v: min(255, int(v * 1.03))), g_, b_.point(lambda v: int(v * .93))))
     iw, ih = im.size
     ch = p.get("h", .87) * ih
     cw = ch * w / h
@@ -58,9 +57,9 @@ def photo(p, x, y, w, h, tint=.55, extra=""):
 def cover(w):
     c = w["cover"]
     if c["style"] == "photo":
-        shade = '<b style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,13,.5) 0,rgba(11,10,13,.12) 28%,rgba(11,10,13,.25) 50%,rgba(11,10,13,.93) 84%)"></b>'
+        shade = '<b style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,11,13,.5) 0,rgba(16,11,13,.12) 28%,rgba(16,11,13,.25) 50%,rgba(16,11,13,.93) 84%)"></b>'
         l1, l2 = c["title"]
-        return (photo(c["photo"], 0, 0, W, HT, c.get("tint", .6), shade) + tab(0, 0)
+        return (photo(c["photo"], 0, 0, W, HT, c.get("tint", 0), shade) + logo(W - 64 - 370, 64, 370)
                 + f'<div class="a" style="left:64px;right:64px;bottom:88px"><div class="t" style="font-size:{c.get("size",196)}px">{esc(l1)}<br><span style="color:{P}">{esc(l2)}</span></div>'
                 f'<p style="font-size:38px;line-height:1.35;margin-top:30px;color:#fff;font-weight:500">{esc(c["sub"])}</p></div>')
     out = ""
@@ -70,7 +69,7 @@ def cover(w):
         st += {"silver": f"color:{SIL}", "purple": f"color:{P}", "outline": f"color:transparent;-webkit-text-stroke:5px {P}"}[k]
         t = esc(ln["text"])
         out += f'<div class="a t" style="{st}">' + (f'<span class="it">{t}</span>' if ln.get("italic") else t) + "</div>"
-    return out + (f'<p class="a" style="left:72px;bottom:84px;width:560px;font-size:36px;line-height:1.35;color:{SIL}">{esc(c["sub"])}</p>') + tab(W - 330, HT - 176)
+    return out + (f'<p class="a" style="left:72px;bottom:84px;width:560px;font-size:36px;line-height:1.35;color:{SIL}">{esc(c["sub"])}</p>') + logo(W - 72 - 370, 1130, 370)
 
 def club(v, i):
     """Photo on one half, price block and light panel on the other."""
@@ -112,7 +111,7 @@ def night(d, i):
     pw = d.get("photo_w", 440)
     px, tx = (0, pw) if left else (W - pw, 0)
     dark = d.get("block") == "black"
-    bg, fg = (("#0b0a0d", P) if dark else (P, INK))
+    bg, fg = (("#100b0d", P) if dark else (P, INK))
     return (photo(d["crop"], px, 0, pw, HT)
             + f'<div class="a" style="left:{tx}px;top:0;width:{W-pw}px;height:430px;background:{bg};color:{fg}">'
             f'<div class="a t" style="left:46px;top:34px;font-size:{d.get("size",150)}px">{esc(day)}</div>'
@@ -124,7 +123,7 @@ def last(l):
     steps = "".join(f'<div style="display:flex;gap:34px;align-items:baseline;margin-top:26px"><span class="t" style="font-size:84px;color:{P};width:60px">{n}</span>'
                     f'<p style="font-size:40px;line-height:1.3;font-weight:500">{esc(s)}</p></div>' for n, s in enumerate(l["steps"], 1))
     a, b = l["title"]
-    return (f'<div class="a" style="left:0;top:0;width:1080px;height:440px;background:{PAP}"></div>' + logo(230, 98, 620)
+    return (logo(190, 96, 700)
             + f'<div class="a" style="left:72px;right:72px;top:492px"><div class="t" style="font-size:{l.get("size",128)}px;color:{SIL}">{esc(a)} <span style="color:{P}">{esc(b)}</span></div>{steps}</div>'
             f'<p class="a" style="left:72px;right:72px;bottom:70px;font-size:31px;line-height:1.38;color:{SIL}">{esc(l["note"])}</p>')
 
