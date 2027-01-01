@@ -1,0 +1,27 @@
+{
+ "look": "v2",
+ "slides": [
+  {"kind": "cover", "photo": "rome/relaunch/photos/busy-street-people.jpg", "pos": "50% 55%",
+   "sticker": "1 – 3 january",
+   "title": "this weekend in Rome: *3 free plans*",
+   "note": "happy new year! →"},
+  {"kind": "full", "n": 1, "photo": "rome/relaunch/photos/night-street-crowd.jpg", "pos": "50% 50%",
+   "title": "tonight: *Capodarte*",
+   "body": "120+ free events across the city today. In Testaccio, the last stage closes with a DJ set at 23:00.",
+   "note": "some events have limited entry: arrive early"},
+  {"kind": "polaroid", "n": 2, "photo": "rome/relaunch/photos/colosseum-dusk.jpg", "pos": "50% 50%",
+   "title": "Sun 3 Jan: *free museums*",
+   "caption": "first Sunday of the month: state museums and sites are free",
+   "small": "Free doesn't always mean no booking. Check each museum's site."},
+  {"kind": "split", "n": 3, "photo": "rome/relaunch/photos/piazza-navona.jpg", "pos": "50% 55%",
+   "title": "last days of the *Navona fair*",
+   "body": "The Christmas fair in Piazza Navona runs until 6 January, the Befana.",
+   "tip": "go at sunset, the stalls light up"},
+  {"kind": "summary",
+   "title": "your New Year weekend",
+   "items": ["Fri 1: Capodarte, free events all day", "Sun 3: free state museums", "until 6 Jan: Navona Christmas fair"],
+   "cta_title": "new in Rome this January?",
+   "cta": "Meet other students: our Rome community is in the link in bio.",
+   "note": "send it to your flatmate"}
+ ]
+}
