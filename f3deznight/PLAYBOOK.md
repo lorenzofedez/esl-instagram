@@ -14,20 +14,29 @@ Lorenzo likes the original "PASS" slides because they show all the info, and wan
 
 ## Data sources (never guess, never copy last week)
 - Shôko: ONLY Notikumi https://www.notikumi.com/channel/lorenzo-fedez-list-shoko-barcelona — check every event (guest list €0 "free until 1:00h" Wed, Thu + Sun; never Mon or Tue, see below; Fri/Sat paid, cheapest ticket + drink).
-- Other clubs: friendsinbarcelona.com/nightlife — OPEN EVERY EVENT PAGE (/event-details/...): the condition is written there ("Free entry before 1:00 with the F3DEZ list", Noxe "before 1:30"). The list page alone does not show it. If a night of the week is not on the site yet, use the founder's weekly rules below and say so in the run report. Fourvenues (fourvenues.com/it/fedez) is behind a bot check.
+- Other clubs: friendsinbarcelona.com/nightlife — OPEN EVERY EVENT PAGE (/event-details/...): the condition is written there ("Free entry before 1:00 with the F3DEZ list", Noxe "before 1:30"). The list page alone does not show it. Prices: see below.
 - Entry wording: FREE + time, or price. Never "LIST".
 
-## Founder's weekly rules (8 Dec 2026)
-- Ages: W Hotel/Noxe 21+ (always "sign up · link in bio"), Sutton Fri & Sat 23+, everything else 18+.
-- NEVER put Shôko on a Monday or Tuesday, in slides, caption or cover, even when Notikumi shows a free list (Lorenzo, 2 Jan 2027). check_prices.py blocks it.
-- Mon: Opium free till 1:00 (girls VIP), W Hotel Noxe.
-- Tue: Opium dinner free for girls, then entry till 1:00 (girls VIP); Noxe.
-- Wed: Sutton free till 1:00 (was 1:30), Shôko + Opium free till 1:00 — girls VIP at all three.
-- Thu: Sutton, Shôko, Twenties, Downtown, KU (ex Pacha) free till 1:00 — girls VIP in all.
-- Fri & Sat: Downtown, Sutton (23+), Twenties, KU free till 1:00 + girls VIP; Shôko paid (ticket + drink, link in bio). Downtown Fri/Sat = top priority.
-- Sun: Velissima tardeo free from 19:00; Opium free dinner then entry till 1:00; Shôko free till 1:00 (girls VIP).
-- Priorities: Shôko, Sutton, Velissima, Opium dinners (Tue + Sun), Twenties, Downtown.
-- Entry: info + promoters in the broadcast channel F3DEZ GUESTLIST; at the door show the F3DEZ flyer.
+## Venue rules (Lorenzo's list of 2 Jan 2027; replaces the weekly rules of 8 Dec)
+Who is right when sources differ: 1. Lorenzo or the team, 2. the official flyer of that night, 3. Instagram stories and the channel, 4. these rules, 5. Fourvenues and Notikumi, 6. the club's site. An answer about one date is valid for that date only.
+- Normal nights are free with the F3DEZ flyer even when Fourvenues shows tickets only. Concerts and guest artists usually are not: the post sends people to the ticket. An artist's name alone proves nothing, read that night's prices. Sutton is not paid just because a DJ is famous: if in doubt, ask. New Year's Eve, Halloween and the like: paid.
+- Base time: free before 1:00. Some nights run to 1:30: use the time of that night. Tell people to arrive about 30 minutes before the limit.
+- Age 18+, except W Hotel/Noxe 21+ and Sutton Fri and Sat 23+. VIP can have another age. Never promise VIP, bottles or late entry that is not confirmed.
+- Shôko: post Wed to Sun. NEVER Mon or Tue, in slides, caption or cover, even when Notikumi shows a free list. Free Wed, Thu, Sun till 1:00 unless there is a concert; Fri, Sat and concerts paid. Notikumi only.
+- Sutton: post Wed, Thu, Fri, Sat, free till 1:00. Other days only for a confirmed special night. Smart casual or elegant.
+- Opium: every day. Free Sun to Thu till 1:00 (Monday Madness may say 1:30) unless there is a concert; Fri and Sat paid unless Fourvenues has a free list. Free dinner Sunday for everyone: in line 21:30-21:45, dinner 22:00, stay inside until 1:00, with the flyer.
+- Twenties: post Thu, Fri, Sat, free till 1:00. Closed Mon, Tue, Wed: only a special night that is on Fourvenues.
+- Downtown: post Thu, Fri, Sat, free till 1:00. Fri and Sat top priority. Closed Mon, Tue, Wed.
+- KU (ex Pacha, never write "Q"): post Thu, Fri, Sat, and Mon, Tue, Sun when there is a night; Wed check Fourvenues. Free with the flyer till 00:30 even when the page shows later. Big guests paid.
+- Velissima (never "Bellissima"): every Sunday, Italian Party, January included, with the flyer.
+- Carpe Diem: Friday, free with the flyer. La Biblio: Thu, Fri, Sat, free with the flyer.
+- Hype, Nix, La Fira, Quartier, Otto Zutz: the flyer does NOT work, leave them out.
+- Priorities: Shôko, Sutton, Velissima, Opium dinners, Twenties, Downtown.
+- Sold-out nights are not posted.
+- A night that starts between 00:00 and 05:59 belongs to the day before.
+- NOT CONFIRMED, never state as fact: Downtown Fri/Sat 18+ or 21+ (until he answers use the age on that night's list); Sutton 5 January; Sutton Thursday "Jolie" (ask first, check_prices.py blocks it); W Hotel free till 1:00 or 1:30 (leave it out); Velissima start 16:30 or 19:00 and end of free entry (leave it out); Opium Tuesday girls' dinner arrival time, and whether to post it when it is not on Fourvenues (leave it out).
+- Girls VIP as known since 8 Dec: Mon Opium; Tue Opium; Wed Sutton, Shôko, Opium; Thu to Sat the free clubs; Sun Shôko. Show it only on normal nights, not on special ones.
+- Entry: info + promoters in the broadcast channel F3DEZ GUESTLIST; at the door show the F3DEZ flyer and say "I'm on F3DEZ guestlist".
 - Daytime (caption only): run club Tue 18:00 Maka Maka, morning run Wed 8:00 La Cala, Pilates & Yoga weekly, Salsa & Bachata weekly, sunrise paddle surf daily 6:00, trips weekends; tag @f3dezbarcelona + @erasmusexchangebarcelona.
 - Photos: only from E:\Erasmus Barcelona\F3DEZ BEST FOTOS (singles + big crowds, sharp, no Halloween costumes / day events).
 
@@ -47,21 +56,19 @@ Start from templates/pass_example.json (never reuse its prices).
 
 ### Reading the events
 friendsinbarcelona.com/nightlife shows only the first 18 events, so read them all with the Wix connector (read only, never change the site):
-ExecuteWixAPI, siteId 62e36de2-d950-4707-a658-a76ce466795a, POST https://www.wixapis.com/events/v3/events/query, body {"query":{"paging":{"limit":100,"offset":N}},"fields":["DETAILS","TEXTS"]}. Page until fewer than 100 come back, then filter by dateAndTimeSettings.startDate in code (UTC). shortDescription holds the entry rule; description says "Girls: free VIP" when it applies (it can come back empty: then use the founder's rules). Without the connector, open the event pages with WebFetch.
+ExecuteWixAPI, siteId 62e36de2-d950-4707-a658-a76ce466795a, POST https://www.wixapis.com/events/v3/events/query, body {"query":{"paging":{"limit":100,"offset":N}},"fields":["DETAILS","TEXTS"]}. Page until fewer than 100 come back, then filter by dateAndTimeSettings.startDate in code (UTC). shortDescription holds the entry rule; description says "Girls: free VIP" when it applies (it can come back empty: then use the venue rules). Without the connector, open the event pages with WebFetch.
 - This site gives names, times and links, NOT prices: its "Free entry before 1:00" text is the same on almost every page and was wrong for Christmas 2026.
 
 ### Prices: the two links plus Lorenzo's answers (Lorenzo, 23 and 24 Dec 2026)
 - Open the club page on Fourvenues, then the page of that exact night, one page at a time (the fetch limit is low; retry once): https://site.fourvenues.com/es/fedez@sutton-barcelona , @downtown-barcelona , @twenties-barcelona , @ku-barcelona , @opium-barcelona. Read every ticket and every list: price, hours, age, sold out.
-- Write FREE only when that night has a free list on Fourvenues or answers.json says so. Use its hour and its age (e.g. Downtown Fri/Sat list is 21+). Ticket only: "FROM €X". Sold out, unclear or unreadable: leave the night out and tell Lorenzo.
+- Write FREE when that night has a free list on Fourvenues, when answers.json says so, or on a normal night of the venue rules with no concert, guest or special party on its page ("special": false). Use the night's own hour and age. Paid: "FROM €X" with that night's price. Sold out, unclear or unreadable: leave it out and tell Lorenzo.
 - Shôko: only https://www.notikumi.com/channel/lorenzo-fedez-list-shoko-barcelona and its event pages. Prices load inside a frame, so WebFetch does not show them: open the event page with Playwright, wait 7 seconds and read the checkout.notikumi.com frame. If the price still cannot be read, write "TICKETS" / "price at the link in bio", never a price or "free" from another page.
-- Clubs on neither link (W Hotel · Noxe, Velissima): leave them out. Where friendsinbarcelona.com says something else, the two links win.
-- The founder's weekly rules never prove that a night is free. Lorenzo's own message about a night wins over every page.
-- Sutton, Downtown, Twenties and KU are normally free with the F3DEZ flyer, weekdays and weekends, by internal agreement (Lorenzo, 24 Dec 2026). Fourvenues is sometimes wrong about them. If it shows a free list for the night: use it, do not ask. If it shows tickets only, sold out or anything odd: ask Lorenzo about that night ("Fourvenues says €20: really paid, or free with us?"), all odd nights in one short message, days ahead. Save the reply in f3deznight/answers.json with the exact words; it wins over the page. No reply by publishing time: leave that club out of that night and publish the rest.
+- Clubs on neither link (W Hotel · Noxe, Velissima): leave them out until the open points above are settled.
+- Ask Lorenzo only about what the rules do not settle: a special night or guest at a club that is normally free, or a night on another weekday with tickets only. One short message, days ahead. Save the reply in f3deznight/answers.json with the exact words. No reply by publishing time: leave that club out of that night and publish the rest.
 - New Year's Eve, Halloween and similar big parties count as paid. 31 December 2026: he said there are no exceptions, every club is paid.
 - Free hours: Sutton until 1:00, Wednesdays included (Lorenzo, 23 Dec 2026). KU until 00:30 with the flyer (Lorenzo, 24 Dec 2026), even when Fourvenues shows a later time.
-- KU is almost always free with the flyer. On a normal KU night without a free list on Fourvenues, do not ask: add it to answers.json with his words of 24 Dec. Ask only about big guest nights (e.g. Marco Carola, €50) or special dates.
 - Special nights (24, 25 Dec, 1 and 5 Jan, 23 Jun...) follow the same rules. Never ask about a night where the link already matches what Lorenzo said.
-- For each day write "iso"; for each venue "source", "source_says", "checked" and "free_list" (true/false). check_prices.py stops the build and the publishing when something is missing or does not match. Never weaken or skip it to get a post out.
+- For each day write "iso"; for each venue "source", "source_says", "checked", "free_list" (true/false) and "special" (true for a concert, guest artist or special party). check_prices.py stops the build and the publishing when something is missing or does not match. Never weaken or skip it to get a post out.
 - Skip cancelled or sold-out nights, +16 nights, and paid nights with no price shown (Shôko excepted, see above).
 
 ### Building
