@@ -30,6 +30,8 @@ ANSWERS = pathlib.Path(__file__).parent / "answers.json"
 USUALLY_FREE = ("sutton", "downtown", "twenties", "ku")
 # Free until this hour with the flyer, whatever the page says (Lorenzo, 23 and 24 Dec 2026).
 FREE_UNTIL = {"ku": "0:30", "sutton": "1:00"}
+# Nights a club must never be in a post, whatever its page says; Monday is 0 (Lorenzo, 2 Jan 2027).
+NEVER_ON = {"shôko": (0, 1), "shoko": (0, 1)}
 PAID_PARTIES = {(12, 31), (10, 31)}
 NOT_FREE = re.compile(r"\b(no|not|non è|non e|without|senza|sin|niente)\s+(a\s+)?(free|gratis|gratuit[ao])\b", re.I)
 FREE_WORDS = re.compile(r"\b(free|gratis|gratuita?)\b|(?<!\d)0\s?€|€\s?0(?!\d)", re.I)
@@ -58,7 +60,9 @@ def find_answer(name, night, answers):
 def check_venue(venue, night, answers, today):
     problems = []
     name = venue["name"].lower()
-    allowed = NOTIKUMI if name.startswith("shôko") else FOURVENUES
+    if night.weekday() in NEVER_ON.get(name.split()[0], ()):
+        problems.append("Lorenzo does not want this club on this weekday: take it out")
+    allowed = NOTIKUMI if name.startswith(("shôko", "shoko")) else FOURVENUES
     if not host_ok(venue.get("source", ""), allowed):
         problems.append(f"source must be a page on {allowed}")
     try:

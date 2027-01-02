@@ -13,14 +13,15 @@ Lorenzo likes the original "PASS" slides because they show all the info, and wan
 - Never use again: photo, paper, album, spot layouts; Campagna, Copertina, Orario; the club and night slides of render_v2.py.
 
 ## Data sources (never guess, never copy last week)
-- Shôko: ONLY Notikumi https://www.notikumi.com/channel/lorenzo-fedez-list-shoko-barcelona — check every event (guest list €0 "free until 1:00h" Mon–Thu + Sun; Fri/Sat paid, cheapest ticket + drink).
+- Shôko: ONLY Notikumi https://www.notikumi.com/channel/lorenzo-fedez-list-shoko-barcelona — check every event (guest list €0 "free until 1:00h" Wed, Thu + Sun; never Mon or Tue, see below; Fri/Sat paid, cheapest ticket + drink).
 - Other clubs: friendsinbarcelona.com/nightlife — OPEN EVERY EVENT PAGE (/event-details/...): the condition is written there ("Free entry before 1:00 with the F3DEZ list", Noxe "before 1:30"). The list page alone does not show it. If a night of the week is not on the site yet, use the founder's weekly rules below and say so in the run report. Fourvenues (fourvenues.com/it/fedez) is behind a bot check.
 - Entry wording: FREE + time, or price. Never "LIST".
 
 ## Founder's weekly rules (8 Dec 2026)
 - Ages: W Hotel/Noxe 21+ (always "sign up · link in bio"), Sutton Fri & Sat 23+, everything else 18+.
-- Mon: Shôko free till 1:00 (girls VIP), Opium free till 1:00 (girls VIP), W Hotel Noxe.
-- Tue: Opium dinner free for girls, then entry till 1:00 (girls VIP); Shôko free till 1:00 (girls VIP); Noxe.
+- NEVER put Shôko on a Monday or Tuesday, in slides, caption or cover, even when Notikumi shows a free list (Lorenzo, 2 Jan 2027). check_prices.py blocks it.
+- Mon: Opium free till 1:00 (girls VIP), W Hotel Noxe.
+- Tue: Opium dinner free for girls, then entry till 1:00 (girls VIP); Noxe.
 - Wed: Sutton free till 1:00 (was 1:30), Shôko + Opium free till 1:00 — girls VIP at all three.
 - Thu: Sutton, Shôko, Twenties, Downtown, KU (ex Pacha) free till 1:00 — girls VIP in all.
 - Fri & Sat: Downtown, Sutton (23+), Twenties, KU free till 1:00 + girls VIP; Shôko paid (ticket + drink, link in bio). Downtown Fri/Sat = top priority.
