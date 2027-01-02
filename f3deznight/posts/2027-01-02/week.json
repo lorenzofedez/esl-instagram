@@ -1,0 +1,143 @@
+{
+ "range": "4 and 5 January",
+ "range_short": "4 — 5 JAN",
+ "theme": "orchid",
+ "cover": {
+  "style": "low",
+  "sub": "Tuesday 5 January. The 6th is a holiday, so sleep in.",
+  "sub_w": 900,
+  "logo": [
+   646,
+   60
+  ],
+  "photo": {
+   "file": "_DSC0698.jpg",
+   "cx": 0.5,
+   "top": 0.1,
+   "h": 0.77
+  },
+  "lines": [
+   {
+    "text": "The night",
+    "x": 110,
+    "y": 752,
+    "size": 186,
+    "kind": "white",
+    "italic": true
+   },
+   {
+    "text": "before",
+    "x": 64,
+    "y": 936,
+    "size": 186,
+    "kind": "purple"
+   },
+   {
+    "text": "Reyes",
+    "x": 560,
+    "y": 936,
+    "size": 186,
+    "kind": "outline",
+    "italic": true
+   }
+  ]
+ },
+ "days": [
+  {
+   "day": "Monday",
+   "date": "4 JANUARY",
+   "iso": "2027-01-04",
+   "photo": "_DSC0772.jpg",
+   "focus": "56%",
+   "venues": [
+    {
+     "name": "Opium",
+     "party": "Monday Madness",
+     "entry": "FREE",
+     "until": "till 1:30",
+     "top": false,
+     "vip": true,
+     "age": "18+",
+     "source": "https://site.fourvenues.com/es/fedez@opium-barcelona/events/0C4F",
+     "source_says": "Lista free hasta 01:30, gratis, 18+. Ticket €15 with a drink",
+     "checked": "2027-01-02",
+     "free_list": true
+    },
+    {
+     "name": "Twenties",
+     "party": "Somfestes",
+     "entry": "FREE",
+     "until": "till 1:30",
+     "top": false,
+     "vip": false,
+     "age": "18+",
+     "source": "https://site.fourvenues.com/es/fedez@twenties-barcelona/events/5XX0",
+     "source_says": "Entrada gratis 1:30, €0, acceso antes de la 1:30, last ones left. Tickets €10 to €18 with a drink",
+     "checked": "2027-01-02",
+     "free_list": true
+    },
+    {
+     "name": "Shôko",
+     "party": "Chris Willsman · Mondaze",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": true,
+     "age": "18+",
+     "source": "https://www.notikumi.com/2027/1/4/fucking-monday-by-shoko-mondaze?cs=lorenzo-fedez-list-shoko-barcelona",
+     "source_says": "Lista de invitados / Guest List €0, free entrance until 1:00h, +18. Tickets from €10",
+     "checked": "2027-01-02",
+     "free_list": true
+    }
+   ]
+  },
+  {
+   "day": "Tuesday",
+   "date": "5 JANUARY · KINGS' NIGHT",
+   "iso": "2027-01-05",
+   "photo": "_DSC2383.jpg",
+   "focus": "60%",
+   "venues": [
+    {
+     "name": "Shôko",
+     "party": "Kiss Kiss Bang Bang",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": false,
+     "age": "18+",
+     "source": "https://www.notikumi.com/2027/1/5/kiss-kiss-bang-bang?cs=lorenzo-fedez-list-shoko-barcelona",
+     "source_says": "Lista de invitados / Guest List €0, free entrance until 1:00h, +18. Tickets from €10",
+     "checked": "2027-01-02",
+     "free_list": true
+    },
+    {
+     "name": "Opium",
+     "party": "Kings' Night",
+     "entry": "FREE",
+     "until": "till 1:00",
+     "top": false,
+     "vip": false,
+     "age": "18+",
+     "source": "https://site.fourvenues.com/es/fedez@opium-barcelona/events/X32C",
+     "source_says": "Lista free hasta la 1, until 01:00, gratis, 18+. List 01:00 to 01:30 €10 with a drink. Ticket €15",
+     "checked": "2027-01-02",
+     "free_list": true
+    },
+    {
+     "name": "KU",
+     "party": "Sight w/ La Guasa",
+     "entry": "FREE",
+     "until": "till 00:30",
+     "top": false,
+     "vip": false,
+     "age": "18+",
+     "source": "https://site.fourvenues.com/es/fedez@ku-barcelona/events/334P",
+     "source_says": "Lista Sight gratis, until 01:30, 18+. Ticket €15",
+     "checked": "2027-01-02",
+     "free_list": true
+    }
+   ]
+  }
+ ]
+}
