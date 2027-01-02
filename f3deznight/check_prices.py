@@ -33,9 +33,10 @@ ANSWERS = pathlib.Path(__file__).parent / "answers.json"
 FREE_DAYS = {
     "sutton": (2, 3, 4, 5), "downtown": (3, 4, 5), "twenties": (3, 4, 5), "ku": (0, 1, 3, 4, 5, 6),
     "opium": (6, 0, 1, 2, 3), "carpe diem": (4,), "la biblio": (3, 4, 5),
+    "velissima": (6,),
 }
-# Still open with Lorenzo (2 Jan 2027): these need an answer for the night. Remove when he settles the rule.
-ASK_FIRST = {"sutton": (3,)}
+# Weekdays still open with Lorenzo: these need an answer for the night. None now (Sutton Thursday settled 2 Jan 2027).
+ASK_FIRST = {}
 # The F3DEZ flyer does not work there, and our last slide is the flyer.
 NO_FLYER = ("hype", "nix", "la fira", "quartier", "otto zutz")
 # Free until this hour with the flyer, whatever the page says (Lorenzo, 23 and 24 Dec 2026).
@@ -83,7 +84,8 @@ def check_venue(venue, night, answers, today):
         problems.append("the F3DEZ flyer does not work at this club: take it out")
     if weekday in NEVER_ON.get(club, ()):
         problems.append("Lorenzo does not want this club on this weekday: take it out")
-    allowed = NOTIKUMI if club.startswith("shoko") else FOURVENUES
+    # Velissima is on neither link; its page is on Lorenzo's own site.
+    allowed = {"shoko": NOTIKUMI, "velissima": "friendsinbarcelona.com"}.get(club, FOURVENUES)
     if not host_ok(venue.get("source", ""), allowed):
         problems.append(f"source must be a page on {allowed}")
     try:
@@ -102,7 +104,7 @@ def check_venue(venue, night, answers, today):
     normal = weekday in FREE_DAYS.get(club, ()) and not paid_party
     ask = weekday in ASK_FIRST.get(club, ()) and not answer
     by_rule = normal and venue.get("special") is False and not ask
-    house_time = FREE_UNTIL.get(club) or ("1:00" if by_rule and not free_list else None)
+    house_time = FREE_UNTIL.get(club) or ("19:00" if club == "velissima" else "1:00" if by_rule and not free_list else None)
     if post_free and house_time and not answer:
         known += f" {house_time}"
         if times(until) != {house_time}:
@@ -123,7 +125,9 @@ def check_venue(venue, night, answers, today):
         problems.append("post says free, but there is no free list, no answer from Lorenzo and no normal night (\"special\": false)")
     elif not post_free and normal and venue.get("special") is not True:
         problems.append("free with the flyer on a normal night, but shown as paid: check for a special night")
-    want = "23+" if club == "sutton" and weekday in (4, 5) else None
+    want = "23+" if club == "sutton" and weekday in (4, 5) else "18+" if club == "downtown" else None
+    if club == "velissima" and (weekday != 6 or until.lower() != "from 19:00"):
+        problems.append('Velissima: Sundays only, until = "from 19:00", no end of free entry (Lorenzo has not said it)')
     if want and venue.get("age") != want:
         problems.append(f"age must be {want}")
     if not venue.get("age"):
